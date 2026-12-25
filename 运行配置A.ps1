@@ -1,9 +1,9 @@
 param(
-    [ValidateSet(1,2,3)][int]$Phase=3,
+    [ValidateSet(1,2,3,4)][int]$Phase=4,
     [switch]$TestOnly,
     [switch]$RefreshReference
 )
-if ($RefreshReference -and ($TestOnly -or $Phase -eq 1)) {throw 'Use -RefreshReference with phase 2 or 3.'}
+if ($RefreshReference -and ($TestOnly -or $Phase -eq 1)) {throw 'Use -RefreshReference with phase 2, 3 or 4.'}
 $ErrorActionPreference='Stop'
 $prefix=Join-Path $PSScriptRoot '.conda'
 $python=Join-Path $prefix 'python.exe'
@@ -20,8 +20,8 @@ try {
         & $python -B -E -s -X utf8 -m "config_a.phase$Phase"
         if ($LASTEXITCODE -ne 0) {throw "Phase $Phase calculation failed"}
         if ($Phase -ge 2) {
-            $exporter = if ($Phase -eq 2) {'tools/reference_a2.py'} else {'tools/reference_capture.py'}
-            $comparator = if ($Phase -eq 2) {'config_a.compare'} else {'config_a.compare_capture'}
+            $exporter = if ($Phase -eq 2) {'tools/reference_a2.py'} elseif ($Phase -eq 3) {'tools/reference_capture.py'} else {'tools/reference_spatial.py'}
+            $comparator = if ($Phase -eq 2) {'config_a.compare'} elseif ($Phase -eq 3) {'config_a.compare_capture'} else {'config_a.compare_spatial'}
             if ($RefreshReference) {
                 $ref=Join-Path $PSScriptRoot '..\satellite-collision-simulator\.venv\Scripts\python.exe'
                 if (!(Test-Path -LiteralPath $ref)) {throw 'Reference interpreter missing.'}
