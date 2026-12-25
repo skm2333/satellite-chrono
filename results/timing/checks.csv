@@ -1,0 +1,382 @@
+﻿case,test,value,max_abs,passed
+stage4 @ 25.0 us,max_vt,1.51613193225059e-11,1e-08,True
+stage4 @ 25.0 us,max_momentum_error,1.7763568394002505e-14,1e-08,True
+stage4 @ 25.0 us,head_balance,2.566835632933362e-13,1e-07,True
+stage4 @ 25.0 us,kinematic_error,0.0,1e-10,True
+stage4 @ 25.0 us,first contact time,1.3754275496324908e-12,1e-09,True
+stage4 @ 25.0 us,upward zero in compression,0,0,True
+base @ 10.0 us,max_vt,5.976645727168871e-12,1e-08,True
+base @ 10.0 us,max_momentum_error,5.062616992290714e-14,1e-08,True
+base @ 10.0 us,head_balance,5.702105454474804e-13,1e-07,True
+base @ 10.0 us,kinematic_error,0.0,1e-10,True
+base @ 10.0 us,first contact time,5.384581669432009e-15,1e-09,True
+base @ 10.0 us,upward zero in compression,0,0,True
+base @ 5.0 us,max_vt,3.075619700261343e-12,1e-08,True
+base @ 5.0 us,max_momentum_error,1.0436096431476471e-13,1e-08,True
+base @ 5.0 us,head_balance,1.276534433714005e-12,1e-07,True
+base @ 5.0 us,kinematic_error,5.551115123125783e-17,1e-10,True
+base @ 5.0 us,first contact time,5.384581669432009e-15,1e-09,True
+base @ 5.0 us,upward zero in compression,0,0,True
+base @ 2.5 us,max_vt,9.115783644410927e-13,1e-08,True
+base @ 2.5 us,max_momentum_error,2.1227464230832993e-13,1e-08,True
+base @ 2.5 us,head_balance,2.9058977446538847e-12,1e-07,True
+base @ 2.5 us,kinematic_error,0.0,1e-10,True
+base @ 2.5 us,first contact time,3.6637359812630166e-15,1e-09,True
+base @ 2.5 us,upward zero in compression,0,0,True
+base @ 1.25 us,max_vt,3.871676783582622e-13,1e-08,True
+base @ 1.25 us,max_momentum_error,4.1300296516055823e-13,1e-08,True
+base @ 1.25 us,head_balance,5.228706356774637e-12,1e-07,True
+base @ 1.25 us,kinematic_error,0.0,1e-10,True
+base @ 1.25 us,first contact time,6.38378239159465e-15,1e-09,True
+base @ 1.25 us,upward zero in compression,0,0,True
+half @ 5.0 us,max_vt,2.1372673511384945e-12,1e-08,True
+half @ 5.0 us,max_momentum_error,8.171241461241152e-14,1e-08,True
+half @ 5.0 us,head_balance,6.339373470609644e-13,1e-07,True
+half @ 5.0 us,kinematic_error,5.551115123125783e-17,1e-10,True
+half @ 5.0 us,first contact time,1.942890293094024e-16,1e-09,True
+half @ 5.0 us,upward zero in compression,0,0,True
+half_fixedD @ 5.0 us,max_vt,2.161002895789257e-12,1e-08,True
+half_fixedD @ 5.0 us,max_momentum_error,7.194245199571014e-14,1e-08,True
+half_fixedD @ 5.0 us,head_balance,6.424860643505781e-13,1e-07,True
+half_fixedD @ 5.0 us,kinematic_error,0.0,1e-10,True
+half_fixedD @ 5.0 us,first contact time,1.942890293094024e-16,1e-09,True
+half_fixedD @ 5.0 us,upward zero in compression,0,0,True
+half_fixedD @ 5.0 us,fixed damping coefficient,-2.168404344971009e-18,1e-12,True
+joint10 @ 5.0 us,max_vt,1.016790029853536e-12,1e-08,True
+joint10 @ 5.0 us,max_momentum_error,4.3076653355456074e-14,1e-08,True
+joint10 @ 5.0 us,head_balance,1.1945999744966684e-13,1e-07,True
+joint10 @ 5.0 us,kinematic_error,5.551115123125783e-17,1e-10,True
+joint10 @ 5.0 us,first contact time,9.076073226310655e-15,1e-09,True
+joint10 @ 5.0 us,upward zero in compression,0,0,True
+joint10_fixedD @ 5.0 us,max_vt,1.001719104223351e-12,1e-08,True
+joint10_fixedD @ 5.0 us,max_momentum_error,4.529709940470639e-14,1e-08,True
+joint10_fixedD @ 5.0 us,head_balance,1.3633538742396922e-13,1e-07,True
+joint10_fixedD @ 5.0 us,kinematic_error,5.551115123125783e-17,1e-10,True
+joint10_fixedD @ 5.0 us,first contact time,9.076073226310655e-15,1e-09,True
+joint10_fixedD @ 5.0 us,upward zero in compression,0,0,True
+joint10_fixedD @ 5.0 us,fixed damping coefficient,-1.3010426069826053e-18,1e-12,True
+joint1 @ 1.0 us,max_vt,3.247171749556637e-13,1e-08,True
+joint1 @ 1.0 us,max_momentum_error,1.199040866595169e-13,1e-08,True
+joint1 @ 1.0 us,head_balance,8.527206718511593e-14,1e-07,True
+joint1 @ 1.0 us,kinematic_error,0.0,1e-10,True
+joint1 @ 1.0 us,first contact time,8.631984016460592e-14,1e-09,True
+joint1 @ 1.0 us,upward zero in compression,0,0,True
+joint1_fixedD @ 1.0 us,max_vt,3.4311854021017243e-13,1e-08,True
+joint1_fixedD @ 1.0 us,max_momentum_error,1.2168044349891716e-13,1e-08,True
+joint1_fixedD @ 1.0 us,head_balance,6.472600233564663e-14,1e-07,True
+joint1_fixedD @ 1.0 us,kinematic_error,0.0,1e-10,True
+joint1_fixedD @ 1.0 us,first contact time,8.631984016460592e-14,1e-09,True
+joint1_fixedD @ 1.0 us,upward zero in compression,0,0,True
+joint1_fixedD @ 1.0 us,fixed damping coefficient,4.336808689942018e-19,1e-12,True
+joint05 @ 1.0 us,max_vt,3.407656271662687e-13,1e-08,True
+joint05 @ 1.0 us,max_momentum_error,1.0613732115416497e-13,1e-08,True
+joint05 @ 1.0 us,head_balance,3.2307490016592055e-14,1e-07,True
+joint05 @ 1.0 us,kinematic_error,0.0,1e-10,True
+joint05 @ 1.0 us,first contact time,8.575362642204709e-13,1e-09,True
+joint05 @ 1.0 us,upward zero in compression,0,0,True
+joint05_fixedD @ 1.0 us,max_vt,3.2111506257430966e-13,1e-08,True
+joint05_fixedD @ 1.0 us,max_momentum_error,1.0258460747536446e-13,1e-08,True
+joint05_fixedD @ 1.0 us,head_balance,3.555489236362064e-14,1e-07,True
+joint05_fixedD @ 1.0 us,kinematic_error,0.0,1e-10,True
+joint05_fixedD @ 1.0 us,first contact time,8.575362642204709e-13,1e-09,True
+joint05_fixedD @ 1.0 us,upward zero in compression,0,0,True
+joint05_fixedD @ 1.0 us,fixed damping coefficient,-4.336808689942018e-19,1e-12,True
+joint02 @ 1.0 us,max_vt,3.118130410503889e-13,1e-08,True
+joint02 @ 1.0 us,max_momentum_error,1.5422330079672975e-11,1e-08,True
+joint02 @ 1.0 us,head_balance,1.0298428776422952e-11,1e-07,True
+joint02 @ 1.0 us,kinematic_error,1.3877787807814457e-17,1e-10,True
+joint02 @ 1.0 us,first contact time,2.142452881770396e-12,1e-09,True
+joint02 @ 1.0 us,upward zero in compression,0,0,True
+joint02_fixedD @ 1.0 us,max_vt,1.8481373580739072e-11,1e-08,True
+joint02_fixedD @ 1.0 us,max_momentum_error,1.5407231046538072e-11,1e-08,True
+joint02_fixedD @ 1.0 us,head_balance,1.028688245696685e-11,1e-07,True
+joint02_fixedD @ 1.0 us,kinematic_error,0.0,1e-10,True
+joint02_fixedD @ 1.0 us,first contact time,2.142452881770396e-12,1e-09,True
+joint02_fixedD @ 1.0 us,upward zero in compression,0,0,True
+joint02_fixedD @ 1.0 us,fixed damping coefficient,0.0,1e-12,True
+double @ 5.0 us,max_vt,4.4605710774027465e-12,1e-08,True
+double @ 5.0 us,max_momentum_error,1.0880185641326534e-13,1e-08,True
+double @ 5.0 us,head_balance,2.5908164502652653e-12,1e-07,True
+double @ 5.0 us,kinematic_error,0.0,1e-10,True
+double @ 5.0 us,first contact time,3.164135620181696e-15,1e-09,True
+double @ 5.0 us,upward zero in compression,0,0,True
+double_fixedD @ 5.0 us,max_vt,4.52509975098851e-12,1e-08,True
+double_fixedD @ 5.0 us,max_momentum_error,1.0880185641326534e-13,1e-08,True
+double_fixedD @ 5.0 us,head_balance,2.8128610551902966e-12,1e-07,True
+double_fixedD @ 5.0 us,kinematic_error,5.551115123125783e-17,1e-10,True
+double_fixedD @ 5.0 us,first contact time,3.164135620181696e-15,1e-09,True
+double_fixedD @ 5.0 us,upward zero in compression,0,0,True
+double_fixedD @ 5.0 us,fixed damping coefficient,-7.15573433840433e-18,1e-12,True
+head10 @ 5.0 us,max_vt,8.443799779578137e-13,1e-08,True
+head10 @ 5.0 us,max_momentum_error,1.554312234475219e-14,1e-08,True
+head10 @ 5.0 us,head_balance,1.2667644710973036e-13,1e-07,True
+head10 @ 5.0 us,kinematic_error,5.551115123125783e-17,1e-10,True
+head10 @ 5.0 us,first contact time,3.913536161803677e-15,1e-09,True
+head10 @ 5.0 us,upward zero in compression,0,0,True
+head10_fixedD @ 5.0 us,max_vt,8.318648934000428e-13,1e-08,True
+head10_fixedD @ 5.0 us,max_momentum_error,2.220446049250313e-14,1e-08,True
+head10_fixedD @ 5.0 us,head_balance,1.127986593019159e-13,1e-07,True
+head10_fixedD @ 5.0 us,kinematic_error,5.551115123125783e-17,1e-10,True
+head10_fixedD @ 5.0 us,first contact time,3.913536161803677e-15,1e-09,True
+head10_fixedD @ 5.0 us,upward zero in compression,0,0,True
+head10_fixedD @ 5.0 us,fixed damping coefficient,-1.3010426069826053e-18,1e-12,True
+head300 @ 5.0 us,max_vt,4.2979858474863366e-11,1e-08,True
+head300 @ 5.0 us,max_momentum_error,1.4699352846037073e-13,1e-08,True
+head300 @ 5.0 us,head_balance,4.035882739117369e-12,1e-07,True
+head300 @ 5.0 us,kinematic_error,0.0,1e-10,True
+head300 @ 5.0 us,first contact time,3.164135620181696e-15,1e-09,True
+head300 @ 5.0 us,upward zero in compression,0,0,True
+head300_fixedD @ 5.0 us,max_vt,4.4959733348773506e-11,1e-08,True
+head300_fixedD @ 5.0 us,max_momentum_error,1.6120438317557273e-13,1e-08,True
+head300_fixedD @ 5.0 us,head_balance,4.002131959168764e-12,1e-07,True
+head300_fixedD @ 5.0 us,kinematic_error,0.0,1e-10,True
+head300_fixedD @ 5.0 us,first contact time,3.164135620181696e-15,1e-09,True
+head300_fixedD @ 5.0 us,upward zero in compression,0,0,True
+head300_fixedD @ 5.0 us,fixed damping coefficient,-8.890457814381136e-18,1e-12,True
+slider20 @ 5.0 us,max_vt,4.553686447337555e-11,1e-08,True
+slider20 @ 5.0 us,max_momentum_error,1.0524914273446484e-13,1e-08,True
+slider20 @ 5.0 us,head_balance,1.3109513474773848e-12,1e-07,True
+slider20 @ 5.0 us,kinematic_error,5.551115123125783e-17,1e-10,True
+slider20 @ 5.0 us,first contact time,4.6351811278100286e-15,1e-09,True
+slider20 @ 5.0 us,upward zero in compression,0,0,True
+slider600 @ 5.0 us,max_vt,2.997623437760732e-12,1e-08,True
+slider600 @ 5.0 us,max_momentum_error,6.705747068735946e-14,1e-08,True
+slider600 @ 5.0 us,head_balance,1.4335199693960021e-12,1e-07,True
+slider600 @ 5.0 us,kinematic_error,0.0,1e-10,True
+slider600 @ 5.0 us,first contact time,2.4147350785597155e-15,1e-09,True
+slider600 @ 5.0 us,upward zero in compression,0,0,True
+none @ 5.0 us,max_vt,3.0823881209487294e-12,1e-08,True
+none @ 5.0 us,max_momentum_error,1.1501910535116622e-13,1e-08,True
+none @ 5.0 us,head_balance,1.3349321648092882e-12,1e-07,True
+none @ 5.0 us,kinematic_error,5.551115123125783e-17,1e-10,True
+none @ 5.0 us,first contact time,5.384581669432009e-15,1e-09,True
+none @ 5.0 us,upward zero in compression,0,0,True
+d95 @ 5.0 us,max_vt,2.930011279388192e-12,1e-08,True
+d95 @ 5.0 us,max_momentum_error,9.281464485866309e-14,1e-08,True
+d95 @ 5.0 us,head_balance,1.3393730569077889e-12,1e-07,True
+d95 @ 5.0 us,kinematic_error,5.551115123125783e-17,1e-10,True
+d95 @ 5.0 us,first contact time,5.384581669432009e-15,1e-09,True
+d95 @ 5.0 us,upward zero in compression,0,0,True
+d80 @ 5.0 us,max_vt,2.925525154452578e-12,1e-08,True
+d80 @ 5.0 us,max_momentum_error,1.1324274851176597e-13,1e-08,True
+d80 @ 5.0 us,head_balance,1.2994050280212832e-12,1e-07,True
+d80 @ 5.0 us,kinematic_error,0.0,1e-10,True
+d80 @ 5.0 us,first contact time,5.384581669432009e-15,1e-09,True
+d80 @ 5.0 us,upward zero in compression,0,0,True
+d50 @ 5.0 us,max_vt,4.6301840565205604e-12,1e-08,True
+d50 @ 5.0 us,max_momentum_error,9.681144774731365e-14,1e-08,True
+d50 @ 5.0 us,head_balance,1.2008172234345693e-12,1e-07,True
+d50 @ 5.0 us,kinematic_error,0.0,1e-10,True
+d50 @ 5.0 us,first contact time,5.384581669432009e-15,1e-09,True
+d50 @ 5.0 us,upward zero in compression,0,0,True
+formula @ 5.0 us,max_vt,8.240000613638073e-17,1e-08,True
+formula @ 5.0 us,max_momentum_error,9.814371537686384e-14,1e-08,True
+formula @ 5.0 us,head_balance,1.318944953254686e-12,1e-07,True
+formula @ 5.0 us,kinematic_error,5.551115123125783e-17,1e-10,True
+formula @ 5.0 us,first contact time,5.384581669432009e-15,1e-09,True
+formula @ 5.0 us,upward zero in compression,0,0,True
+smooth @ 5.0 us,max_vt,8.255012932366308e-17,1e-08,True
+smooth @ 5.0 us,max_momentum_error,9.325873406851315e-14,1e-08,True
+smooth @ 5.0 us,head_balance,1.177724584522366e-12,1e-07,True
+smooth @ 5.0 us,kinematic_error,5.551115123125783e-17,1e-10,True
+smooth @ 5.0 us,first contact time,5.384581669432009e-15,1e-09,True
+smooth @ 5.0 us,upward zero in compression,0,0,True
+no_stops @ 5.0 us,max_vt,3.075619700261364e-12,1e-08,True
+no_stops @ 5.0 us,max_momentum_error,1.0436096431476471e-13,1e-08,True
+no_stops @ 5.0 us,head_balance,1.142197447734361e-12,1e-07,True
+no_stops @ 5.0 us,kinematic_error,0.0,1e-10,True
+no_stops @ 5.0 us,first contact time,1.942890293094024e-16,1e-09,True
+no_stops @ 5.0 us,upward zero in compression,0,0,True
+floor05 @ 5.0 us,max_vt,3.075619700261343e-12,1e-08,True
+floor05 @ 5.0 us,max_momentum_error,1.0436096431476471e-13,1e-08,True
+floor05 @ 5.0 us,head_balance,1.276534433714005e-12,1e-07,True
+floor05 @ 5.0 us,kinematic_error,5.551115123125783e-17,1e-10,True
+floor05 @ 5.0 us,first contact time,5.384581669432009e-15,1e-09,True
+floor05 @ 5.0 us,upward zero in compression,0,0,True
+floor_low @ 5.0 us,max_vt,3.075619700261343e-12,1e-08,True
+floor_low @ 5.0 us,max_momentum_error,1.0436096431476471e-13,1e-08,True
+floor_low @ 5.0 us,head_balance,1.276534433714005e-12,1e-07,True
+floor_low @ 5.0 us,kinematic_error,5.551115123125783e-17,1e-10,True
+floor_low @ 5.0 us,first contact time,5.384581669432009e-15,1e-09,True
+floor_low @ 5.0 us,upward zero in compression,0,0,True
+short10 @ 5.0 us,max_vt,3.075619700261343e-12,1e-08,True
+short10 @ 5.0 us,max_momentum_error,1.0746958878371515e-13,1e-08,True
+short10 @ 5.0 us,head_balance,1.3393730569077889e-12,1e-07,True
+short10 @ 5.0 us,kinematic_error,0.0,1e-10,True
+short10 @ 5.0 us,first contact time,5.384581669432009e-15,1e-09,True
+short10 @ 5.0 us,upward zero in compression,0,0,True
+constant @ 5.0 us,max_vt,3.075619699053016e-12,1e-08,True
+constant @ 5.0 us,max_momentum_error,9.903189379656396e-14,1e-08,True
+constant @ 5.0 us,head_balance,1.2601031329495527e-12,1e-07,True
+constant @ 5.0 us,kinematic_error,0.0,1e-10,True
+constant @ 5.0 us,first contact time,5.384581669432009e-15,1e-09,True
+constant @ 5.0 us,upward zero in compression,0,0,True
+formula_floor_low @ 5.0 us,max_vt,8.240000613638073e-17,1e-08,True
+formula_floor_low @ 5.0 us,max_momentum_error,9.814371537686384e-14,1e-08,True
+formula_floor_low @ 5.0 us,head_balance,1.318944953254686e-12,1e-07,True
+formula_floor_low @ 5.0 us,kinematic_error,5.551115123125783e-17,1e-10,True
+formula_floor_low @ 5.0 us,first contact time,5.384581669432009e-15,1e-09,True
+formula_floor_low @ 5.0 us,upward zero in compression,0,0,True
+formula @ 1.0 us,max_vt,8.359122818990812e-17,1e-08,True
+formula @ 1.0 us,max_momentum_error,5.231370892033738e-13,1e-08,True
+formula @ 1.0 us,head_balance,6.7976735351749085e-12,1e-07,True
+formula @ 1.0 us,kinematic_error,5.551115123125783e-17,1e-10,True
+formula @ 1.0 us,first contact time,6.38378239159465e-15,1e-09,True
+formula @ 1.0 us,upward zero in compression,0,0,True
+head02_eq19 @ 1.0 us,max_vt,6.98250137218947e-17,1e-08,True
+head02_eq19 @ 1.0 us,max_momentum_error,5.212719145220035e-12,1e-08,True
+head02_eq19 @ 1.0 us,head_balance,1.9241497284383513e-11,1e-07,True
+head02_eq19 @ 1.0 us,kinematic_error,5.968271645422378e-17,1e-10,True
+head02_eq19 @ 1.0 us,first contact time,1.1934897514720433e-15,1e-09,True
+head02_eq19 @ 1.0 us,upward zero in compression,0,0,True
+slider04_eq19 @ 1.0 us,max_vt,6.955726481302746e-18,1e-08,True
+slider04_eq19 @ 1.0 us,max_momentum_error,3.89910326248355e-13,1e-08,True
+slider04_eq19 @ 1.0 us,head_balance,7.257305867369723e-12,1e-07,True
+slider04_eq19 @ 1.0 us,kinematic_error,0.0,1e-10,True
+slider04_eq19 @ 1.0 us,first contact time,8.604228440844963e-15,1e-09,True
+slider04_eq19 @ 1.0 us,upward zero in compression,0,0,True
+light03_eq19 @ 1.0 us,max_vt,6.824639039186909e-17,1e-08,True
+light03_eq19 @ 1.0 us,max_momentum_error,1.5898393712632242e-13,1e-08,True
+light03_eq19 @ 1.0 us,head_balance,1.8179902028236938e-14,1e-07,True
+light03_eq19 @ 1.0 us,kinematic_error,2.7755575615628914e-17,1e-10,True
+light03_eq19 @ 1.0 us,first contact time,1.143252159607755e-12,1e-09,True
+light03_eq19 @ 1.0 us,upward zero in compression,0,0,True
+light_eq19 @ 1.0 us,max_vt,6.825746254628556e-17,1e-08,True
+light_eq19 @ 1.0 us,max_momentum_error,1.5280665621730805e-11,1e-08,True
+light_eq19 @ 1.0 us,head_balance,1.0293099705904751e-11,1e-07,True
+light_eq19 @ 1.0 us,kinematic_error,0.0,1e-10,True
+light_eq19 @ 1.0 us,first contact time,2.142452881770396e-12,1e-09,True
+light_eq19 @ 1.0 us,upward zero in compression,0,0,True
+light_smooth @ 1.0 us,max_vt,6.828412735512415e-17,1e-08,True
+light_smooth @ 1.0 us,max_momentum_error,1.525091164467085e-11,1e-08,True
+light_smooth @ 1.0 us,head_balance,1.0301093311682052e-11,1e-07,True
+light_smooth @ 1.0 us,kinematic_error,3.1064960223921373e-18,1e-10,True
+light_smooth @ 1.0 us,first contact time,2.142452881770396e-12,1e-09,True
+light_smooth @ 1.0 us,upward zero in compression,0,0,True
+light05_eq19 @ 1.0 us,max_vt,7.328686553604314e-17,1e-08,True
+light05_eq19 @ 1.0 us,max_momentum_error,1.0347278589506459e-13,1e-08,True
+light05_eq19 @ 1.0 us,head_balance,3.1585845050585704e-14,1e-07,True
+light05_eq19 @ 1.0 us,kinematic_error,5.551115123125783e-17,1e-10,True
+light05_eq19 @ 1.0 us,first contact time,8.575362642204709e-13,1e-09,True
+light05_eq19 @ 1.0 us,upward zero in compression,0,0,True
+formula @ 0.5 us,max_vt,8.374423859589779e-17,1e-08,True
+formula @ 0.5 us,max_momentum_error,1.0103029524088925e-12,1e-08,True
+formula @ 0.5 us,head_balance,1.3128831355402326e-11,1e-07,True
+formula @ 0.5 us,kinematic_error,0.0,1e-10,True
+formula @ 0.5 us,first contact time,5.662137425588298e-15,1e-09,True
+formula @ 0.5 us,upward zero in compression,0,0,True
+head02_eq19 @ 0.5 us,max_vt,6.98274064225199e-17,1e-08,True
+head02_eq19 @ 0.5 us,max_momentum_error,1.0229150859686342e-11,1e-08,True
+head02_eq19 @ 0.5 us,head_balance,1.9255708139098715e-11,1e-07,True
+head02_eq19 @ 0.5 us,kinematic_error,5.083922872090858e-19,1e-10,True
+head02_eq19 @ 0.5 us,first contact time,4.718447854656915e-16,1e-09,True
+head02_eq19 @ 0.5 us,upward zero in compression,0,0,True
+slider04_eq19 @ 0.5 us,max_vt,1.9802285074293038e-17,1e-08,True
+slider04_eq19 @ 0.5 us,max_momentum_error,6.989964163039986e-13,1e-08,True
+slider04_eq19 @ 0.5 us,head_balance,1.404210081545898e-11,1e-07,True
+slider04_eq19 @ 0.5 us,kinematic_error,0.0,1e-10,True
+slider04_eq19 @ 0.5 us,first contact time,7.882583474838611e-15,1e-09,True
+slider04_eq19 @ 0.5 us,upward zero in compression,0,0,True
+light03_eq19 @ 0.5 us,max_vt,6.826525155668265e-17,1e-08,True
+light03_eq19 @ 0.5 us,max_momentum_error,3.055333763768431e-13,1e-08,True
+light03_eq19 @ 0.5 us,head_balance,4.4297898682543746e-14,1e-07,True
+light03_eq19 @ 0.5 us,kinematic_error,0.0,1e-10,True
+light03_eq19 @ 0.5 us,first contact time,1.1425305146417486e-12,1e-09,True
+light03_eq19 @ 0.5 us,upward zero in compression,0,0,True
+joint02 @ 0.5 us,max_vt,2.6025049487994705e-13,1e-08,True
+joint02 @ 0.5 us,max_momentum_error,3.0744740087129685e-11,1e-08,True
+joint02 @ 0.5 us,head_balance,1.0298428776422952e-11,1e-07,True
+joint02 @ 0.5 us,kinematic_error,5.8318913767161006e-18,1e-10,True
+joint02 @ 0.5 us,first contact time,2.142452881770396e-12,1e-09,True
+joint02 @ 0.5 us,upward zero in compression,0,0,True
+light_eq19 @ 0.5 us,max_vt,6.642314926491281e-17,1e-08,True
+light_eq19 @ 0.5 us,max_momentum_error,3.033573392485778e-11,1e-08,True
+light_eq19 @ 0.5 us,head_balance,1.0300205133262352e-11,1e-07,True
+light_eq19 @ 0.5 us,kinematic_error,1.0246954738876267e-17,1e-10,True
+light_eq19 @ 0.5 us,first contact time,2.142452881770396e-12,1e-09,True
+light_eq19 @ 0.5 us,upward zero in compression,0,0,True
+light_smooth @ 0.5 us,max_vt,6.650150679031032e-17,1e-08,True
+light_smooth @ 0.5 us,max_momentum_error,3.0671021278294575e-11,1e-08,True
+light_smooth @ 0.5 us,head_balance,1.0297540598003252e-11,1e-07,True
+light_smooth @ 0.5 us,kinematic_error,1.2573020897672014e-17,1e-10,True
+light_smooth @ 0.5 us,first contact time,2.142452881770396e-12,1e-09,True
+light_smooth @ 0.5 us,upward zero in compression,0,0,True
+light05_eq19 @ 0.5 us,max_vt,7.330948384346171e-17,1e-08,True
+light05_eq19 @ 0.5 us,max_momentum_error,2.1405099914773018e-13,1e-08,True
+light05_eq19 @ 0.5 us,head_balance,8.038014698286133e-14,1e-07,True
+light05_eq19 @ 0.5 us,kinematic_error,8.326672684688674e-17,1e-10,True
+light05_eq19 @ 0.5 us,first contact time,8.575640197960865e-13,1e-09,True
+light05_eq19 @ 0.5 us,upward zero in compression,0,0,True
+head02_floor05 @ 0.5 us,max_vt,6.988303380765624e-17,1e-08,True
+head02_floor05 @ 0.5 us,max_momentum_error,1.0262901639634947e-11,1e-08,True
+head02_floor05 @ 0.5 us,head_balance,5.611511255665391e-12,1e-07,True
+head02_floor05 @ 0.5 us,kinematic_error,2.4867409986812238e-17,1e-10,True
+head02_floor05 @ 0.5 us,first contact time,4.718447854656915e-16,1e-09,True
+head02_floor05 @ 0.5 us,upward zero in compression,0,0,True
+none @ 2.5 us,max_vt,6.440666645906872e-13,1e-08,True
+none @ 2.5 us,max_momentum_error,2.007283228522283e-13,1e-08,True
+none @ 2.5 us,head_balance,2.914113395036111e-12,1e-07,True
+none @ 2.5 us,kinematic_error,0.0,1e-10,True
+none @ 2.5 us,first contact time,3.6637359812630166e-15,1e-09,True
+none @ 2.5 us,upward zero in compression,0,0,True
+formula @ 2.5 us,max_vt,8.317352214587666e-17,1e-08,True
+formula @ 2.5 us,max_momentum_error,2.2470914018413168e-13,1e-08,True
+formula @ 2.5 us,head_balance,2.6076918402395677e-12,1e-07,True
+formula @ 2.5 us,kinematic_error,5.551115123125783e-17,1e-10,True
+formula @ 2.5 us,first contact time,3.6637359812630166e-15,1e-09,True
+formula @ 2.5 us,upward zero in compression,0,0,True
+short10 @ 2.5 us,max_vt,9.115783644410927e-13,1e-08,True
+short10 @ 2.5 us,max_momentum_error,2.1449508835758024e-13,1e-08,True
+short10 @ 2.5 us,head_balance,2.9056757000489597e-12,1e-07,True
+short10 @ 2.5 us,kinematic_error,5.551115123125783e-17,1e-10,True
+short10 @ 2.5 us,first contact time,3.6637359812630166e-15,1e-09,True
+short10 @ 2.5 us,upward zero in compression,0,0,True
+no_stops @ 2.5 us,max_vt,9.115783644411212e-13,1e-08,True
+no_stops @ 2.5 us,max_momentum_error,2.1227464230832993e-13,1e-08,True
+no_stops @ 2.5 us,head_balance,2.615685446016869e-12,1e-07,True
+no_stops @ 2.5 us,kinematic_error,0.0,1e-10,True
+no_stops @ 2.5 us,first contact time,-1.5265566588595902e-15,1e-09,True
+no_stops @ 2.5 us,upward zero in compression,0,0,True
+constant @ 2.5 us,max_vt,9.115783644294976e-13,1e-08,True
+constant @ 2.5 us,max_momentum_error,2.1405099914773018e-13,1e-08,True
+constant @ 2.5 us,head_balance,2.540134769191127e-12,1e-07,True
+constant @ 2.5 us,kinematic_error,5.551115123125783e-17,1e-10,True
+constant @ 2.5 us,first contact time,3.6637359812630166e-15,1e-09,True
+constant @ 2.5 us,upward zero in compression,0,0,True
+head10 @ 2.5 us,max_vt,7.676232903955806e-13,1e-08,True
+head10 @ 2.5 us,max_momentum_error,5.284661597215745e-14,1e-08,True
+head10 @ 2.5 us,head_balance,2.857714065385153e-13,1e-07,True
+head10 @ 2.5 us,kinematic_error,0.0,1e-10,True
+head10 @ 2.5 us,first contact time,2.192690473634684e-15,1e-09,True
+head10 @ 2.5 us,upward zero in compression,0,0,True
+slider20 @ 2.5 us,max_vt,9.509964637341612e-12,1e-08,True
+slider20 @ 2.5 us,max_momentum_error,1.9984014443252818e-13,1e-08,True
+slider20 @ 2.5 us,head_balance,2.5850432905372145e-12,1e-07,True
+slider20 @ 2.5 us,kinematic_error,0.0,1e-10,True
+slider20 @ 2.5 us,first contact time,2.192690473634684e-15,1e-09,True
+slider20 @ 2.5 us,upward zero in compression,0,0,True
+coverage,unique rows,0,0,True
+baseline,stage 4 replay,-2.7755575615628914e-17,1e-10,True
+baseline,reported Python capture,-7.216449660063518e-16,1e-07,True
+baseline,fine step delta,5.902588091355465e-07,1e-06,True
+baseline,upper and lower stops,2.2838299197058557e-37,1e-08,True
+baseline,native force vs analytical control,-1.200183683824907e-07,1e-06,True
+baseline,turning at original v3.5 material,-8.58203020731585e-06,2e-05,True
+baseline,phase sequence,0,0,True
+no_stops,vs 5 us baseline,2.7755575615628914e-17,1e-09,True
+floor05,vs 5 us baseline,0.0,1e-09,True
+floor_low,vs 5 us baseline,0.0,1e-09,True
+short10,vs 5 us baseline,1.9421686481280176e-12,1e-09,True
+head02_eq19,step halving 1 to 0.5 us,2.8769114665538886e-07,2e-06,True
+slider04_eq19,step halving 1 to 0.5 us,2.3545389615797774e-07,2e-06,True
+light03_eq19,step halving 1 to 0.5 us,8.45794504655828e-07,2e-06,True
+light05_eq19,step halving 1 to 0.5 us,2.3723642153528068e-07,2e-06,True
+light_eq19,step halving 1 to 0.5 us,2.0950027668220628e-07,2e-06,True
+light_smooth,step halving 1 to 0.5 us,2.2349649980712982e-07,2e-06,True
+formula,step halving 1 to 0.5 us,2.3347109229243657e-07,2e-06,True
+massless,refined Python,7.013950109602263e-08,1e-06,True
+massless,refined Python zero damping,2.9631306591726414e-07,1e-06,True
+massless,pad locking,1.3461759484911795e-11,1e-07,True
+light,"same pressure law, small masses",-1.6243423632933407e-05,5e-05,True
+light,multiple native candidates diagnosed,0,0,True
+light,single smooth candidate,0.0,0,True

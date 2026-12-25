@@ -1,0 +1,3 @@
+﻿arm_y_m,force_x_N,ax_m_s2,ax_ref_m_s2,torque_z_Nm,torque_ref_Nm,alpha_z_rad_s2,alpha_ref_rad_s2,a_error_m_s2,torque_error_Nm,alpha_error_rad_s2
+0.0,2.6,0.26,0.26,0.0,-0.0,0.0,-0.0,0.0,0.0,0.0
+0.05,2.6,0.26,0.26,-0.13,-0.13,-0.9999999999999998,-1.0,0.0,0.0,2.220446049250313e-16

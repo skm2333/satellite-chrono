@@ -1,0 +1,54 @@
+{
+  "pychrono": "10.0.0",
+  "build": "py312h418371c_677",
+  "python": "3.12.16",
+  "method": "Bullet, SMC Hertz, Euler implicit linearized, PSOR (120 iterations max)",
+  "model": "normal contact only, two-stage buffer, capture disabled",
+  "restitution": 0.9901517152786256,
+  "stroke_spring": 100.0,
+  "stroke_damping": 20.0,
+  "q_limit": 0.005,
+  "q_spring": 120.0,
+  "q_damping_base": 5.0,
+  "q_damping_coeff": 30.0,
+  "exponent": 1.35,
+  "limit_tol": 1e-11,
+  "steps_s": [
+    0.0001,
+    5e-05,
+    2.5e-05
+  ],
+  "duration_s": 1.2,
+  "runs": 24,
+  "checks": 549,
+  "failures": [],
+  "baseline_mass_offset_inertia": [
+    [
+      9.700000000000001,
+      0.0012371134020618556,
+      [
+        0.09974000000000001,
+        0.1490808879725086,
+        0.1290808879725086
+      ]
+    ],
+    [
+      0.2,
+      -0.06,
+      [
+        0.00016,
+        8.426666666666668e-05,
+        8.426666666666668e-05
+      ]
+    ],
+    [
+      0.1,
+      0.0,
+      [
+        0.00010000000000000005,
+        0.00010000000000000005,
+        0.00010000000000000005
+      ]
+    ]
+  ]
+}

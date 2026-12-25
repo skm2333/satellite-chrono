@@ -1,0 +1,227 @@
+{
+  "python": "3.12.16",
+  "platform": "Windows",
+  "pychrono": "10.0.0",
+  "build": "py312h418371c_677",
+  "sha256": "fb2ec834d63a686cee1afa860d4f6c080e1d6a34dc12dadb244dbc19e8d91b54",
+  "engine": "ChSystemSMC",
+  "collision": "Bullet",
+  "integrator": "EULER_IMPLICIT_LINEARIZED",
+  "threads": 1,
+  "model_reference": "20261209-eq37-v2",
+  "young_modulus_Pa": 12208931.157148853,
+  "poisson_ratio": 0.3,
+  "sphere_radius_m": 0.05,
+  "convergence": [
+    {
+      "h_s": 0.002,
+      "max_x_error_m": 5.152521875894083e-05,
+      "max_v_error_m_s": 0.000159605663347398
+    },
+    {
+      "h_s": 0.001,
+      "max_x_error_m": 2.573354918378526e-05,
+      "max_v_error_m_s": 7.923823907458188e-05
+    },
+    {
+      "h_s": 0.0005,
+      "max_x_error_m": 1.2859459341451641e-05,
+      "max_v_error_m_s": 3.947931014100514e-05
+    }
+  ],
+  "checks": [
+    {
+      "case": "自由运动",
+      "quantity": "终止时间偏差",
+      "value": 8.881784197001252e-15,
+      "limit": 1e-09,
+      "unit": "s",
+      "passed": true
+    },
+    {
+      "case": "自由运动",
+      "quantity": "最大位置误差",
+      "value": 1.1102230246251565e-13,
+      "limit": 1e-09,
+      "unit": "m",
+      "passed": true
+    },
+    {
+      "case": "自由运动",
+      "quantity": "最大速度误差",
+      "value": 0.0,
+      "limit": 1e-10,
+      "unit": "m/s",
+      "passed": true
+    },
+    {
+      "case": "自由运动",
+      "quantity": "目标星最大漂移",
+      "value": 0.0,
+      "limit": 1e-10,
+      "unit": "m",
+      "passed": true
+    },
+    {
+      "case": "自由运动",
+      "quantity": "最大接触数",
+      "value": 0,
+      "limit": 0,
+      "unit": "",
+      "passed": true
+    },
+    {
+      "case": "自由运动",
+      "quantity": "最大接触力",
+      "value": 0.0,
+      "limit": 1e-10,
+      "unit": "N",
+      "passed": true
+    },
+    {
+      "case": "已知力与力矩",
+      "quantity": "平动加速度误差",
+      "value": 0.0,
+      "limit": 1e-08,
+      "unit": "m/s²",
+      "passed": true
+    },
+    {
+      "case": "已知力与力矩",
+      "quantity": "力矩误差",
+      "value": 0.0,
+      "limit": 1e-10,
+      "unit": "N·m",
+      "passed": true
+    },
+    {
+      "case": "已知力与力矩",
+      "quantity": "角加速度误差",
+      "value": 2.220446049250313e-16,
+      "limit": 1e-07,
+      "unit": "rad/s²",
+      "passed": true
+    },
+    {
+      "case": "弹簧阻尼",
+      "quantity": "最细步长下最大位移误差",
+      "value": 1.2859459341451641e-05,
+      "limit": 5e-05,
+      "unit": "m",
+      "passed": true
+    },
+    {
+      "case": "弹簧阻尼",
+      "quantity": "最细步长下最大速度误差",
+      "value": 3.947931014100514e-05,
+      "limit": 0.0005,
+      "unit": "m/s",
+      "passed": true
+    },
+    {
+      "case": "弹簧阻尼",
+      "quantity": "各步长最大横向漂移",
+      "value": 2.3156465591245993e-18,
+      "limit": 1e-09,
+      "unit": "m",
+      "passed": true
+    },
+    {
+      "case": "弹簧阻尼",
+      "quantity": "最细步长下最大机械能误差",
+      "value": 7.056170504417952e-06,
+      "limit": 5e-05,
+      "unit": "J",
+      "passed": true
+    },
+    {
+      "case": "弹簧阻尼",
+      "quantity": "位移误差未随步长减半而下降的次数",
+      "value": 0,
+      "limit": 0,
+      "unit": "",
+      "passed": true
+    },
+    {
+      "case": "弹簧阻尼",
+      "quantity": "速度误差未随步长减半而下降的次数",
+      "value": 0,
+      "limit": 0,
+      "unit": "",
+      "passed": true
+    },
+    {
+      "case": "Hertz 压入",
+      "quantity": "有间隙时接触力",
+      "value": 0.0,
+      "limit": 1e-10,
+      "unit": "N",
+      "passed": true
+    },
+    {
+      "case": "Hertz 压入",
+      "quantity": "检测深度误差",
+      "value": 2.0265579223424646e-09,
+      "limit": 1e-07,
+      "unit": "m",
+      "passed": true
+    },
+    {
+      "case": "Hertz 压入",
+      "quantity": "有效半径误差",
+      "value": 0.0,
+      "limit": 1e-08,
+      "unit": "m",
+      "passed": true
+    },
+    {
+      "case": "Hertz 压入",
+      "quantity": "指令压入量对应的法向力相对误差",
+      "value": 2.5401748784625866e-05,
+      "limit": 0.001,
+      "unit": "",
+      "passed": true
+    },
+    {
+      "case": "Hertz 压入",
+      "quantity": "实测深度对应的力律误差",
+      "value": 6.364039819573009e-07,
+      "limit": 0.0001,
+      "unit": "N",
+      "passed": true
+    },
+    {
+      "case": "Hertz 压入",
+      "quantity": "球受力方向及幅值误差",
+      "value": 0.0,
+      "limit": 1e-06,
+      "unit": "N",
+      "passed": true
+    },
+    {
+      "case": "Hertz 压入",
+      "quantity": "作用反作用残差",
+      "value": 0.0,
+      "limit": 1e-08,
+      "unit": "N",
+      "passed": true
+    },
+    {
+      "case": "Hertz 压入",
+      "quantity": "切向力峰值",
+      "value": 0.0,
+      "limit": 1e-08,
+      "unit": "N",
+      "passed": true
+    },
+    {
+      "case": "Hertz 压入",
+      "quantity": "取样时球速",
+      "value": 0.0,
+      "limit": 1e-12,
+      "unit": "m/s",
+      "passed": true
+    }
+  ],
+  "passed": true
+}

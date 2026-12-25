@@ -1,0 +1,256 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>两级缓冲与行程限位 · Chrono 轨迹回放</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#edf1f4;color:#142d43;font:14px/1.6 "Microsoft YaHei UI","Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1430px;margin:auto;padding:24px 3.4vw 48px}header,.row,.controls,.events,.space,.options{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.space,header{justify-content:space-between}
+h1{font-size:clamp(22px,2.1vw,32px);margin:2px 0 6px;font-weight:650;letter-spacing:.03em}h2{font-size:18px;margin:0 0 8px}p{margin:5px 0 12px}small,.sub{color:#536a7e;font-size:13px}b{font-weight:600}
+.over{font:bold 11px/1.7 Consolas,monospace;letter-spacing:.14em;color:#007569}
+button,select{cursor:pointer;border:1px solid #ccd6df;border-radius:6px;padding:8px 12px;color:inherit;background:#fff;font:inherit;line-height:1.3;white-space:nowrap}
+button:hover,select:hover{border-color:#449991}button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #e79545}button.active,.go{background:#006e66;border-color:#006e66;color:white}
+.seg{display:flex;gap:3px;background:#dfe6eb;border-radius:8px;padding:3px}.seg button{border:none;padding:7px 13px;background:transparent}.seg .active{color:#12354b;background:#fff;box-shadow:0 1px 4px #12354b21;font-weight:600}
+.options{margin:15px 0;gap:12px 22px}.options .sub{margin-left:auto}
+.workspace{display:grid;grid-template-columns:minmax(0,1.86fr) minmax(330px,1fr);gap:16px}
+article,section,aside{background:white;border:1px solid #dce4ed;border-radius:13px;overflow:hidden}
+article{display:flex;flex-direction:column}aside,section{padding:20px 23px}
+#space{position:relative;isolation:isolate;flex:1;min-height:370px;background:radial-gradient(ellipse at 35% 40%,#1c354e,#06101c 85%);overflow:hidden;color:#e7f3ff}
+#space canvas{display:block;position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:grab}
+#space canvas:active{cursor:grabbing}.heads,.foot{position:absolute;left:16px;right:16px;pointer-events:none}.heads{top:14px}.foot{bottom:12px;font-size:12px;color:#d0deed;text-shadow:0 1px 4px #001}.heads button{pointer-events:auto;color:#ccdaeb;background:#0b1b2cd9;border-color:#526579;font-size:12px;padding:6px 9px}.heads button.active{color:white;background:#227e78;border-color:#55b8a9}
+#phase{background:#071728de;padding:4px 12px;border:1px solid #57748599;border-radius:30px;font-size:13px}#phase::before{content:"";display:inline-block;width:7px;height:7px;background:#3fd9bc;border-radius:9px;margin-right:8px}#phase.hit::before{background:#ffaf54}
+#fallback{position:absolute;top:43%;left:10%;width:80%;text-align:center}
+.timeline{padding:16px 20px}.timeline input{width:100%;accent-color:#087c70;cursor:pointer;margin:10px 0 14px}.go{width:87px}.events{gap:6px}.events button{font-size:13px;padding:5px 9px}.events .active{background:#e3f6f3;color:#006259;border-color:#79afa7}.num{font:600 17px Consolas,monospace}.timeline .sub{font:14px Consolas}
+.live{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:4px 0 14px}.live div{border-bottom:1px solid #e0e7ec;padding:6px 0}
+.live b{display:block;font:600 22px/1.5 Consolas,monospace;color:#0b4e59}
+.plot{width:100%;height:126px;display:block;cursor:crosshair}.legend{font-size:12px;color:#486176}
+.key{display:inline-block;height:3px;width:15px;vertical-align:middle;margin:0 5px 2px 1px}
+section{margin-top:16px}.summary{display:grid;grid-template-columns:repeat(5,1fr);gap:18px;margin:13px 0 4px}.summary b{display:block;font:600 21px/1.5 Consolas,monospace}.note{padding:12px 15px;background:#f0f7f7;border-left:3px solid #23867e;margin-top:12px}
+.scroll{overflow:auto}table{border-collapse:collapse;width:100%;white-space:nowrap;text-align:right;font-size:14px}td,th{padding:9px 12px;border-bottom:1px solid #e2e9ee}th{background:#f3f6f9;font-size:13px;color:#34536a}td:first-child,th:first-child{text-align:left}tr.chosen{background:#ebf7f4}a{color:#006e66;text-underline-offset:3px}summary{font-weight:600;cursor:pointer}footer{padding-top:17px;color:#52697b}.right{margin-left:auto}
+@media(max-width:970px){.workspace{grid-template-columns:1fr}#space{min-height:420px}.summary{grid-template-columns:repeat(3,1fr)}.options .sub{margin:0}}
+@media(max-width:570px){main{padding:14px 9px}.summary{grid-template-columns:1fr 1fr}aside,section,.timeline{padding:13px}#space{min-height:350px}.foot{font-size:11px}.heads,.foot{left:8px;right:8px}.heads button{padding:5px}.heads .row{gap:4px}.events{gap:5px}.events button{padding:5px 8px}.options{gap:8px}.seg button{padding:6px 9px}.controls{gap:6px}.go{width:70px}.num{font-size:15px}}
+.meter{height:6px;background:#e6edf2;border-radius:6px;overflow:hidden;margin:4px 0 12px}.meter i{display:block;height:100%;background:#078c87;border-radius:6px}
+#qbar{background:#db7a28}#phase{font-size:12px}#lock{display:inline-block;width:fit-content;border-radius:5px;padding:4px 9px;font-size:12px;color:#6e4a18;background:#fff0d8}
+#lock.on{background:#9d4813;color:white}.read{font:600 17px Consolas}.plot{height:118px}.foot span{padding:1px 6px;background:#091b2c9e;border-radius:4px}
+#events{flex:1 0 100%;display:flex;gap:5px;flex-wrap:wrap}.events button{font-size:12px}
+#scenes{display:flex;flex-wrap:wrap}#scenes button{font-size:13px}
+#space{min-height:395px}.dot{height:10px;width:10px;display:inline-block;border-radius:20px;margin-right:5px}
+@media(max-width:650px){#space{min-height:310px} .heads{top:8px} .foot span{font-size:10px}.timeline input{margin-bottom:8px}}
+
+.heads,.foot{z-index:1}
+.foot{gap:4px}.foot label{pointer-events:auto;cursor:pointer;display:flex;align-items:center;gap:5px}
+.foot input{accent-color:#1ca59b;margin:0}
+.foot label,.foot span{background:#081c30de;color:#e6f2ff;padding:4px 8px;border-radius:5px}
+.foot .row{gap:5px}
+@media(max-width:650px){.foot #viewlabel{display:none}.foot{justify-content:end;bottom:6px}.heads{top:6px;gap:4px}.heads button{font-size:11px}#phase{padding:3px 6px;font-size:11px}.heads .row{gap:3px}}
+</style></head>
+<body><main>
+<header><div><div class="over">PROJECT CHRONO　 /　03　·　TWO-STAGE BUFFER</div>
+<h1>两级缓冲与行程限位</h1></div><div class="sub">中心正碰　/　四刚体　/　未启用捕获</div></header>
+<div class="options"><div id="scenes" class="seg"><button>基准正碰</button><button>高速触限</button><button>短行程</button><button>关闭垫锁止</button></div><span id="desc" class="sub"></span></div>
+<div class="workspace">
+<article><div id="space">
+<div id="fallback" hidden>当前浏览器无法启用 WebGL。请在支持硬件加速的浏览器中打开。下方数据与曲线仍可查看。</div>
+<div class="heads space"><span id="phase"></span><div class="row" id="cams"><button data-c="0">双星全景</button><button data-c="1">机器人外观</button><button data-c="3">机构视角</button><button data-c="2">缓冲特写</button></div></div>
+<div class="foot space"><span id="viewlabel">拖动旋转 · 滚轮缩放</span><div class="row"><label><input type="checkbox" id="tags" checked>零件标注</label><label title="仅用于计算球面与目标平面接触，不代表独立零件"><input type="checkbox" id="guide">等效碰撞球 · R 50 mm</label></div></div>
+</div>
+<div class="timeline">
+<div class="controls"><button id="play" class="go">▶ 播放</button><button id="reset" title="回到起点">重置</button>
+<select id="rate" aria-label="回放速度"><option value=".01">0.01×</option><option value=".025">0.025×</option><option value=".05">0.05×</option><option value=".1">0.10×</option><option value=".25" selected>0.25×</option><option value=".5">0.5×</option><option value="1">1.00×</option></select>
+<span class="right" style="white-space:nowrap"><span class="num" id="clock"></span> <span class="sub" id="end"></span></span></div>
+<input value="0" min="0" max="10000" step="1" type="range" id="time" aria-label="回放时间">
+<div class="events"><div id="events"></div></div></div></article>
+<aside><div class="space"><h2>缓冲状态</h2><span id="lock"></span></div>
+<div class="space"><span>垫压缩量 q / mm</span><span class="read" id="qtext"></span></div><div class="meter"><i id="qbar"></i></div>
+<div class="space"><span>机构行程 s / mm</span><span class="read" id="stext"></span></div><div class="meter"><i id="sbar"></i></div>
+<div class="space"><span>界面压力 / N</span><span id="f" class="read"></span></div>
+<div class="space"><span id="gt"></span><span class="read" id="gap"></span></div>
+<canvas class="plot" id="forceplot"></canvas>
+<div class="space"><b>行程利用率 / %</b><span class="legend"><i class="key" style="background:#078c87"></i>机构 s　<i class="key" style="background:#db7a28"></i>缓冲垫 q</span></div>
+<canvas class="plot" id="strokeplot"></canvas>
+<div class="space"><small>点击曲线定位</small><label><input id="zoom" type="checkbox"> 放大初触段</label></div>
+</aside></div>
+<section><div class="space"><h2>本次碰撞</h2><a id="trace">时程 CSV</a></div>
+<div class="summary" id="numbers"></div><div class="note" id="interpret"></div>
+<div class="sub" id="ends"></div>
+<details style="margin-top:12px"><summary>步长、冲量与能量核对</summary><div id="steps" class="scroll"></div><p class="sub">硬止挡约束的瞬时反力峰值随步长而变。判断触限效果时，重点比较止挡冲量、行程越界量及释放时刻。能量核算包括两级阻尼、界面耗散、约束冲量做功与锁止后保留的弹性储能。</p></details>
+</section>
+<section><div class="space"><h2>四组工况对照</h2><a href="events.csv">全部事件 CSV</a></div>
+<div id="comparison" class="scroll"></div>
+<p style="margin-top:12px">切换到“机构视角”或“缓冲特写”可隐藏蓝色外罩。金色弹簧缩短量是机构行程 s，导轨上的橙色挡圈标示压缩上限。青色滑块和足端之间的橙色垫缩短量是 q。锁止只固定 q，机构仍能回程，两星仍能分离。</p><p>圆盘足端是外观示意。勾选“等效碰撞球”可查看 Chrono 用于 Hertz 接触的球面。球顶与足端前沿对齐，向目标面内的压入量为 δ。球面没有额外的自由度。</p>
+<p class="sub" id="quality"></p><small>橙色箭头方向表示法向作用力，长度按本工况峰值归一化。回放按实际轴向位置插值，弹簧和软垫外形为示意。采用假设的零件质量与限速正则化，未验证实物性能。</small>
+</section>
+<footer class="space"><span>PyChrono 10.0.0　·　SMC Hertz　·　PSOR</span><span><a href="metrics.csv">结果汇总</a>　<a href="checks.csv">数值检查</a>　<a href="zero_stop.csv">零位拉伸试验</a>　<a href="summary.json">参数记录</a></span></footer></main>
+<script>/*LIBRARY*/</script>
+<script>
+"use strict";
+const data=/*DATA*/;
+const $=id=>document.getElementById(id), fmt=(x,n=3)=>(Math.abs(x)<.5*10**(-n)?0:x).toFixed(n);
+let selected=0,scene,rows,m,now=0,last=0,playing=false,view=1,paint3D=()=>{},cameraReset=()=>{};
+function activate(id,attr,value){$(id).querySelectorAll('button').forEach(b=>{const on=+b.dataset[attr]===value;b.classList.toggle('active',on);b.setAttribute('aria-pressed',on)})}
+function initView(){
+ const T=THREE, area=$("space"), renderer=new T.WebGLRenderer({antialias:true,alpha:true,preserveDrawingBuffer:true});
+ renderer.setPixelRatio(Math.min(devicePixelRatio,2));area.prepend(renderer.domElement);
+ const world=new T.Scene(),perspective=new T.PerspectiveCamera(37,1,.001,100);
+ let cam=perspective;
+ world.add(new T.HemisphereLight(0xe7f3ff,0x9ab4d0,1.18));
+ function sun(x,y,z,col,power){let lamp=new T.DirectionalLight(col,power);lamp.position.set(x,y,z);world.add(lamp)}
+ sun(-2,4,3,0xfff3df,2.25);sun(2,1,-2,0x9cdaff,3.3);sun(1,-2,1,0xd4e7ff,.54);
+ const starPoints=[];let seed=734;
+ function random(){seed=(seed*16807)%2147483647;return seed/2147483647}
+ for(let i=0;i<3000;i++)starPoints.push(...new T.Vector3(random()-.5,random()-.5,random()-.5).normalize().multiplyScalar(28).toArray());
+ const stars=new T.BufferGeometry();stars.setAttribute('position',new T.Float32BufferAttribute(starPoints,3));world.add(new T.Points(stars,new T.PointsMaterial({size:.034,color:0x9cc5e9,opacity:.65,transparent:true})));
+ /*VISUALS*/
+ const R=make(data.parts.base),B=make(data.parts.target),H=make(data.parts.pad),S=make(data.parts.slider);
+ const collars=[-1,1].map(side=>{
+  const stop=new T.Mesh(new T.CylinderGeometry(.010,.010,.006,32),new T.MeshStandardMaterial({color:0xe27338,metalness:.3,roughness:.38}));
+  stop.rotation.z=Math.PI/2;stop.position.y=side*.056;world.add(stop);return stop
+ });
+ const points=[];
+ for(let i=0;i<=240;i++){let a=14*Math.PI*i/240;points.push(new T.Vector3(.08*i/240,.030*Math.sin(a),.030*Math.cos(a)))}
+ const coil=new T.Mesh(new T.TubeGeometry(new T.CatmullRomCurve3(points),260,.0027,9,false),new T.MeshStandardMaterial({color:0xf6bc55,roughness:.34,metalness:.35}));
+ const sleeve=new T.Mesh(new T.CylinderGeometry(.044,.044,1,64),new T.MeshStandardMaterial({color:0xff9e42,roughness:.6}));
+ sleeve.rotation.z=Math.PI/2;world.add(coil,sleeve);
+ const guide=contactGuide(H,data.radius,0);
+ const arrows=[-1,1].map(x=>{
+  let a=new T.ArrowHelper(new T.Vector3(x,0,0),new T.Vector3(),.1,0xff9f31);
+  for(let piece of [a.line,a.cone]){piece.material.depthTest=false;piece.material.depthWrite=false;piece.material.transparent=true;piece.renderOrder=12}
+  world.add(a);return a});
+ const spot=new T.Mesh(new T.SphereGeometry(.003,24,12),new T.MeshBasicMaterial({color:0xffde74,depthTest:false,transparent:true}));spot.renderOrder=13;world.add(spot);
+ const origin=new T.Vector3();let yaw,pitch,distance,drag=null;
+ function resize(){
+  let w=area.clientWidth,h=area.clientHeight;renderer.setSize(w,h,false);perspective.aspect=w/h;perspective.updateProjectionMatrix()
+ }
+ cameraReset=()=>{
+   [yaw,pitch,distance]=[[-1.04,.28,8.8],[-.71,.20,.85],[0,.06,.37],[.09,.12,.69]][view];
+   origin.set([-.68,-1.96,-1.845,-1.975][view],0,0);resize();
+ };
+ let el=renderer.domElement;
+ el.onpointerdown=e=>{el.setPointerCapture(e.pointerId);drag=[e.clientX,e.clientY]};
+ el.onpointerup=el.onpointercancel=()=>drag=null;
+ el.onpointermove=e=>{if(!drag)return;yaw-=(e.clientX-drag[0])*.008;pitch=Math.min(1.48,Math.max(-1.48,pitch+(e.clientY-drag[1])*.008));drag=[e.clientX,e.clientY];render()};
+ el.addEventListener("wheel",e=>{e.preventDefault();distance=Math.min(18,Math.max(.11,distance*Math.exp(e.deltaY*.001)));render()},{passive:false});
+ paint3D=r=>{
+
+   R.position.x=r[1];S.position.x=r[2];H.position.x=r[3];B.position.x=r[4];
+   const anchor=r[1]+data.mount, lip=r[2]+.007, footBack=r[3]+data.foot_back;
+   for(const stop of collars)stop.position.x=r[2]+r[5]-m.limit-.010;
+   coil.position.x=anchor;coil.scale.x=(r[2]-.007-anchor)/.08;
+   sleeve.position.x=(lip+footBack)*.5;sleeve.scale.y=footBack-lip;
+   if(view===2)origin.x=r[2]+.007;
+   if(view===3)origin.x=r[2]-.015;
+   guide.visible=$('guide').checked;
+   for(const mesh of cover)mesh.visible=view===0||view===1;
+   if(view===1)origin.x=r[1]-.045;
+   aimCamera(distance,yaw,pitch,origin);
+   const p=new T.Vector3(r[4]+data.face,0,0);
+   spot.visible=r[8]>.001;spot.position.copy(p);spot.scale.setScalar(distance*1.15);
+   for(let a of arrows){a.visible=spot.visible;a.position.copy(p);let l=distance*(.026+.11*r[8]/m.peak_N);a.setLength(l,.2*l,.12*l)}
+   renderer.render(world,cam);
+   beginTags();
+   if($('tags').checked&&view===2){
+     const high=area.clientWidth<500?.24:.196;
+     label("缓冲机构 s",anchor+coil.scale.x*.04,.028,.009,.20,high,"#ffc555");
+     label("滑块",r[2],-.044,.009,.28,.816,"#59dfce");
+     label("缓冲垫 q",sleeve.position.x,.041,.015,.49,high,"#ff9c48");
+     label("接触足端",r[3]+.036,-.048,.025,.75,.816,"#d0e1ff");
+     label("目标面",p.x,.049,.03,.82,high,"#b2cff1");
+   }
+   if($('tags').checked&&view===3){
+     label("导轨",anchor+.020,.056,0,.42,.22,"#c4def5");
+     label("压缩止挡",collars[0].position.x,-.056,0,.44,.80,"#f5a05a");
+     label("缓冲垫",sleeve.position.x,.043,.01,.68,.22,"#ffa955");
+     label("接触足端",r[3]+.036,-.048,.022,.71,.80,"#d0e1ff");
+   }
+   if($('tags').checked&&view<2){
+     const wide=view===0;
+     label("机器人卫星",R.position.x-.185,.10,.055,wide?.27:.20,wide?.22:.217,"#74c6ff");
+     if(wide)label("目标星",B.position.x-.90,.92,.38,.65,.195,"#ffcf6d");
+     else label("目标接触面",p.x,-.106,.15,.79,.78,"#c2d6ed");
+   }
+   if(guide.visible&&view!==0&&$('tags').checked){
+      label("Hertz 等效球",H.position.x,-.046,.018,.513,.814,"#71f3ff");
+   }
+ };
+ new ResizeObserver(()=>{resize();if(rows)render()}).observe(area);
+}
+
+function indexAt(t){
+ let lo=0,hi=rows.length-1;while(lo<hi){let mid=(lo+hi)>>1;if(rows[mid][0]<t)lo=mid+1;else hi=mid}return lo
+}
+
+function sample(t){
+ let k=indexAt(t),b=rows[k],a=rows[Math.max(0,k-1)],u=k?Math.min(1,(t-a[0])/(b[0]-a[0])):0;
+ let r=a.map((v,i)=>v+(b[i]-v)*u);r[9]=m.lock_s!==null&&t>=m.lock_s;return r
+}
+const duration=()=>m.duration_s;
+function limits(){return $('zoom').checked?[m.geo_touch_s-.006,m.geo_touch_s+.12]:[0,duration()]}
+function plot(id,isForce){
+ const cv=$(id),ctx=cv.getContext('2d'),w=cv.clientWidth,h=cv.clientHeight;
+ const scale=Math.min(devicePixelRatio,2),[start,end]=limits(),hi=isForce?Math.ceil(m.peak_N/10)*10:100;
+ cv.width=w*scale;cv.height=h*scale;ctx.scale(scale,scale);
+ const X=t=>40+(w-60)*(t-start)/(end-start),Y=v=>h-24-(h-35)*v/hi;
+ ctx.font='11px Consolas,monospace';ctx.fillStyle='#4d6377';ctx.lineWidth=1;
+ for(let i=0;i<=2;i++){let val=hi*i/2,y=Y(val);ctx.strokeStyle='#d9e4eb';ctx.beginPath();ctx.moveTo(40,y);ctx.lineTo(w-20,y);ctx.stroke();ctx.textAlign='right';ctx.fillText(val.toString(),32,y+4)}
+ ctx.textAlign='center';for(let j=0;j<=4;j++){let t=start+(end-start)*j/4;ctx.fillText(fmt(t*1000,0),X(t),h-6)}ctx.fillText("ms",14,h-6);
+ ctx.save();ctx.beginPath();ctx.rect(39,4,w-58,h-24);ctx.clip();
+ if(m.stop_s!==null){ctx.fillStyle='#cf784322';ctx.fillRect(X(m.stop_s),4,X(m.release_s)-X(m.stop_s),h-28)}
+ if(m.lock_s!==null){ctx.fillStyle='#d8762099';ctx.fillRect(X(m.lock_s),4,1.5,h-28)}
+ function curve(field,unit,color,dash){
+   ctx.strokeStyle=color;ctx.lineWidth=2;ctx.setLineDash(dash);ctx.beginPath();
+   for(let i=Math.max(0,indexAt(start)-1);i<rows.length;i++){let row=rows[i];ctx.lineTo(X(row[0]),Y(row[field]*unit));if(row[0]>end)break}
+   ctx.stroke();ctx.setLineDash([])
+ }
+ if(isForce)curve(8,1,'#254e76',[]);else{curve(5,100/m.limit,'#078c87',[]);curve(6,100/data.summary.q_limit,'#db7a28',[5,3])}
+ if(now>=start&&now<=end){ctx.fillStyle='#112a47';ctx.fillRect(X(now)-.75,4,1.5,h-28)}
+ ctx.restore();cv.onclick=e=>{pause();jump(start+(end-start)*(e.offsetX-40)/(w-60))}
+}
+function render(){
+ let r=sample(now),hit=r[7]<0,stop=m.stop_s!==null&&now>=m.stop_s&&now<m.release_s;
+ $('phase').textContent=stop?'机构触限':now<m.geo_touch_s?'自由接近':now>=m.geo_last_end_s?'已分离':hit?'接触传力':'暂时分离';
+ $('phase').classList.toggle('hit',hit);$('lock').classList.toggle('on',r[9]);
+ $('lock').textContent=r[9]?'缓冲垫已锁止':m.lock_pad?'缓冲垫未锁止':'可逆对照';
+ $('clock').textContent=fmt(now*1000,3);$('time').value=Math.round(now/duration()*10000);
+ $('f').textContent=fmt(r[8],3);$('gt').textContent=hit?'界面压入 δ / mm':'界面间隙 / mm';$('gap').textContent=fmt(Math.abs(r[7])*1000,4);
+ for(let [key,val,lim] of [['s',r[5],m.limit],['q',r[6],data.summary.q_limit]]){
+   $(key+'bar').style.width=Math.max(0,Math.min(100,100*val/lim))+'%';
+   $(key+'text').textContent=fmt(1000*val,3)+' / '+fmt(1000*lim,0)
+ }
+ for(let b of $('events').children)b.classList.toggle('active',Math.abs(now-Number(b.dataset.t))<1e-8);
+ paint3D(r);plot('forceplot',true);plot('strokeplot',false)
+}
+function jump(t){now=Math.max(0,Math.min(t,duration()));render()}
+function pause(){playing=false;$('play').textContent="▶ 播放"}
+function frame(t){if(!playing)return;now+=Math.min(.1,(t-last)/1000)*Number($('rate').value);last=t;jump(now);if(now>=duration())pause();else requestAnimationFrame(frame)}
+function table(headers,list){return '<table><thead><tr>'+headers.map(h=>'<th>'+h+'</th>').join('')+'</tr></thead><tbody>'+list.map(([marked,vals])=>'<tr class="'+(marked?'chosen':'')+'">'+vals.map(v=>'<td>'+v+'</td>').join('')+'</tr>').join('')+'</tbody></table>'}
+
+const names=['基准正碰','高速触限','短行程','关闭垫锁止'];
+function loadRun(){
+ pause();scene=data.scenes[selected];rows=scene.series;m=scene.stats;
+ [...$('scenes').children].forEach((b,i)=>{b.classList.toggle('active',i===selected);b.setAttribute('aria-pressed',i===selected)});
+ $('end').textContent='/ '+fmt(duration()*1000,0)+' ms';$('desc').textContent=fmt(m.speed,2)+' m/s　·　机构上限 '+fmt(1000*m.limit,0)+' mm　·　计算步长 25 μs';
+ const time=t=>t==null?'—':fmt(t*1000,3);
+ const vals=[['垫锁止 / ms',time(m.lock_s)],['首次触限 / ms',time(m.stop_s)],['离开止挡 / ms',time(m.release_s)],['最大行程 / mm',fmt(m.max_s_m*1000,4)],['界面峰值 / N',fmt(m.peak_N,3)]];
+ $('numbers').innerHTML=vals.map(([k,v])=>'<div><small>'+k+'</small><b>'+v+'</b></div>').join('');
+ $('trace').href=m.key+'.csv';
+ $('interpret').textContent=(!m.lock_pad?'仅关闭不可逆锁止，保留 5 mm 上限。卸载后缓冲垫可回弹。':m.stop_s===null?'缓冲垫先到达 5 mm，机构继续压缩，离上限还剩 '+fmt(1000*(m.limit-m.max_s_m),3)+' mm。':'机构在上限停留约 '+fmt(1000*(m.release_s-m.stop_s),3)+' ms 后回程，止挡正向冲量为 '+fmt(m.s_stop_impulse_Ns,4)+' N·s。')+' 1.2 s 时垫压缩量为 '+fmt(1000*m.end_q_m,3)+' mm，机构行程为 '+fmt(1000*m.end_s_m,3)+' mm。';
+ $('ends').textContent='几何接触共 '+m.geo_episodes+' 段　·　首次分离 '+time(m.geo_first_end_s)+' ms　·　最后分离 '+time(m.geo_last_end_s)+' ms　·　界面冲量 '+fmt(m.impulse_Ns,5)+' N·s';
+ $('steps').innerHTML=table(['步长 / μs','界面峰值 / N','止挡峰值 / N','止挡冲量 / N·s','行程 / mm','最大能量残差 / mJ'],scene.steps.map(d=>[d.h_s===m.h_s,[Math.round(d.h_s*1e6),fmt(d.peak_N),fmt(d.s_stop_peak_N),fmt(d.s_stop_impulse_Ns,5),fmt(d.max_s_m*1000,5),fmt(d.max_residual_J*1000,5)]]));
+ $('comparison').innerHTML=table(['工况','速度 / m·s⁻¹','行程上限 / mm','最大行程 / mm','末态 q / mm','末态 s / mm','峰值 / N'],data.scenes.map(({stats:d},i)=>[i===selected,[names[i],fmt(d.speed,2),fmt(d.limit*1000,0),fmt(d.max_s_m*1000,4),fmt(d.end_q_m*1000),fmt(d.end_s_m*1000),fmt(d.peak_N)]]));
+ const s=data.summary;$('quality').textContent=s.runs+' 组计算，'+(s.checks-s.failures.length)+' / '+s.checks+' 项检查通过。颜色标注中，橙色竖线为垫锁止，浅色阴影为机构停在上限的区间。';
+ $('events').replaceChildren();
+ for(let [name,t] of [['初触',m.geo_touch_s],[m.lock_pad?'垫锁止':'垫触顶',m.q_limit_s],['压力峰值',m.peak_s],['最大行程',m.stop_s==null?m.max_s_time_s:null],['机构触限',m.stop_s],['止挡释放',m.release_s],['最后分离',m.geo_last_end_s],['末态',duration()]].filter(p=>p[1]!=null).sort((a,b)=>a[1]-b[1])){
+  const b=document.createElement('button');b.textContent=name;b.dataset.t=t;b.title=time(t)+' ms';b.onclick=()=>{pause();jump(t)};$('events').append(b)
+ }
+ jump(0)
+}
+function setCamera(i){view=i;activate("cams","c",view);cameraReset();render()}
+for(const b of $('cams').children)b.onclick=()=>setCamera(+b.dataset.c);
+[...$('scenes').children].forEach((b,i)=>b.onclick=()=>{selected=i;loadRun()});
+$('play').onclick=()=>{if(playing)return pause();if(now>=duration())now=0;playing=true;$('play').textContent='Ⅱ 暂停';last=performance.now();requestAnimationFrame(frame)};
+$('reset').onclick=()=>{pause();jump(0)};$('zoom').onchange=render;
+
+
+$('time').oninput=e=>{pause();jump(duration()*e.target.value/10000)};
+window.addEventListener('resize',()=>{if(rows)render()});
+try{initView()}catch(e){console.error(e);$('fallback').hidden=false}
+cameraReset();activate("cams","c",view);loadRun();
+</script></body></html>

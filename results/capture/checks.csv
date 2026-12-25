@@ -1,0 +1,396 @@
+﻿case,h_s,check,error,limit,passed
+unit,0.0,gate g=0.0 vt=0.009999999999999998,0.0,0,True
+unit,0.0,gate g=0.0 vt=0.01,0.0,0,True
+unit,0.0,gate g=-0.0001 vt=0.011,0.0,0,True
+unit,0.0,gate g=1e-09 vt=0.0,0.0,0,True
+unit,0.0,gate g=-0.0001 vt=0.004,0.0,0,True
+unit,0.0,pull at 1 mm vn=-0.1,0.0,1e-11,True
+unit,0.0,pull at 1 mm vn=0.0,0.0,1e-11,True
+unit,0.0,pull at 1 mm vn=0.1,0.0,1e-11,True
+unit,0.0,return at s/limit=1/8 B=0.0,0.0,1e-10,True
+unit,0.0,return at s/limit=1/8 B=0.25,0.0,1e-10,True
+unit,0.0,return at s/limit=1/8 B=0.5,0.0,1e-10,True
+unit,0.0,return at s/limit=1/8 B=1.0,0.0,1e-10,True
+unit,0.0,compression from negative travel,0.0,0,True
+unit,0.0,return below zero,0.0,0,True
+unit,0.0,co-rotation rate,1.7347234759768069e-18,1e-12,True
+unit,0.0,axis 0 1 mm + 2 mm/s at half weight,4.965068306494546e-16,1e-12,True
+unit,0.0,axis 0 action reaction,0.0,1e-12,True
+unit,0.0,axis 0 target torque eq. 2-43,7.757919228897728e-18,1e-12,True
+unit,0.0,axis 1 1 mm + 2 mm/s at half weight,4.965068306494546e-16,1e-12,True
+unit,0.0,axis 1 action reaction,0.0,1e-12,True
+unit,0.0,axis 1 target torque eq. 2-43,8.882123003718052e-16,1e-12,True
+unit,0.0,axis 2 1 mm + 2 mm/s at half weight,0.0,1e-12,True
+unit,0.0,axis 2 action reaction,0.0,1e-12,True
+unit,0.0,axis 2 target torque eq. 2-43,0.0,1e-12,True
+unit,0.0,return stop released=False,0.0,0,True
+unit,0.0,upper stop retained released=False,0.0,0,True
+unit,0.0,return stop released=True,0.0,0,True
+unit,0.0,upper stop retained released=True,0.0,0,True
+unit,0.0,scenario set,0.0,0,True
+center,2.5e-05,classification,0.0,0,True
+center,2.5e-05,touch,1.3754553052081064e-12,1e-08,True
+center,2.5e-05,travel bounds,5.984795992119984e-17,1e-08,True
+center,2.5e-05,pad stays locked,1.6219664500383146e-16,1e-08,True
+center,2.5e-05,final pad compression,1.6219664500383146e-16,1e-08,True
+center,2.5e-05,linear momentum,9.776623954849128e-12,1e-08,True
+center,2.5e-05,angular momentum,2.7746398104000393e-18,1e-06,True
+center,2.5e-05,energy / initial energy,0.00012854465609242932,0.01,True
+center,2.5e-05,target vector force balance,6.135830732389991e-11,1e-06,True
+center,2.5e-05,four-body axial balance,6.135829480136482e-11,1e-06,True
+center,2.5e-05,compression and tension overlap N,0.0,0.0001,True
+center,2.5e-05,velocity at crossing,3.091466969880136e-16,1e-07,True
+center,2.5e-05,gap and lateral speed,0.0,0,True
+center,2.5e-05,valve timing,8.673617379884035e-18,1e-12,True
+center,2.5e-05,subsequent lock and stroke,0.0,0,True
+center,2.5e-05,engagement timing,0.0,1e-12,True
+center,2.5e-05,fully engaged,0.0,1e-14,True
+center,2.5e-05,finite fixture response,0.0,0,True
+center,2.5e-05,fixture dissipation,0.0,0,True
+center,2.5e-05,"hold anchor bound, m",0.00011292896260406415,0.0002,True
+center,2.5e-05,"final anchor rate, m/s",5.730686344455893e-07,1e-05,True
+center,2.5e-05,pull on opening,0.0,0,True
+center,2.5e-05,positive tensile damping loss,0.0,0,True
+center,2.5e-05,negative travel allowed,0.0,0,True
+center,2.5e-05,increasing sample time,0.0,0,True
+center,2.5e-05,phase flag,0.0,0,True
+center,2.5e-05,weight linear schedule,0.0,1e-12,True
+center,2.5e-05,B linear schedule,0.0,1e-12,True
+center,2.5e-05,pull law,0.0,1e-10,True
+center,2.5e-05,sign change,0.0,0,True
+center,2.5e-05,rest at capture,0.0,1e-12,True
+short,2.5e-05,classification,0.0,0,True
+short,2.5e-05,touch,1.3754553052081064e-12,1e-08,True
+short,2.5e-05,travel bounds,1.0581813203458523e-16,1e-08,True
+short,2.5e-05,pad stays locked,1.6219664500383146e-16,1e-08,True
+short,2.5e-05,final pad compression,5.984795992119984e-17,1e-08,True
+short,2.5e-05,linear momentum,9.85744819104184e-12,1e-08,True
+short,2.5e-05,angular momentum,3.291203998766776e-18,1e-06,True
+short,2.5e-05,energy / initial energy,0.0011157937130194342,0.01,True
+short,2.5e-05,target vector force balance,5.361400212677836e-11,1e-06,True
+short,2.5e-05,four-body axial balance,5.512390544026857e-11,1e-06,True
+short,2.5e-05,compression and tension overlap N,0.0,0.0001,True
+short,2.5e-05,velocity at crossing,1.591866287193758e-15,1e-07,True
+short,2.5e-05,gap and lateral speed,0.0,0,True
+short,2.5e-05,valve timing,8.673617379884035e-18,1e-12,True
+short,2.5e-05,subsequent lock and stroke,0.0,0,True
+short,2.5e-05,engagement timing,0.0,1e-12,True
+short,2.5e-05,fully engaged,0.0,1e-14,True
+short,2.5e-05,finite fixture response,0.0,0,True
+short,2.5e-05,fixture dissipation,0.0,0,True
+short,2.5e-05,"hold anchor bound, m",0.00011268116936458128,0.0002,True
+short,2.5e-05,"final anchor rate, m/s",5.591846102327193e-07,1e-05,True
+short,2.5e-05,pull on opening,0.0,0,True
+short,2.5e-05,positive tensile damping loss,0.0,0,True
+short,2.5e-05,negative travel allowed,0.0,0,True
+short,2.5e-05,hard stop,1.0581813203458523e-16,1e-09,True
+short,2.5e-05,increasing sample time,0.0,0,True
+short,2.5e-05,phase flag,0.0,0,True
+short,2.5e-05,weight linear schedule,0.0,1e-12,True
+short,2.5e-05,B linear schedule,0.0,1e-12,True
+short,2.5e-05,pull law,0.0,1e-10,True
+short,2.5e-05,sign change,0.0,0,True
+short,2.5e-05,rest at capture,0.0,1e-12,True
+off,2.5e-05,classification,0.0,0,True
+off,2.5e-05,touch,1.3754553052081064e-12,1e-08,True
+off,2.5e-05,travel bounds,5.984795992119984e-17,1e-08,True
+off,2.5e-05,pad stays locked,1.6219664500383146e-16,1e-08,True
+off,2.5e-05,final pad compression,1.6219664500383146e-16,1e-08,True
+off,2.5e-05,linear momentum,1.957101147809226e-12,1e-08,True
+off,2.5e-05,angular momentum,5.223920610964313e-18,1e-06,True
+off,2.5e-05,energy / initial energy,0.00010729595054498946,0.01,True
+off,2.5e-05,target vector force balance,2.8065771928709182e-11,1e-06,True
+off,2.5e-05,four-body axial balance,3.3025582268919607e-11,1e-06,True
+off,2.5e-05,compression and tension overlap N,0.0,0.0001,True
+off,2.5e-05,noncapture separation,0.0,0,True
+off,2.5e-05,no negative travel,0.0,1e-10,True
+off,2.5e-05,no valve switch,0.0,0,True
+off,2.5e-05,no parallel load,0.0,0,True
+off,2.5e-05,no holding phase,0.0,0,True
+off,2.5e-05,no tension,0.0,0,True
+off,2.5e-05,increasing sample time,0.0,0,True
+off,2.5e-05,phase flag,0.0,0,True
+off,2.5e-05,weight linear schedule,0.0,1e-12,True
+off,2.5e-05,B linear schedule,0.0,1e-12,True
+off,2.5e-05,pull law,0.0,1e-10,True
+adhesive,2.5e-05,classification,0.0,0,True
+adhesive,2.5e-05,touch,1.3754553052081064e-12,1e-08,True
+adhesive,2.5e-05,travel bounds,5.984795992119984e-17,1e-08,True
+adhesive,2.5e-05,pad stays locked,1.6219664500383146e-16,1e-08,True
+adhesive,2.5e-05,final pad compression,5.984795992119984e-17,1e-08,True
+adhesive,2.5e-05,linear momentum,9.78728209588553e-12,1e-08,True
+adhesive,2.5e-05,angular momentum,1.1053431124587601e-17,1e-06,True
+adhesive,2.5e-05,energy / initial energy,9.876865851077275e-05,0.01,True
+adhesive,2.5e-05,target vector force balance,7.471204210851567e-11,1e-06,True
+adhesive,2.5e-05,four-body axial balance,7.471201435294006e-11,1e-06,True
+adhesive,2.5e-05,compression and tension overlap N,0.0,0.0001,True
+adhesive,2.5e-05,velocity at crossing,3.091466969880136e-16,1e-07,True
+adhesive,2.5e-05,gap and lateral speed,0.0,0,True
+adhesive,2.5e-05,valve timing,8.673617379884035e-18,1e-12,True
+adhesive,2.5e-05,subsequent lock and stroke,0.0,0,True
+adhesive,2.5e-05,pull on opening,0.0,0,True
+adhesive,2.5e-05,positive tensile damping loss,0.0,0,True
+adhesive,2.5e-05,negative travel allowed,0.0,0,True
+adhesive,2.5e-05,no parallel load,0.0,0,True
+adhesive,2.5e-05,no holding phase,0.0,0,True
+adhesive,2.5e-05,increasing sample time,0.0,0,True
+adhesive,2.5e-05,phase flag,0.0,0,True
+adhesive,2.5e-05,weight linear schedule,0.0,1e-12,True
+adhesive,2.5e-05,B linear schedule,0.0,1e-12,True
+adhesive,2.5e-05,pull law,0.0,1e-10,True
+adhesive,2.5e-05,sign change,0.0,0,True
+adhesive,2.5e-05,rest at capture,0.0,1e-12,True
+fixture,2.5e-05,classification,0.0,0,True
+fixture,2.5e-05,touch,1.3754553052081064e-12,1e-08,True
+fixture,2.5e-05,travel bounds,5.984795992119984e-17,1e-08,True
+fixture,2.5e-05,pad stays locked,1.6219664500383146e-16,1e-08,True
+fixture,2.5e-05,final pad compression,5.984795992119984e-17,1e-08,True
+fixture,2.5e-05,linear momentum,9.733991390703522e-12,1e-08,True
+fixture,2.5e-05,angular momentum,2.7730331847031554e-18,1e-06,True
+fixture,2.5e-05,energy / initial energy,0.00013275921144837195,0.01,True
+fixture,2.5e-05,target vector force balance,4.4851033751894124e-11,1e-06,True
+fixture,2.5e-05,four-body axial balance,4.571591716295842e-11,1e-06,True
+fixture,2.5e-05,compression and tension overlap N,0.0,0.0001,True
+fixture,2.5e-05,velocity at crossing,3.091466969880136e-16,1e-07,True
+fixture,2.5e-05,gap and lateral speed,0.0,0,True
+fixture,2.5e-05,valve timing,8.673617379884035e-18,1e-12,True
+fixture,2.5e-05,subsequent lock and stroke,0.0,0,True
+fixture,2.5e-05,engagement timing,0.0,1e-12,True
+fixture,2.5e-05,fully engaged,0.0,1e-14,True
+fixture,2.5e-05,finite fixture response,0.0,0,True
+fixture,2.5e-05,fixture dissipation,0.0,0,True
+fixture,2.5e-05,"hold anchor bound, m",1.7568250099131433e-07,0.0002,True
+fixture,2.5e-05,"final anchor rate, m/s",9.953738095911864e-09,1e-05,True
+fixture,2.5e-05,no tension,0.0,0,True
+fixture,2.5e-05,increasing sample time,0.0,0,True
+fixture,2.5e-05,phase flag,0.0,0,True
+fixture,2.5e-05,weight linear schedule,0.0,1e-12,True
+fixture,2.5e-05,B linear schedule,0.0,1e-12,True
+fixture,2.5e-05,pull law,0.0,1e-10,True
+fixture,2.5e-05,sign change,0.0,0,True
+fixture,2.5e-05,rest at capture,0.0,1e-12,True
+slow_side,2.5e-05,classification,0.0,0,True
+slow_side,2.5e-05,touch,1.3754553052081064e-12,1e-08,True
+slow_side,2.5e-05,travel bounds,4.2121601345757043e-13,1e-08,True
+slow_side,2.5e-05,pad stays locked,4.2121601345757043e-13,1e-08,True
+slow_side,2.5e-05,final pad compression,4.2116050230633917e-13,1e-08,True
+slow_side,2.5e-05,linear momentum,5.10445576000998e-12,1e-08,True
+slow_side,2.5e-05,angular momentum,4.442724269635322e-09,1e-06,True
+slow_side,2.5e-05,energy / initial energy,0.00012853358418867398,0.01,True
+slow_side,2.5e-05,target vector force balance,6.694275704202649e-11,1e-06,True
+slow_side,2.5e-05,compression and tension overlap N,0.0,0.0001,True
+slow_side,2.5e-05,velocity at crossing,6.75095160179011e-16,1e-07,True
+slow_side,2.5e-05,gap and lateral speed,0.0,0,True
+slow_side,2.5e-05,valve timing,8.673617379884035e-18,1e-12,True
+slow_side,2.5e-05,subsequent lock and stroke,0.0,0,True
+slow_side,2.5e-05,engagement timing,0.0,1e-12,True
+slow_side,2.5e-05,fully engaged,0.0,1e-14,True
+slow_side,2.5e-05,finite fixture response,0.0,0,True
+slow_side,2.5e-05,fixture dissipation,0.0,0,True
+slow_side,2.5e-05,"hold anchor bound, m",0.0001116158645803675,0.0002,True
+slow_side,2.5e-05,"final anchor rate, m/s",2.839266595239554e-06,1e-05,True
+slow_side,2.5e-05,pull on opening,0.0,0,True
+slow_side,2.5e-05,positive tensile damping loss,0.0,0,True
+slow_side,2.5e-05,negative travel allowed,0.0,0,True
+slow_side,2.5e-05,transverse load transmitted,0.0,0,True
+slow_side,2.5e-05,increasing sample time,0.0,0,True
+slow_side,2.5e-05,phase flag,0.0,0,True
+slow_side,2.5e-05,weight linear schedule,0.0,1e-12,True
+slow_side,2.5e-05,B linear schedule,0.0,1e-12,True
+slow_side,2.5e-05,pull law,0.0,1e-10,True
+slow_side,2.5e-05,sign change,0.0,0,True
+slow_side,2.5e-05,rest at capture,0.0,1e-12,True
+miss,2.5e-05,classification,0.0,0,True
+miss,2.5e-05,touch,1.3754553052081064e-12,1e-08,True
+miss,2.5e-05,travel bounds,5.984795992119984e-17,1e-08,True
+miss,2.5e-05,pad stays locked,3.6190061364349546e-13,1e-08,True
+miss,2.5e-05,final pad compression,3.619214303252072e-13,1e-08,True
+miss,2.5e-05,linear momentum,1.889314168467488e-12,1e-08,True
+miss,2.5e-05,angular momentum,1.0733285666358366e-10,1e-06,True
+miss,2.5e-05,energy / initial energy,0.00010702741947635827,0.01,True
+miss,2.5e-05,target vector force balance,2.8847424449205083e-11,1e-06,True
+miss,2.5e-05,compression and tension overlap N,0.0,0.0001,True
+miss,2.5e-05,noncapture separation,0.0,0,True
+miss,2.5e-05,no negative travel,0.0,1e-10,True
+miss,2.5e-05,no valve switch,0.0,0,True
+miss,2.5e-05,no parallel load,0.0,0,True
+miss,2.5e-05,no holding phase,0.0,0,True
+miss,2.5e-05,no tension,0.0,0,True
+miss,2.5e-05,repeated rejection,0.0,0,True
+miss,2.5e-05,increasing sample time,0.0,0,True
+miss,2.5e-05,phase flag,0.0,0,True
+miss,2.5e-05,weight linear schedule,0.0,1e-12,True
+miss,2.5e-05,B linear schedule,0.0,1e-12,True
+miss,2.5e-05,pull law,0.0,1e-10,True
+center,5e-05,classification,0.0,0,True
+center,5e-05,touch,1.091710055689532e-12,1e-08,True
+center,5e-05,travel bounds,5.984795992119984e-17,1e-08,True
+center,5e-05,pad stays locked,1.6219664500383146e-16,1e-08,True
+center,5e-05,final pad compression,1.6219664500383146e-16,1e-08,True
+center,5e-05,linear momentum,4.842348744205083e-12,1e-08,True
+center,5e-05,angular momentum,6.346005617969938e-18,1e-06,True
+center,5e-05,energy / initial energy,0.0002557988050025075,0.01,True
+center,5e-05,target vector force balance,6.100780991502575e-11,1e-06,True
+center,5e-05,four-body axial balance,6.10078171791803e-11,1e-06,True
+center,5e-05,compression and tension overlap N,0.0,0.0001,True
+center,5e-05,velocity at crossing,2.1165455999499484e-15,1e-07,True
+center,5e-05,gap and lateral speed,0.0,0,True
+center,5e-05,valve timing,8.673617379884035e-18,1e-12,True
+center,5e-05,subsequent lock and stroke,0.0,0,True
+center,5e-05,engagement timing,0.0,1e-12,True
+center,5e-05,fully engaged,0.0,1e-14,True
+center,5e-05,finite fixture response,0.0,0,True
+center,5e-05,fixture dissipation,0.0,0,True
+center,5e-05,"hold anchor bound, m",0.00011283536553774454,0.0002,True
+center,5e-05,"final anchor rate, m/s",5.727765713696084e-07,1e-05,True
+center,5e-05,pull on opening,0.0,0,True
+center,5e-05,positive tensile damping loss,0.0,0,True
+center,5e-05,negative travel allowed,0.0,0,True
+short,5e-05,classification,0.0,0,True
+short,5e-05,touch,1.091710055689532e-12,1e-08,True
+short,5e-05,travel bounds,3.2786273695961654e-16,1e-08,True
+short,5e-05,pad stays locked,1.6219664500383146e-16,1e-08,True
+short,5e-05,final pad compression,5.984795992119984e-17,1e-08,True
+short,5e-05,linear momentum,4.846789636303583e-12,1e-08,True
+short,5e-05,angular momentum,7.43180814165336e-18,1e-06,True
+short,5e-05,energy / initial energy,0.0022329066595478454,0.01,True
+short,5e-05,target vector force balance,2.6795454743933078e-11,1e-06,True
+short,5e-05,four-body axial balance,5.014033632733117e-11,1e-06,True
+short,5e-05,compression and tension overlap N,0.0,0.0001,True
+short,5e-05,velocity at crossing,3.571565244216229e-15,1e-07,True
+short,5e-05,gap and lateral speed,0.0,0,True
+short,5e-05,valve timing,8.673617379884035e-18,1e-12,True
+short,5e-05,subsequent lock and stroke,0.0,0,True
+short,5e-05,engagement timing,0.0,1e-12,True
+short,5e-05,fully engaged,0.0,1e-14,True
+short,5e-05,finite fixture response,0.0,0,True
+short,5e-05,fixture dissipation,0.0,0,True
+short,5e-05,"hold anchor bound, m",0.00011258740167341408,0.0002,True
+short,5e-05,"final anchor rate, m/s",5.5887895285614e-07,1e-05,True
+short,5e-05,pull on opening,0.0,0,True
+short,5e-05,positive tensile damping loss,0.0,0,True
+short,5e-05,negative travel allowed,0.0,0,True
+short,5e-05,hard stop,3.2786273695961654e-16,1e-09,True
+slow_side,5e-05,classification,0.0,0,True
+slow_side,5e-05,touch,1.091710055689532e-12,1e-08,True
+slow_side,5e-05,travel bounds,3.013951935249004e-13,1e-08,True
+slow_side,5e-05,pad stays locked,3.013951935249004e-13,1e-08,True
+slow_side,5e-05,final pad compression,1.752391634579631e-13,1e-08,True
+slow_side,5e-05,linear momentum,2.635251328311496e-12,1e-08,True
+slow_side,5e-05,angular momentum,3.797881202105365e-09,1e-06,True
+slow_side,5e-05,energy / initial energy,0.00025577787169645216,0.01,True
+slow_side,5e-05,target vector force balance,5.719693410249619e-11,1e-06,True
+slow_side,5e-05,compression and tension overlap N,0.0,0.0001,True
+slow_side,5e-05,velocity at crossing,5.086603594508619e-15,1e-07,True
+slow_side,5e-05,gap and lateral speed,0.0,0,True
+slow_side,5e-05,valve timing,8.673617379884035e-18,1e-12,True
+slow_side,5e-05,subsequent lock and stroke,0.0,0,True
+slow_side,5e-05,engagement timing,0.0,1e-12,True
+slow_side,5e-05,fully engaged,0.0,1e-14,True
+slow_side,5e-05,finite fixture response,0.0,0,True
+slow_side,5e-05,fixture dissipation,0.0,0,True
+slow_side,5e-05,"hold anchor bound, m",0.00011152253335440424,0.0002,True
+slow_side,5e-05,"final anchor rate, m/s",2.837878067624387e-06,1e-05,True
+slow_side,5e-05,pull on opening,0.0,0,True
+slow_side,5e-05,positive tensile damping loss,0.0,0,True
+slow_side,5e-05,negative travel allowed,0.0,0,True
+slow_side,5e-05,transverse load transmitted,0.0,0,True
+center,0.0001,classification,0.0,0,True
+center,0.0001,touch,1.4185874697147938e-13,1e-08,True
+center,0.0001,travel bounds,5.984795992119984e-17,1e-08,True
+center,0.0001,pad stays locked,1.6219664500383146e-16,1e-08,True
+center,0.0001,final pad compression,1.6219664500383146e-16,1e-08,True
+center,0.0001,linear momentum,2.4003021792395884e-12,1e-08,True
+center,0.0001,angular momentum,1.2697106385695387e-17,1e-06,True
+center,0.0001,energy / initial energy,0.0005236877256549939,0.01,True
+center,0.0001,target vector force balance,8.43947134399059e-12,1e-06,True
+center,0.0001,four-body axial balance,3.172913320970139e-11,1e-06,True
+center,0.0001,compression and tension overlap N,0.0,0.0001,True
+center,0.0001,velocity at crossing,2.0241986791941232e-15,1e-07,True
+center,0.0001,gap and lateral speed,0.0,0,True
+center,0.0001,valve timing,8.673617379884035e-18,1e-12,True
+center,0.0001,subsequent lock and stroke,0.0,0,True
+center,0.0001,engagement timing,0.0,1e-12,True
+center,0.0001,fully engaged,0.0,1e-14,True
+center,0.0001,finite fixture response,0.0,0,True
+center,0.0001,fixture dissipation,0.0,0,True
+center,0.0001,"hold anchor bound, m",0.00011264918455533568,0.0002,True
+center,0.0001,"final anchor rate, m/s",5.72196500895749e-07,1e-05,True
+center,0.0001,pull on opening,0.0,0,True
+center,0.0001,positive tensile damping loss,0.0,0,True
+center,0.0001,negative travel allowed,0.0,0,True
+short,0.0001,classification,0.0,0,True
+short,0.0001,touch,1.4185874697147938e-13,1e-08,True
+short,0.0001,travel bounds,3.2786273695961654e-16,1e-08,True
+short,0.0001,pad stays locked,1.6219664500383146e-16,1e-08,True
+short,0.0001,final pad compression,5.984795992119984e-17,1e-08,True
+short,0.0001,linear momentum,2.4633628470382973e-12,1e-08,True
+short,0.0001,angular momentum,1.492272744345606e-17,1e-06,True
+short,0.0001,energy / initial energy,0.004487049877185277,0.01,True
+short,0.0001,target vector force balance,1.3358203432289883e-11,1e-06,True
+short,0.0001,four-body axial balance,4.051514679304091e-11,1e-06,True
+short,0.0001,compression and tension overlap N,0.0,0.0001,True
+short,0.0001,velocity at crossing,4.674131085129217e-16,1e-07,True
+short,0.0001,gap and lateral speed,0.0,0,True
+short,0.0001,valve timing,8.673617379884035e-18,1e-12,True
+short,0.0001,subsequent lock and stroke,0.0,0,True
+short,0.0001,engagement timing,0.0,1e-12,True
+short,0.0001,fully engaged,0.0,1e-14,True
+short,0.0001,finite fixture response,0.0,0,True
+short,0.0001,fixture dissipation,0.0,0,True
+short,0.0001,"hold anchor bound, m",0.00011240088092234757,0.0002,True
+short,0.0001,"final anchor rate, m/s",5.582717922301104e-07,1e-05,True
+short,0.0001,pull on opening,0.0,0,True
+short,0.0001,positive tensile damping loss,0.0,0,True
+short,0.0001,negative travel allowed,0.0,0,True
+short,0.0001,hard stop,3.2786273695961654e-16,1e-09,True
+slow_side,0.0001,classification,0.0,0,True
+slow_side,0.0001,touch,1.4185874697147938e-13,1e-08,True
+slow_side,0.0001,travel bounds,8.318085803482589e-14,1e-08,True
+slow_side,0.0001,pad stays locked,1.2574229851791685e-13,1e-08,True
+slow_side,0.0001,final pad compression,1.1856748222127678e-13,1e-08,True
+slow_side,0.0001,linear momentum,1.2701096916162973e-12,1e-08,True
+slow_side,0.0001,angular momentum,2.8267610808192423e-09,1e-06,True
+slow_side,0.0001,energy / initial energy,0.0005236431249138543,0.01,True
+slow_side,0.0001,target vector force balance,1.8465628613404128e-11,1e-06,True
+slow_side,0.0001,compression and tension overlap N,0.0,0.0001,True
+slow_side,0.0001,velocity at crossing,3.613430420843053e-16,1e-07,True
+slow_side,0.0001,gap and lateral speed,0.0,0,True
+slow_side,0.0001,valve timing,8.673617379884035e-18,1e-12,True
+slow_side,0.0001,subsequent lock and stroke,0.0,0,True
+slow_side,0.0001,engagement timing,0.0,1e-12,True
+slow_side,0.0001,fully engaged,0.0,1e-14,True
+slow_side,0.0001,finite fixture response,0.0,0,True
+slow_side,0.0001,fixture dissipation,0.0,0,True
+slow_side,0.0001,"hold anchor bound, m",0.00011133688139875873,0.0002,True
+slow_side,0.0001,"final anchor rate, m/s",2.8351201372404814e-06,1e-05,True
+slow_side,0.0001,pull on opening,0.0,0,True
+slow_side,0.0001,positive tensile damping loss,0.0,0,True
+slow_side,0.0001,negative travel allowed,0.0,0,True
+slow_side,0.0001,transverse load transmitted,0.0,0,True
+center,2.5e-05,step set,0.0,0,True
+center,2.5e-05,last step difference capture_s,1.1747241143222897e-05,2e-05,True
+center,2.5e-05,last step difference max_stroke,1.438325713198907e-06,1e-05,True
+center,2.5e-05,last step difference max_pull,0.010282619592496545,0.05,True
+center,2.5e-05,last step difference max_fixture_force,6.761889640216623e-05,0.01,True
+center,2.5e-05,last step difference max_stretch,1.7964765630651414e-07,5e-06,True
+center,2.5e-05,energy refinement,0.0,0,True
+short,2.5e-05,step set,0.0,0,True
+short,2.5e-05,last step difference capture_s,1.1747240949155913e-05,2e-05,True
+short,2.5e-05,last step difference max_stroke,2.220446049250313e-16,1e-05,True
+short,2.5e-05,last step difference max_pull,0.014260289637142876,0.05,True
+short,2.5e-05,last step difference max_fixture_force,0.0009344706186613649,0.01,True
+short,2.5e-05,last step difference max_stretch,2.203291868951851e-07,5e-06,True
+short,2.5e-05,energy refinement,0.0,0,True
+slow_side,2.5e-05,step set,0.0,0,True
+slow_side,2.5e-05,last step difference capture_s,1.174723738781025e-05,2e-05,True
+slow_side,2.5e-05,last step difference max_stroke,1.435687498468896e-06,1e-05,True
+slow_side,2.5e-05,last step difference max_pull,0.010282495008498316,0.05,True
+slow_side,2.5e-05,last step difference max_fixture_force,6.783685764588654e-05,0.01,True
+slow_side,2.5e-05,last step difference max_stretch,1.796454365265987e-07,5e-06,True
+slow_side,2.5e-05,energy refinement,0.0,0,True
+cross_case,2.5e-05,fixture reduces anchor motion,0.0,0,True
+cross_case,2.5e-05,center opposing end loads,2.3028573336414393e-05,0.001,True
+cross_case,2.5e-05,stage 3 max_pressure,0.0,1e-05,True
+cross_case,2.5e-05,stage 3 max_stroke,0.0,1e-09,True
+cross_case,2.5e-05,stage 3 end_gap,1.0172418463127997e-14,1e-08,True

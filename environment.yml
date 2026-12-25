@@ -1,0 +1,8 @@
+name: satellite-chrono
+channels:
+  - projectchrono
+  - conda-forge
+  - nodefaults
+dependencies:
+  - python=3.12
+  - projectchrono::pychrono=10.0.0=py312h418371c_677

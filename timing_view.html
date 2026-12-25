@@ -1,0 +1,111 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>捕获为什么提前 · 首次过零对照</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f2f5f7;color:#172f47;font:15px/1.65 "Microsoft YaHei UI",sans-serif;font-variant-numeric:tabular-nums}main{max-width:1190px;margin:auto;padding:24px}header,.line,nav,footer{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px}header{padding:0 0 15px}h1{font-size:28px;margin:1px 0}h2{font-size:18px;margin:0}.id{font:bold 12px Consolas;letter-spacing:2px;color:#087569}small,footer{font-size:13px;color:#597084}section,.cards{background:white;border:1px solid #d7e1e7;border-radius:12px;padding:19px 22px;margin-bottom:15px}.cards{display:grid;grid-template-columns:repeat(3,1fr);padding:13px 2px}.cards div{padding:2px 22px}.cards div+div{border-left:1px solid #d5e2eb}.cards b{display:block;font:600 27px/1.45 Consolas}.cards span{font-size:13px}#tabs,nav{justify-content:start;gap:5px;margin:13px 0}button{background:white;color:#305068;border:1px solid #cad6df;border-radius:6px;padding:7px 12px;font:inherit;font-size:14px;cursor:pointer}button:hover{background:#eff7f7}button[aria-pressed=true]{background:#075f5c;border-color:#075f5c;color:white}canvas{width:100%;height:305px;display:block;cursor:crosshair;touch-action:pan-y}.charthead{display:flex;justify-content:space-between;gap:6px;align-items:center;flex-wrap:wrap}.legend{display:flex;gap:16px;font-size:13px;flex-wrap:wrap}.legend b:before{content:"";height:3px;width:17px;background:currentColor;display:inline-block;margin:0 6px 3px 0}.note{background:#edf6f5;padding:10px 14px;border-left:3px solid #25867b;margin:10px 0 0}.numbers{background:#f4f7fa;padding:8px 12px;font-size:13px}.scroll{overflow:auto}table{border-collapse:collapse;min-width:100%;white-space:nowrap}td,th{padding:8px 12px;border-bottom:1px solid #e5eaee;text-align:right}td{font-family:Consolas,monospace}td:first-child,th:first-child{text-align:left;font-family:inherit}th{font-size:13px;background:#f1f5f8}a{color:#006e66;text-underline-offset:3px}.scroll tr:hover{background:#f3f8f8}#explain{min-height:47px}footer{justify-content:flex-start;gap:14px}
+@media(max-width:660px){main{padding:12px 9px}h1{font-size:22px}section{padding:12px}.cards div{padding:0 8px}.cards span,.cards small{font-size:11px}.cards b{font-size:17px}button{padding:5px 8px;font-size:12px}.legend{gap:7px;font-size:12px}canvas{height:265px}td,th{font-size:12px;padding:6px}}
+</style>
+<main>
+<header><div><div class="id">CHRONO　 /　05　 ·　 CAPTURE TIMING</div><h1>为什么足端会提前回弹？</h1></div><small>中心正碰　·　初始间隙 50 mm　·　接近速度 0.30 m/s</small></header>
+<div class="cards"><div style="color:#0b7168"><span>Chrono 原工况</span><b id="a"></b><small>初触后约 2.51 ms</small></div><div style="color:#345a9d"><span>Python v3.5</span><b id="b"></b><small>初触后约 217.03 ms</small></div><div><span>捕获提前量</span><b id="delta"></b><small>同一过零判据</small></div></div>
+<section id="diagnosis">
+<div class="line"><h2>足端与目标面之间的相对运动</h2><small>初触时刻为 166.667 ms　·　负速度表示压入，正速度表示卸载</small></div>
+<nav id="tabs"></nav>
+<div class="charthead"><small id="unit"></small><div id="legend" class="legend"></div></div>
+<canvas id="plot" aria-label="法向速度与接触载荷的时间曲线"></canvas>
+<div class="numbers" id="read"></div>
+<p class="note" id="explain"></p>
+</section>
+<section><div class="line"><h2>逐项改变条件</h2><small>时间变化为试验值减基准值，负值表示更早</small></div>
+<nav id="groups"></nav>
+<div class="scroll"><table><thead><tr><th>改变的条件</th><th>基准 / ms</th><th>试验 / ms</th><th>变化 / ms</th></tr></thead><tbody id="pairs"></tbody></table></div>
+<p id="how"></p>
+<small>所有时间从仿真起点算起。页首为第四阶段 25 μs 的原始结果。图表采用更细步长诊断，在第一次过零后短时保持捕获前的方程，供观察速度方向。没有改动正式算例的判据或参数。</small></section>
+<footer><span id="checks"></span><a href="chrono.csv">Chrono 原始指标</a><a href="python.csv">v3.5 复算</a><a href="massless.csv">无惯性对照</a><a href="effects.csv">成对差值</a><a href="checks.csv">数值检查</a></footer>
+</main><script>
+const data=/*DATA*/;
+const $=x=>document.getElementById(x),summary=data.summary;
+for(let [id,v] of [["a",summary.stage_s*1e3],["b",summary.v35_s*1e3],["delta",summary.gap_ms]])$(id).textContent=v.toFixed(3)+" ms";
+$("checks").textContent=summary.chrono+" 组 Chrono 计算，"+summary.checks+" 项检查通过";
+const panels=[
+ ["初触过零",166.55,169.55,-330,110,169.17017,[
+  ["base",1,"Chrono 原生"],["v35",1,"Python v3.5"]],
+  "绿色曲线在初触后约 2.5 ms 穿过零线。此时蓝色曲线仍为负，v3.5 中的垫和机构在继续吸收接近速度。"],
+ ["零速附近",169.12,169.215,-12,12,169.17017,[
+  ["base",1,"Chrono 原生"],["v35",1,"Python v3.5"]],
+  "把基准过零附近的 95 μs 放大。v3.5 的速度虽接近零，仍在 −1.48 mm/s 附近，尚未从压入转为卸载。"],
+ ["足端受力",166.55,169.55,0,25,169.17,[
+  ["base",2,"界面压力"],["base",3,"垫传给足端的力"],["v35",2,"v3.5 串联力"]],
+  "在过零步附近，界面压力约 22.73 N，垫传来的力约 1.52 N。两力相反，约 21.21 N 的差额作用于 0.10 kg 接触头。v3.5 的内部件按瞬时力平衡处理。"],
+ ["接触阻尼",169.10,169.22,-16,16,169.16159,[
+  ["base",1,"原生 Hertz"],["formula",1,"改用式（2-19）"]],
+  "保持四刚体和两级缓冲不变，在 5 μs 步长下替换压入力，过零时刻只相差约 8.6 μs。"],
+ ["微小质量",166.66,167.54,-30,30,167.17716,[
+  ["light03_eq19",1,"接触头 0.3 g"],["light_eq19",1,"接触头 0.2 g"],["v35",1,"Python v3.5"]],
+  "纵轴放大到零点附近。滑块质量均为接触头的两倍，压入力均用式（2-19）。0.3 g 仍有局部回弹，0.2 g 在初触段没有过零。这些是诊断值，不能用来确定实物质量。"],
+ ["垫锁止后",186,191.85,-35,35,191.46247,[
+  ["head02_eq19",1,"仅减轻接触头"],["light_eq19",1,"两件一起减轻"]],
+  "两组接触头均为 0.2 g。保留 200 g 滑块时，垫在 189.452 ms 锁止，约 2 ms 后过零。滑块也减至 0.4 g 后，首次过零移到 383.70 ms 附近。"],
+ ["微小速度波动",379.45,385.45,-.12,.12,379.759,[
+  ["joint02",1,"原生球面接触"],["light_smooth",1,"解析间隙 Hertz"],["light_eq19",1,"式（2-19）"]],
+  "横轴为晚期 6 ms。接触头仅 0.2 g 时，原生力的微小起伏会引起多次过零。用几何间隙直接计算 Hertz 力后只剩一次。这里显示抽样线，事件统计使用每个计算步。"]
+];
+let active=0,cursor=0;
+const color=["#057b70","#345a9d","#c56223"];
+function choice(id,items,act){
+ const parent=$(id);items.forEach((name,i)=>{let b=document.createElement("button");b.textContent=name;
+ b.onclick=()=>{for(const node of parent.children)node.setAttribute("aria-pressed",node===b);act(i)};parent.append(b)});parent.firstChild.click()
+}
+function get(rows,k,x){
+ if(x<rows[0][0]||x>rows[rows.length-1][0])return null;
+ let i=0,j=rows.length-1;while(j-i>1){let m=(i+j)>>1;if(rows[m][0]<=x)i=m;else j=m}
+ let a=rows[i],b=rows[j];return a[k]+(b[k]-a[k])*(x-a[0])/(b[0]-a[0])
+}
+function draw(){
+ const [name,left,right,lo,hi,ref,curves]=panels[active];
+ const el=$("plot"),g=el.getContext("2d"),w=el.clientWidth,h=el.clientHeight,s=Math.min(devicePixelRatio,2);
+ el.width=w*s;el.height=h*s;g.scale(s,s);
+ const X=t=>51+(t-left)/(right-left)*(w-85),Y=v=>12+(hi-v)/(hi-lo)*(h-54);
+ g.font="12px Consolas";g.textAlign="right";
+ for(let i=0;i<=4;i++){
+   const v=lo+(hi-lo)*i/4;g.fillStyle="#546879";g.fillText(v.toFixed(hi<1?2:active===2?2:1),45,Y(v)+4);
+   g.beginPath();g.moveTo(51,Y(v));g.lineTo(w-34,Y(v));g.strokeStyle="#d8e3e7";g.stroke()
+ }
+ if(lo<0){g.strokeStyle="#647789";g.beginPath();g.moveTo(51,Y(0));g.lineTo(w-34,Y(0));g.stroke()}
+ g.textAlign="center";let count=w<550?3:6;
+ for(let i=0;i<=count;i++){const t=left+(right-left)*i/count;g.fillText(t.toFixed(right-left<.2?3:2),X(t),h-23)}
+ g.fillText("仿真时间 / ms",w/2,h-4);
+ g.save();g.beginPath();g.rect(51,11,w-85,h-52);g.clip();
+ g.lineWidth=1;g.strokeStyle="#ca832a";g.setLineDash([4,4]);g.beginPath();g.moveTo(X(ref),10);g.lineTo(X(ref),h-40);g.stroke();g.setLineDash([]);
+ const labels=[];
+ curves.forEach(([key,k,text],j)=>{
+   const r=data.series[key];g.strokeStyle=color[j];g.lineWidth=active===6&&!j?1.2:2.3;g.beginPath();
+   let prev=null;
+   for(let a of r){
+     if(a[0]>=left&&prev&&prev[0]<left)g.moveTo(X(prev[0]),Y(prev[k]));
+     if(a[0]>=left)g.lineTo(X(a[0]),Y(a[k]));
+     if(a[0]>right)break;prev=a
+   }
+   g.stroke();
+   let v=get(r,k,cursor);
+   if(v!=null){g.fillStyle=color[j];g.beginPath();g.arc(X(cursor),Y(v),4.2,0,2*Math.PI);g.fill()}
+   labels.push(text+"  "+(v==null?"—":(Math.abs(v)<(hi<1?.000005:.0005)?0:v).toFixed(hi<1?5:3)));
+ });
+ g.restore();g.lineWidth=1;g.strokeStyle="#6a8195";g.beginPath();g.moveTo(X(cursor),11);g.lineTo(X(cursor),h-42);g.stroke();
+ $("read").textContent=cursor.toFixed(5)+" ms　　"+labels.join("　　");
+ el.onpointermove=el.onpointerdown=e=>{cursor=left+(right-left)*Math.min(1,Math.max(0,(e.offsetX-51)/(w-85)));draw()};
+ el.onpointerleave=()=>{cursor=ref;draw()}
+}
+choice("tabs",panels.map(p=>p[0]),i=>{
+ active=i;const p=panels[i];cursor=p[5];$("explain").textContent=p[7];
+ $("legend").innerHTML=p[6].map((s,j)=>'<b style="color:'+color[j]+'">'+s[2]+'</b>').join("");
+ $("unit").textContent=(i===2?"轴向载荷 / N":"界面法向速度 / mm·s⁻¹")+"　·　移动指针或轻触读数";draw();
+});
+const notes=["原始工况对照。两套程序都按界面法向速度首次由负转正判定，捕获前的内部件处理不同。","步长 5 μs。保持整机质量、初始组合质心与惯量不变。改变接触头质量时，固定材料恢复系数与固定有效阻尼是两种不同对照。","步长 5 μs。只改变接触面法向力，缓冲垫和机构阻尼不变。0.50 为扩大扰动范围的试验值。","步长 5 μs。禁用止挡只用于首次过零附近的因果核查，不能代表全程无止挡响应。","步长 0.5 μs，四刚体均使用 v3.5 的压入力。基准滑块 200 g，接触头 100 g。","由原版 v3.5 程序直接算出。短行程会改变无惯性模型的后期过零。","中心正碰无惯性单轴诊断，先以原版 v3.5 收紧容差的结果交叉核验，随后单独改变阻尼公式或速率下限。"];
+const groups=Array.from(new Set(data.effects.map(r=>r.group)));
+choice("groups",groups,i=>{
+ $("pairs").innerHTML=data.effects.filter(r=>r.group===groups[i]).map(r=>"<tr><td>"+r.change+"</td><td>"+(r.reference_s*1000).toFixed(6)+"</td><td>"+(r.trial_s*1000).toFixed(6)+"</td><td>"+(Math.abs(r.delta_ms)<.0000005?"≈ 0":r.delta_ms.toFixed(6))+"</td></tr>").join("");
+ $("how").textContent=notes[i]
+});
+window.addEventListener('resize',draw)
+</script></html>

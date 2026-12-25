@@ -1,0 +1,223 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>双星中心碰撞 · Chrono 轨迹回放</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#edf1f4;color:#142d43;font:14px/1.6 "Microsoft YaHei UI","Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1430px;margin:auto;padding:24px 3.4vw 48px}header,.row,.controls,.events,.space,.options{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.space,header{justify-content:space-between}
+h1{font-size:clamp(22px,2.1vw,32px);margin:2px 0 6px;font-weight:650;letter-spacing:.03em}h2{font-size:18px;margin:0 0 8px}p{margin:5px 0 12px}small,.sub{color:#536a7e;font-size:13px}b{font-weight:600}
+.over{font:bold 11px/1.7 Consolas,monospace;letter-spacing:.14em;color:#007569}
+button,select{cursor:pointer;border:1px solid #ccd6df;border-radius:6px;padding:8px 12px;color:inherit;background:#fff;font:inherit;line-height:1.3;white-space:nowrap}
+button:hover,select:hover{border-color:#449991}button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #e79545}button.active,.go{background:#006e66;border-color:#006e66;color:white}
+.seg{display:flex;gap:3px;background:#dfe6eb;border-radius:8px;padding:3px}.seg button{border:none;padding:7px 13px;background:transparent}.seg .active{color:#12354b;background:#fff;box-shadow:0 1px 4px #12354b21;font-weight:600}
+.options{margin:15px 0;gap:12px 22px}.options .sub{margin-left:auto}
+.workspace{display:grid;grid-template-columns:minmax(0,1.86fr) minmax(330px,1fr);gap:16px}
+article,section,aside{background:white;border:1px solid #dce4ed;border-radius:13px;overflow:hidden}
+article{display:flex;flex-direction:column}aside,section{padding:20px 23px}
+#space{position:relative;isolation:isolate;flex:1;min-height:370px;background:radial-gradient(ellipse at 35% 40%,#1c354e,#06101c 85%);overflow:hidden;color:#e7f3ff}
+#space canvas{display:block;position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:grab}
+#space canvas:active{cursor:grabbing}.heads,.foot{position:absolute;left:16px;right:16px;pointer-events:none}.heads{top:14px}.foot{bottom:12px;font-size:12px;color:#d0deed;text-shadow:0 1px 4px #001}.heads button{pointer-events:auto;color:#ccdaeb;background:#0b1b2cd9;border-color:#526579;font-size:12px;padding:6px 9px}.heads button.active{color:white;background:#227e78;border-color:#55b8a9}
+#phase{background:#071728de;padding:4px 12px;border:1px solid #57748599;border-radius:30px;font-size:13px}#phase::before{content:"";display:inline-block;width:7px;height:7px;background:#3fd9bc;border-radius:9px;margin-right:8px}#phase.hit::before{background:#ffaf54}
+#fallback{position:absolute;top:43%;left:10%;width:80%;text-align:center}
+.timeline{padding:16px 20px}.timeline input{width:100%;accent-color:#087c70;cursor:pointer;margin:10px 0 14px}.go{width:87px}.events{gap:6px}.events button{font-size:13px;padding:5px 9px}.events .active{background:#e3f6f3;color:#006259;border-color:#79afa7}.num{font:600 17px Consolas,monospace}.timeline .sub{font:14px Consolas}
+.live{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:4px 0 14px}.live div{border-bottom:1px solid #e0e7ec;padding:6px 0}
+.live b{display:block;font:600 22px/1.5 Consolas,monospace;color:#0b4e59}
+.plot{width:100%;height:126px;display:block;cursor:crosshair}.legend{font-size:12px;color:#486176}
+.key{display:inline-block;height:3px;width:15px;vertical-align:middle;margin:0 5px 2px 1px}
+section{margin-top:16px}.summary{display:grid;grid-template-columns:repeat(5,1fr);gap:18px;margin:13px 0 4px}.summary b{display:block;font:600 21px/1.5 Consolas,monospace}.note{padding:12px 15px;background:#f0f7f7;border-left:3px solid #23867e;margin-top:12px}
+.scroll{overflow:auto}table{border-collapse:collapse;width:100%;white-space:nowrap;text-align:right;font-size:14px}td,th{padding:9px 12px;border-bottom:1px solid #e2e9ee}th{background:#f3f6f9;font-size:13px;color:#34536a}td:first-child,th:first-child{text-align:left}tr.chosen{background:#ebf7f4}a{color:#006e66;text-underline-offset:3px}summary{font-weight:600;cursor:pointer}footer{padding-top:17px;color:#52697b}.right{margin-left:auto}
+@media(max-width:970px){.workspace{grid-template-columns:1fr}#space{min-height:420px}.summary{grid-template-columns:repeat(3,1fr)}.options .sub{margin:0}}
+@media(max-width:570px){main{padding:14px 9px}.summary{grid-template-columns:1fr 1fr}aside,section,.timeline{padding:13px}#space{min-height:350px}.foot{font-size:11px}.heads,.foot{left:8px;right:8px}.heads button{padding:5px}.heads .row{gap:4px}.events{gap:5px}.events button{padding:5px 8px}.options{gap:8px}.seg button{padding:6px 9px}.controls{gap:6px}.go{width:70px}.num{font-size:15px}}
+
+.heads,.foot{z-index:1}
+.foot{gap:4px}.foot label{pointer-events:auto;cursor:pointer;display:flex;align-items:center;gap:5px}
+.foot input{accent-color:#1ca59b;margin:0}
+.foot label,.foot span{background:#081c30de;color:#e6f2ff;padding:4px 8px;border-radius:5px}
+.foot .row{gap:5px}
+@media(max-width:650px){.foot #viewlabel{display:none}.foot{justify-content:end;bottom:6px}.heads{top:6px;gap:4px}.heads button{font-size:11px}#phase{padding:3px 6px;font-size:11px}.heads .row{gap:3px}}
+</style></head>
+<body><main>
+<header><div><div class="over">PROJECT CHRONO　/　02　·　SMC HERTZ</div><h1>双星自由接近与中心碰撞</h1></div>
+<div class="sub">两自由刚体　/　零重力　/　无缓冲及捕获</div></header>
+<div class="options">
+<div class="row">接近速度 <div class="seg" id="speeds"><button data-v="0.1">0.10 m/s</button><button data-v="0.3">0.30 m/s</button><button data-v="0.5">0.50 m/s</button></div></div>
+<div class="seg" id="modes"><button data-mode="0">标定阻尼</button><button data-mode="1">无阻尼对照</button></div><span class="sub" id="desc"></span>
+</div>
+<div class="workspace">
+<article><div id="space">
+<div id="fallback" hidden>当前浏览器无法启用 WebGL。请在支持硬件加速的浏览器中打开。下方数据与曲线仍可查看。</div>
+<div class="heads space"><span id="phase"></span><div class="row" id="cams"><button data-c="0">双星全景</button><button data-c="1">接近视角</button><button data-c="2">接触特写</button></div></div>
+<div class="foot space"><span id="viewlabel">拖动旋转 · 滚轮缩放</span><div class="row"><label><input type="checkbox" id="tags" checked>零件标注</label><label title="仅用于计算球面与目标平面接触，不代表独立零件"><input type="checkbox" id="guide">等效碰撞球 · R 50 mm</label></div></div>
+</div>
+<div class="timeline">
+<div class="controls"><button id="play" class="go">▶ 播放</button><button id="reset" title="回到起点">重置</button>
+<select id="rate" aria-label="回放速度"><option value=".01">0.01×</option><option value=".025">0.025×</option><option value=".05" selected>0.05×</option><option value=".1">0.10×</option><option value="1">1.00×</option></select>
+<span class="right" style="white-space:nowrap"><span class="num" id="clock"></span> <span class="sub" id="end"></span></span></div>
+<input value="0" min="0" max="10000" step="1" type="range" id="time" aria-label="回放时间">
+<div class="events"><button id="touch">初触</button><button id="peak">力峰值</button><button id="deep">最大压入</button><button id="sep">分离</button><button id="prev" class="right" aria-label="上一采样点">‹</button><button id="next" aria-label="下一采样点">›</button></div>
+</div></article>
+<aside><div class="space"><h2>实时响应</h2><small>沿 +X 接近</small></div>
+<div class="live">
+<div><small>法向压力 / N</small><b id="f"></b></div><div><small id="dtitle">间隙 / mm</small><b id="gap"></b></div>
+<div><small>机器人速度 / m·s⁻¹</small><b id="vr"></b></div><div><small>目标星速度 / m·s⁻¹</small><b id="vt"></b></div>
+</div>
+<div class="space"><b>法向压力 / N</b><span class="legend"><i class="key" style="background:#00776c"></i>Chrono　<i class="key" style="background:#d87620"></i>界面参考</span></div>
+<canvas class="plot" id="forces"></canvas>
+<div class="space"><b>闭合速度 / m·s⁻¹</b><span class="legend">负值表示回弹</span></div>
+<canvas class="plot" id="velocities"></canvas>
+<div class="space"><small>点击曲线定位时刻</small><label><input type="checkbox" id="zoom" checked> 放大接触段</label></div>
+</aside></div>
+<section><div class="space"><h2>当前工况</h2><a id="trace">下载时程 CSV</a></div>
+<div class="summary" id="numbers"></div><div id="eventinfo" class="sub"></div>
+<details style="margin-top:12px"><summary>步长对照与同规律数值解</summary><div id="steps" class="scroll"></div>
+<p class="sub">末行为按相同 SMC 法向力律、约化质量独立积分的 RK4 结果，步长为 5 μs。三维回放采用 25 μs 结果，自由运动段按 1 ms 抽样。几何初触与分离时刻由间隙过零插值得到。微小波动包含接触几何离散误差。</p></details>
+</section>
+<section><div class="space"><h2>固定阻尼参数的跨速度检验</h2><a href="comparison.csv">对照数据 CSV</a></div>
+<p>以 0.30 m/s 的相对回弹速度比为标定目标，其余两档不参与拟合。下表始终列出有阻尼的结果。界面参考仅采用 v3.5 式（2-19）的受压分支，两边均移除缓冲机构、摩擦与捕获。</p>
+<div class="scroll" id="comparison"></div>
+<div class="note" id="conclusion"></div>
+<p id="quality" style="margin-top:14px"></p>
+<small>蓝色圆盘机器人与金色双翼目标星为外观示意。本算例的足端与机身刚性相连。勾选“等效碰撞球”可查看计算几何。实际碰撞对是半径 50 mm 的球与 1 m × 1 m 的局部平面，初始间隙 50 mm。橙色箭头表示两星所受接触力，长度按本工况峰值归一化。画面采用计算位姿插值，未放大穿透量。</small>
+</section>
+<footer class="space"><div>PyChrono 10.0.0　·　Bullet　·　线性化隐式 Euler</div><div><a href="metrics.csv">全部工况</a>　<a href="checks.csv">逐项检查</a>　<a href="summary.json">运行信息</a></div></footer>
+</main>
+<script>/*LIBRARY*/</script>
+<script>
+"use strict";
+const data=/*DATA*/;
+const $=id=>document.getElementById(id), fmt=(x,n=3)=>(Math.abs(x)<.5*10**(-n)?0:x).toFixed(n);
+let speed=.3,control=false,scene,rows,m,now=0,last=0,playing=false,view=1,paint3D=()=>{},cameraReset=()=>{};
+function activate(id,attr,value){$(id).querySelectorAll('button').forEach(b=>{const on=+b.dataset[attr]===value;b.classList.toggle('active',on);b.setAttribute('aria-pressed',on)})}
+function initView(){
+ const T=THREE, area=$("space"), renderer=new T.WebGLRenderer({antialias:true,alpha:true,preserveDrawingBuffer:true});
+ renderer.setPixelRatio(Math.min(devicePixelRatio,2));area.prepend(renderer.domElement);
+ const world=new T.Scene(),perspective=new T.PerspectiveCamera(37,1,.001,100);
+ let cam=perspective;
+ world.add(new T.HemisphereLight(0xe7f3ff,0x9ab4d0,1.18));
+ function sun(x,y,z,col,power){let lamp=new T.DirectionalLight(col,power);lamp.position.set(x,y,z);world.add(lamp)}
+ sun(-2,4,3,0xfff3df,2.25);sun(2,1,-2,0x9cdaff,3.3);sun(1,-2,1,0xd4e7ff,.54);
+ const starPoints=[];let seed=734;
+ function random(){seed=(seed*16807)%2147483647;return seed/2147483647}
+ for(let i=0;i<3000;i++)starPoints.push(...new T.Vector3(random()-.5,random()-.5,random()-.5).normalize().multiplyScalar(28).toArray());
+ const stars=new T.BufferGeometry();stars.setAttribute('position',new T.Float32BufferAttribute(starPoints,3));world.add(new T.Points(stars,new T.PointsMaterial({size:.034,color:0x9cc5e9,opacity:.65,transparent:true})));
+ /*VISUALS*/
+ const R=make(data.parts.robot),B=make(data.parts.target);
+ const guide=contactGuide(R,data.summary.radius_m,data.summary.tip_x_m-data.summary.radius_m);
+ const arrows=[-1,1].map(x=>{
+  let a=new T.ArrowHelper(new T.Vector3(x,0,0),new T.Vector3(),.1,0xff9f31);
+  for(let piece of [a.line,a.cone]){piece.material.depthTest=false;piece.material.depthWrite=false;piece.material.transparent=true;piece.renderOrder=12}
+  world.add(a);return a});
+ const spot=new T.Mesh(new T.SphereGeometry(.003,24,12),new T.MeshBasicMaterial({color:0xffde74,depthTest:false,transparent:true}));spot.renderOrder=13;world.add(spot);
+ const origin=new T.Vector3();let yaw,pitch,distance,drag=null;
+ function resize(){
+  let w=area.clientWidth,h=area.clientHeight;renderer.setSize(w,h,false);perspective.aspect=w/h;perspective.updateProjectionMatrix()
+ }
+ cameraReset=()=>{
+   [yaw,pitch,distance]=[[-1.04,.28,8.8],[-.71,.20,.85],[0,.06,.29],[.09,.12,.69]][view];
+   origin.set([-.68,-1.96,-1.845,-1.975][view],0,0);resize();
+ };
+ let el=renderer.domElement;
+ el.onpointerdown=e=>{el.setPointerCapture(e.pointerId);drag=[e.clientX,e.clientY]};
+ el.onpointerup=el.onpointercancel=()=>drag=null;
+ el.onpointermove=e=>{if(!drag)return;yaw-=(e.clientX-drag[0])*.008;pitch=Math.min(1.48,Math.max(-1.48,pitch+(e.clientY-drag[1])*.008));drag=[e.clientX,e.clientY];render()};
+ el.addEventListener("wheel",e=>{e.preventDefault();distance=Math.min(18,Math.max(.11,distance*Math.exp(e.deltaY*.001)));render()},{passive:false});
+ paint3D=r=>{
+   for(const [o,j] of [[R,7],[B,14]]){o.position.set(r[j],r[j+1],r[j+2]);o.quaternion.set(r[j+4],r[j+5],r[j+6],r[j+3]).normalize()}
+   guide.visible=$('guide').checked;
+
+   if(view===1)origin.x=r[7]-.045;
+   aimCamera(distance,yaw,pitch,origin);
+   const p=new T.Vector3(r[14]+data.summary.face_x_m,0,0);
+   spot.visible=r[4]>.001;spot.position.copy(p);spot.scale.setScalar(distance*1.15);
+   for(let a of arrows){a.visible=spot.visible;a.position.copy(p);let l=distance*(.026+.11*r[4]/m.peak_N);a.setLength(l,.2*l,.12*l)}
+   renderer.render(world,cam);
+   beginTags();
+   if($('tags').checked&&view===2){
+     label("刚性足端",r[7]+.036,.044,.025,.30,.23,"#f6c87a");
+     label("目标面",p.x,.044,.018,.75,.23,"#b2cff1");
+   }
+   if($('tags').checked&&view<2){
+     const wide=view===0;
+     label("机器人卫星",R.position.x-.185,.10,.055,wide?.27:.20,wide?.22:.217,"#74c6ff");
+     if(wide)label("目标星",B.position.x-.90,.92,.38,.65,.195,"#ffcf6d");
+     else label("目标接触面",p.x,-.106,.15,.79,.78,"#c2d6ed");
+   }
+   if(guide.visible&&view!==0&&$('tags').checked){
+      label("Hertz 等效球",R.position.x,-.046,.018,.515,.809,"#71f3ff");
+   }
+ };
+ new ResizeObserver(()=>{resize();if(rows)render()}).observe(area);
+}
+
+function indexAt(t){
+ let lo=0,hi=rows.length-1;while(lo<hi){let mid=(lo+hi)>>1;if(rows[mid][0]<t)lo=mid+1;else hi=mid}return lo
+}
+function sample(t){
+ let k=indexAt(t),b=rows[k],a=rows[Math.max(0,k-1)],u=k?Math.min(1,(t-a[0])/(b[0]-a[0])):0;
+ const r=a.map((v,i)=>v+(b[i]-v)*u);if(t<=m.touch_s||t>=m.separation_s){r[2]=0;r[4]=0}return r
+}
+const duration=()=>rows[rows.length-1][0];
+function limits(){return $('zoom').checked?[m.touch_s-.004,m.separation_s+.004]:[0,duration()]}
+function plot(id,field){
+ const canvas=$(id),w=canvas.clientWidth,h=canvas.clientHeight,dpr=Math.min(2,devicePixelRatio);
+ if(w<100)return;
+ canvas.width=Math.round(w*dpr);canvas.height=Math.round(h*dpr);
+ let ctx=canvas.getContext("2d");ctx.scale(dpr,dpr);
+ const [start,end]=limits(),lo=field===4?0:-speed,hi=field===4?Math.ceil(m.peak_N/20)*20:speed;
+ const X=x=>46+(w-64)*(x-start)/(end-start),Y=y=>h-26-(h-39)*(y-lo)/(hi-lo);
+ ctx.font='11px Consolas,monospace';ctx.fillStyle='#4d6377';ctx.lineWidth=1;
+ for(let i=0;i<=2;i++){let val=lo+(hi-lo)*i/2,y=Y(val);ctx.strokeStyle='#e2e9f0';ctx.beginPath();ctx.moveTo(46,y);ctx.lineTo(w-18,y);ctx.stroke();ctx.textAlign='right';ctx.fillText(fmt(val,field===4?0:1),39,y+4)}
+ ctx.textAlign='center';
+ for(let j=0;j<=4;j++){let t=start+(end-start)*j/4;ctx.fillText((t*1000).toFixed(1),X(t),h-10)}
+ ctx.fillText("ms",13,h-10);
+ ctx.save();ctx.beginPath();ctx.rect(45,4,w-61,h-26);ctx.clip();
+ ctx.fillStyle='#0077690c';ctx.fillRect(X(m.touch_s),9,X(m.separation_s)-X(m.touch_s),h-34);
+ function curve(pts,col,dashed,idx,shift){ctx.strokeStyle=col;ctx.lineWidth=dashed?1.7:2.3;ctx.setLineDash(dashed?[4,4]:[]);ctx.beginPath();for(let p of pts)ctx.lineTo(X(p[0]+shift),Y(p[idx]));ctx.stroke();ctx.setLineDash([])}
+ curve(rows,'#00776c',false,field,0);if(field===4)curve(scene.curve,'#dd7a21',true,1,m.touch_s);
+ if(now>=start&&now<=end){ctx.fillStyle='#28394f';ctx.fillRect(X(now),7,1,h-30);ctx.beginPath();ctx.arc(X(now),Y(sample(now)[field]),3.4,0,7);ctx.fill()}
+ ctx.restore();
+ canvas.onclick=e=>{pause();jump(start+(end-start)*(e.offsetX-46)/(w-64))}
+}
+function render(){
+ let r=sample(now),hit=now>=m.touch_s&&now<m.separation_s;
+ $('phase').textContent=!hit?(now<m.touch_s?"自由接近":"分离飞行"):(r[3]>0?"接触压入":"卸载回弹");$('phase').classList.toggle("hit",hit);
+ $('clock').textContent=fmt(now*1000,3);$('time').value=Math.round(now/duration()*10000);
+ $('f').textContent=fmt(r[4],2);$('dtitle').textContent=hit?"几何压入量 / mm":"间隙 / mm";$('gap').textContent=fmt(Math.abs(r[1])*1000,4);
+ $('vr').textContent=fmt(r[5],6);$('vt').textContent=fmt(r[6],6);
+ for(let [id,t] of events())$(id).classList.toggle('active',Math.abs(t-now)<1e-7);
+ paint3D(r);plot("forces",4);plot("velocities",3)
+}
+function jump(t){now=Math.max(0,Math.min(t,duration()));render()}
+function pause(){playing=false;$('play').textContent="▶ 播放"}
+function frame(t){if(!playing)return;now+=Math.min(.1,(t-last)/1000)*Number($('rate').value);last=t;jump(now);if(now>=duration())pause();else requestAnimationFrame(frame)}
+function events(){return [['touch',m.touch_s],['peak',m.peak_s],['deep',m.max_depth_s],['sep',m.separation_s]]}
+function table(headers,list){return '<table><thead><tr>'+headers.map(h=>'<th>'+h+'</th>').join('')+'</tr></thead><tbody>'+list.map(([marked,vals])=>'<tr class="'+(marked?'chosen':'')+'">'+vals.map(v=>'<td>'+v+'</td>').join('')+'</tr>').join('')+'</tbody></table>'}
+function loadRun(){
+ pause();scene=data.scenes.find(r=>r.v===speed&&r.control===control);rows=scene.series;m=scene.stats;
+ activate("speeds","v",speed);activate("modes","mode",+control);
+ $('end').textContent='/ '+fmt(duration()*1000,1)+' ms';$('desc').textContent='材料恢复系数 '+fmt(m.setting,7)+'　·　计算步长 25 μs';
+ const measures=[['初触 / ms',fmt(m.touch_s*1000)],['压力峰值 / N',fmt(m.peak_N,2)],['最大压入 / mm',fmt(m.max_depth_m*1000,4)],['接触冲量 / N·s',fmt(m.impulse_Ns,5)],['回弹速度比',fmt(m.rebound,6)]];
+ $('numbers').innerHTML=measures.map(([k,v])=>'<div><small>'+k+'</small><b>'+v+'</b></div>').join('');
+ $('trace').href=(control?'elastic':'damped')+'_'+speed.toFixed(2).replace('.','_')+'.csv';
+ $('eventinfo').textContent='接触时长 '+fmt(m.duration_s*1000,4)+' ms　·　分离时刻 '+fmt(m.separation_s*1000,4)+' ms　·　碰撞前后动能差 '+fmt(m.loss_J*1000,5)+' mJ'+(control?'（无阻尼时的微小动能差来自数值误差）':'');
+ $('steps').innerHTML=table(['步长 / μs','峰值 / N','压入 / mm','接触时长 / ms','回弹速度比'],[...scene.steps,scene.native].map(d=>[d.h_s===m.h_s,[d.h_s?Math.round(d.h_s*1e6):'RK4 · 5',fmt(d.peak_N,5),fmt(d.max_depth_m*1000,6),fmt(d.duration_s*1000,5),fmt(d.rebound,8)]]));
+ $('comparison').innerHTML=table(['接近速度','用途','回弹比 · Chrono','回弹比 · 界面参考','耗能 / mJ · Chrono','耗能 / mJ · 界面参考','耗能相对差'],data.comparison.map(d=>[!control&&d.speed_m_s===speed,[fmt(d.speed_m_s,2)+' m/s',d.role,fmt(d.chrono_rebound,6),fmt(d.interface_rebound,6),fmt(d.chrono_loss_J*1000,4),fmt(d.interface_loss_J*1000,4),fmt(d.relative_difference_loss_J*100,2)+'%']]));
+ const c=data.comparison;
+ $('conclusion').textContent='在标定速度下，两模型的耗能相对差为 '+fmt(c[1].relative_difference_loss_J*100,3)+'%。固定材料恢复系数后，Chrono 在低速下高估耗能，在高速下低估耗能。固定参数可用于该基准点的比较，跨速度研究需保留力律差异。';
+ let s=data.summary;
+ $('quality').textContent=s.runs+' 组仿真中 '+(s.checks-s.failures.length)+' / '+s.checks+' 项数值检查通过。检查项目涵盖同规律积分、力律、动量、能量及步长敏感性，不要求不同阻尼规律在留出工况下相等。';
+ for(let [id,t] of events())$(id).onclick=()=>{pause();jump(t)};
+ jump(0)
+}
+function setCamera(i){view=i;activate("cams","c",view);cameraReset();render()}
+for(const b of $('cams').children)b.onclick=()=>setCamera(+b.dataset.c);
+for(const b of $('speeds').children)b.onclick=()=>{speed=+b.dataset.v;loadRun()};
+for(const b of $('modes').children)b.onclick=()=>{control=!!+b.dataset.mode;loadRun()};
+$('play').onclick=()=>{if(playing)return pause();if(now>=duration())now=0;playing=true;$('play').textContent='Ⅱ 暂停';last=performance.now();requestAnimationFrame(frame)};
+$('reset').onclick=()=>{pause();jump(0)};$('zoom').onchange=render;
+$('prev').onclick=()=>{pause();jump(rows[Math.max(0,indexAt(now-1e-10)-1)][0])};
+$('next').onclick=()=>{pause();jump(rows[indexAt(now+1e-10)][0])};
+$('time').oninput=e=>{pause();jump(duration()*e.target.value/10000)};
+window.addEventListener('resize',()=>{if(rows)render()});
+try{initView()}catch(e){console.error(e);$('fallback').hidden=false}
+cameraReset();activate("cams","c",view);loadRun();
+</script></body></html>
