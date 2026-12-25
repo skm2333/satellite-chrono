@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>配置 A · 两级串联缓冲与 A2 对照</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#edf2f6;color:#102c41;font:14px/1.55 "Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1270px;margin:auto;padding:20px}header,.bar,.tools,nav,.ctrl{display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+header,.bar{justify-content:space-between}h1,h2,p{margin:0}h1{font-size:24px}h2{font-size:17px}
+small,.note{color:#516b7d;font-size:13px}#badge{background:#d5f2eb;color:#006753;border-radius:8px;padding:6px 12px}
+nav{margin:15px 0 12px;gap:6px}button,a{color:#104860}button,select{font:inherit;border:1px solid #cdd9e1;padding:6px 12px;border-radius:7px;background:white;cursor:pointer}
+button:hover{background:#def0ef}button[aria-pressed=true],#play{background:#006f6a;color:white;border-color:transparent}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) 315px;gap:12px}
+article,aside,section{background:white;border-radius:12px;overflow:hidden;border:1px solid #d5e0e8}
+#space{height:clamp(310px,31vw,400px);position:relative;background:radial-gradient(ellipse at 50% 90%,#193d54,#0a1c30 70%,#07121e);color:#fff}
+canvas{display:block;width:100%;height:100%;touch-action:none;cursor:grab}
+#legend,#hint{position:absolute;left:12px;font-size:12px;pointer-events:none;background:#091827dc;padding:5px 9px;border-radius:6px}
+#legend{top:12px}#hint{bottom:10px;color:#c0dcf0}.ctrl{padding:11px 14px;gap:8px}input{accent-color:#007d78;flex:1;min-width:60px}
+aside,section{padding:16px}aside{display:flex;flex-direction:column;gap:9px}
+dd,dl{margin:0}dl>div{display:flex;align-items:baseline;justify-content:space-between;padding:6px 0;border-bottom:1px solid #e6edf2;gap:4px}
+dt{color:#516b7d;font-size:13px}dd{font-weight:600}#note{margin-top:auto;background:#eff7f8;padding:10px;border-radius:9px;color:#18555c}
+section{margin-top:12px}.scroll{overflow:auto}table{width:100%;border-collapse:collapse;margin:10px 0 0;font-size:13px;white-space:nowrap}
+td,th{text-align:right;padding:7px;border-bottom:1px solid #e2e9ed}th{background:#f4f7f9;color:#435e71;font-weight:500}td:first-child,th:first-child{text-align:left}
+.tools button{padding:5px 10px}#clock{min-width:75px;text-align:center}#events{padding:0 14px 12px}#chart{height:205px;cursor:crosshair}
+#read{padding:4px 0;min-height:28px}.key{color:#006f6a}.blue{color:#375eba}
+@media(max-width:850px){.grid{grid-template-columns:1fr}main{padding:10px}h1{font-size:20px}button,select{padding:6px 8px}#space{height:310px}.ctrl{gap:6px;padding:10px}aside,section{padding:12px}}
+</style>
+<main>
+<header><div><small>PyChrono　/　配置 A　/　第二阶段　·　关闭捕获</small><h1>两级串联缓冲与中心回弹</h1></div><b id="badge"></b></header>
+<nav id="cases" aria-label="试验工况"></nav>
+<div class="grid"><article>
+<div id="space"><div id="legend">青色弹簧 · 缓冲机构　橙色层 · 黏附缓冲垫</div><div id="hint">拖动旋转　滚轮缩放</div></div>
+<div class="ctrl"><button id="play">播放</button><button id="home">归零</button><input id="range" aria-label="回放时间" type="range" min="0" max="100000" value="0"><span id="clock"></span>
+<select id="speed" aria-label="播放速度"><option value=".025">0.025×</option><option value=".1">0.1×</option><option value=".25">0.25×</option><option value="1">1×</option><option value="3">3×</option></select></div>
+<div class="tools" id="events"></div>
+</article>
+<aside><div class="bar"><h2 id="name"></h2><a id="csv">时程 CSV</a></div>
+<div class="tools" id="views"><button value="0">双星全景</button><button value="1">机器人</button><button value="2">缓冲剖视</button></div>
+<dl id="values"></dl><p id="note"></p></aside></div>
+<section><div class="bar"><div class="tools"><b>同一仿真时刻</b>
+<select id="metric" aria-label="曲线"><option>界面压力 / N</option><option>机构行程 / mm</option><option>垫压缩 / mm</option><option>界面间隙 / mm</option></select>
+<select id="window" aria-label="时间范围"><option>接触与回弹</option><option>初触特写</option><option>全时程</option></select></div>
+<label id="diffbox"><input id="diff" type="checkbox"> 仅看差值</label></div>
+<div id="read" class="note"></div><canvas id="chart" aria-label="按时间比较两套实算结果"></canvas>
+<small>点选曲线跳至对应时刻。图中读数按相邻采样点插值，表中峰值由求解步统计。</small></section>
+<section id="comparison"><div class="bar"><h2>主要指标</h2><a href="comparison.csv">导出对照数据</a></div>
+<div class="scroll"><table><thead><tr><th>物理量</th><th>Chrono A</th><th>Python v3.5</th><th>差值 A − Python</th><th>相对差</th></tr></thead><tbody id="rows"></tbody></table></div>
+<small>采用 Python 默认 BDF 输出。峰值采样时刻受采样密度影响。接触冲量取大小。</small></section>
+<section><div class="tools"><a href="checks.csv">数值检查</a><a href="convergence.csv">步长收敛</a><a id="eventlink">事件表</a><a id="errors" href="history_errors.csv">A2 时程误差</a></div></section>
+</main>
+<script>/*THREE*/</script>
+<script>
+"use strict";
+const data=/*DATA*/, $=id=>document.getElementById(id);
+let key,c,frame,t=0,view=2,playing=false,raf=0,previous=0,paint=()=>{},reset=()=>{},end=1,domain=[0,1],curves=[],scale=1;
+const labels={contact_start:"初触",pad_locked:"垫锁止",stroke_upper:"机构触限",stroke_release:"离限",pressure_peak_s:"压力峰值",stroke_peak_s:"最大行程",contact_end:"分离"};
+$("badge").textContent=data.summary.checks+" 项数值检查通过";
+$("errors").hidden=!data.summary.compared;
+function scene(){
+ const T=THREE,area=$("space"),world=new T.Scene(),cam=new T.PerspectiveCamera(36,1,.001,90);
+ const renderer=new T.WebGLRenderer({antialias:true,alpha:true});
+ renderer.setPixelRatio(Math.min(devicePixelRatio,2));area.prepend(renderer.domElement);
+ world.add(new T.HemisphereLight(0xe7f3ff,0x9ab4d0,1.32));
+ function sun(x,y,z,col,power){let lamp=new T.DirectionalLight(col,power);lamp.position.set(x,y,z);world.add(lamp)}
+ sun(-2,4,3,0xfff3df,2.25);sun(2,1,-2,0x9cdaff,3.3);sun(1,-2,1,0xd4e7ff,.54);
+ let seed=734;
+ function random(){seed=(seed*16807)%2147483647;return seed/2147483647}
+ /*SHAPES*/
+ const base=make(data.shapes.base),support=make(data.shapes.support),foot=make(data.shapes.foot),target=make(data.shapes.target);
+ const pad=new T.Mesh(new T.CylinderGeometry(.055,.055,1,64).rotateZ(Math.PI/2),new T.MeshStandardMaterial({color:0xff8538,emissive:0x6b2207}));
+ const rod=new T.Mesh(new T.CylinderGeometry(.013,.013,1,32).rotateZ(Math.PI/2),new T.MeshStandardMaterial({color:0x7b94ac,metalness:.5}));
+ const coil=[];
+ for(let i=0;i<=280;i++){const angle=i*16*Math.PI/280;coil.push(new T.Vector3(i/280*.095,.036*Math.cos(angle),.036*Math.sin(angle)))}
+ const spring=new T.Mesh(new T.TubeGeometry(new T.CatmullRomCurve3(coil),280,.0026,10,false),new T.MeshStandardMaterial({color:0x2ce4d6,metalness:.15,roughness:.36}));
+ world.add(pad,spring,rod);
+ const origin=new T.Vector3();
+ let yaw,pitch,dist,drag;
+ reset=()=>{[yaw,pitch,dist]=[[-1.13,.34,9.8],[-.65,.24,1.13],[-.08,.055,.45]][view];for(const mesh of cover)mesh.visible=view!==2};
+ function size(){cam.aspect=area.clientWidth/area.clientHeight;cam.updateProjectionMatrix();renderer.setSize(area.clientWidth,area.clientHeight,false);if(frame)paint(frame)}
+ paint=r=>{
+   const [,x,tx,s,q]=r;
+   base.position.x=x;target.position.x=tx;support.position.x=x-s;foot.position.x=x-s-q;
+   pad.position.x=x-s-.0315-q/2;pad.scale.x=.011-q;
+   spring.position.x=x-.140;spring.scale.x=(.095-s)/.095;
+   rod.position.x=x-.140+(.095-s)/2;rod.scale.x=.095-s;
+   origin.set(view===0?tx-.68:x-(view===1?.064:.055+s*.38),0,0);
+   const d=dist*Math.max(1,(view===0?1.92:view===2?1.32:1.12)/cam.aspect);
+   cam.position.set(d*Math.sin(yaw)*Math.cos(pitch),d*Math.sin(pitch),d*Math.cos(yaw)*Math.cos(pitch)).add(origin);
+   cam.lookAt(origin);renderer.render(world,cam)
+ };
+ const el=renderer.domElement;
+ el.onpointerdown=e=>{el.setPointerCapture(e.pointerId);drag=[e.clientX,e.clientY]};
+ el.onpointerup=el.onpointercancel=()=>drag=null;
+ el.onpointermove=e=>{if(!drag)return;yaw-=(e.clientX-drag[0])*.008;pitch=Math.min(1.48,Math.max(-1.48,pitch+(e.clientY-drag[1])*.008));drag=[e.clientX,e.clientY];paint(frame)};
+ el.addEventListener("wheel",e=>{e.preventDefault();dist=Math.min(26,Math.max(.15,dist*Math.exp(e.deltaY*.001)));paint(frame)},{passive:false});
+ new ResizeObserver(size).observe(area);size()
+}
+function at(arr,time){
+ let l=0,h=arr.length-1;
+ if(time<=0)return arr[0];if(time>=arr[h][0])return arr[h];
+ while(h-l>1){const m=(l+h)>>1;if(arr[m][0]<=time)l=m;else h=m}
+ const a=arr[l],b=arr[h],f=(time-a[0])/(b[0]-a[0]);
+ return a.map((v,j)=>j===7?v:v+(b[j]-v)*f)
+}
+function prepare(){
+ const i=$("metric").selectedIndex,mi=[6,3,4,5][i],compare=key==="A2"&&data.ref.length;
+ $("diffbox").hidden=!compare;
+ const diff=compare&&$("diff").checked;
+ scale=i===0?1:1000;
+ domain=($("window").selectedIndex===2||!c.events.contact_start)?[0,end]:$("window").selectedIndex===1?[.164,.207]:[.15,key==="short"?.29:.90];
+ const amount=Math.max(900,Math.ceil($("chart").clientWidth*1.5));
+ curves=Array.from({length:amount+1},(_,j)=>{
+   const now=domain[0]+(domain[1]-domain[0])*j/amount,aa=at(c.frames,now)[mi]*scale;
+   if(!compare)return [aa];
+   const bb=at(data.ref,now)[1+i]*scale;
+   return diff?[aa-bb]:[aa,bb]
+ });
+ plot()
+}
+function plot(){
+ const el=$("chart"),w=el.clientWidth,h=el.clientHeight,dpr=Math.min(devicePixelRatio,2);
+ el.width=w*dpr;el.height=h*dpr;
+ const g=el.getContext("2d");g.scale(dpr,dpr);
+ const a=curves.flat(),bottom=Math.min(0,...a),max=Math.max(0,...a),top=max===bottom?1:max;
+ const xx=f=>60+(w-75)*f,yy=v=>h-29-(v-bottom)/(top-bottom)*(h-44);
+ function num(v){return v===0?"0":Math.abs(v)<.01?v.toExponential(1):Number(v.toPrecision(4)).toString()}
+ g.font="12px Segoe UI";g.textAlign="right";
+ for(let i=0;i<=4;i++){
+  const v=bottom+(top-bottom)*i/4,y=yy(v);g.fillStyle="#465e71";g.fillText(num(v),54,y+4);
+  g.strokeStyle="#d4e0e8";g.beginPath();g.moveTo(60,y);g.lineTo(w-15,y);g.stroke()
+ }
+ g.textAlign="center";const n=w<510?3:7;
+ for(let i=0;i<=n;i++){g.fillText(Number((domain[0]+i/n*(domain[1]-domain[0])).toFixed(3))+" s",Math.min(w-22,xx(i/n)),h-7)}
+ for(let k=0;k<curves[0].length;k++){
+   g.strokeStyle=k===0?"#00897d":"#4255c1";g.lineWidth=k===0?2.8:1.8;g.setLineDash(k?[6,5]:[]);g.beginPath();
+   curves.forEach((v,i)=>g.lineTo(xx(i/(curves.length-1)),yy(v[k])));g.stroke()
+ }
+ const x=xx((t-domain[0])/(domain[1]-domain[0]));
+ if(t>=domain[0]&&t<=domain[1]){
+  g.setLineDash([]);g.strokeStyle="#bd641a";g.lineWidth=1.5;g.beginPath();g.moveTo(x,7);g.lineTo(x,h-29);g.stroke()
+ }
+ const m=$("metric").selectedIndex,val=frame[[6,3,4,5][m]]*scale,b=(key==="A2"&&data.ref.length)?at(data.ref,t)[m+1]*scale:null;
+ $("read").innerHTML=(b!==null&&$("diff").checked?"差值 "+(val-b).toPrecision(5):'<span class="key">━ Chrono A　'+val.toFixed(5)+'</span>'+(b===null?"":'<span class="blue">　┄ Python v3.5　'+b.toFixed(5)+'</span>'))+(t<domain[0]||t>domain[1]?"　当前帧在图外":"")
+}
+function render(){
+ frame=at(c.frames,t);paint(frame);
+ $("clock").textContent=t.toFixed(6)+" s";$("range").value=t/end*100000;
+ const fmt=(v,k=4)=>(Math.abs(v)<.5*10**-k?0:v).toFixed(k);
+ const line=[["接触状态",t<c.events.contact_start?"接近":t<c.events.contact_end?"受压":c.events.contact_end?"已分离":"无接触"],
+ ["垫状态",frame[7]?"永久锁止":"可回弹"],["垫压缩量",fmt(frame[4]*1e3)+" mm"],["机构行程",fmt(frame[3]*1e3)+" mm"],
+ ["行程余量",fmt((c.maxStroke-frame[3])*1e3)+" mm"],["界面间隙",fmt(frame[5]*1e3)+" mm"],
+ ["法向压力",fmt(frame[6])+" N"],["机构止挡反力",fmt(frame[8])+" N"]];
+ $("values").innerHTML=line.map(([k,v])=>"<div><dt>"+k+"</dt><dd>"+v+"</dd></div>").join("");
+ if(curves.length)plot()
+}
+function play(on){cancelAnimationFrame(raf);playing=on;$("play").textContent=on?"暂停":"播放";if(on){previous=performance.now();raf=requestAnimationFrame(tick)}}
+function tick(now){if(!playing)return;t=Math.min(end,t+Math.min(.1,(now-previous)/1000)*Number($("speed").value));previous=now;render();if(t>=end)play(false);else raf=requestAnimationFrame(tick)}
+function seek(time){play(false);t=time;render()}
+function selectView(v){view=v;for(const b of $("views").children)b.setAttribute("aria-pressed",Number(b.value)===view);reset();render()}
+function select(k){
+ play(false);key=k;c=data.cases[k];t=0;end=c.frames.at(-1)[0];curves=[];
+ for(const b of $("cases").children)b.setAttribute("aria-pressed",b.value===k);
+ $("speed").value=k==="short"?".1":k==="A2"?".25":"1";
+ $("window").selectedIndex=c.events.contact_start?0:2;
+ $("metric").selectedIndex=k==="relax"?2:k==="idle"?3:0;
+ $("diff").checked=false;$("name").textContent=c.name;
+ $("note").textContent={A2:"机构上限 50 mm。先看垫锁止，再看最大行程与分离。切至全时程可观察分离后的回程。",short:"10 mm 上限试验。触限后由止挡承载，卸载后机构可离限回程。",relax:"初始垫压缩量 3 mm，未达到永久锁止条件。",idle:"两星静止，检查零载时的漂移。"}[k];
+ $("csv").href=k+"/history.csv";$("eventlink").href=k+"/events.csv";$("events").replaceChildren();
+ for(const [ev,time] of Object.entries(c.events).sort((x,y)=>x[1]-y[1])){
+   if(ev==="stroke_reverse" || (ev==="stroke_peak_s"&&c.events.stroke_upper))continue;
+   const b=document.createElement("button");b.textContent=labels[ev];b.onclick=()=>seek(time);$("events").append(b)
+ }
+ const cmp=data.comparison.filter(v=>v.case===k);
+ $("comparison").hidden=!cmp.length;
+ $("rows").innerHTML=cmp.map(row=>{
+ const unit=row.field.split("_").at(-1),mult=unit==="m"||unit==="s"?1000:1;
+ const values=[row.title+" / "+({m:"mm",s:"ms",N:"N",Ns:"N·s",mps:"m/s"}[unit]),(row.chrono*mult).toFixed(7),(row.python*mult).toFixed(7),(row.delta*mult).toPrecision(5),row.relative_pct===null?"—":row.relative_pct.toFixed(6)+"%"];
+ return "<tr>"+values.map(x=>"<td>"+x+"</td>").join("")+"</tr>"
+ }).join("");
+ selectView(2);prepare()
+}
+for(const [k,value] of Object.entries(data.cases)){const b=document.createElement("button");b.textContent=value.name;b.value=k;b.onclick=()=>select(k);$("cases").append(b)}
+for(const b of $("views").children)b.onclick=()=>selectView(Number(b.value));
+$("play").onclick=()=>{if(t>=end)t=0;play(!playing)};
+$("home").onclick=()=>seek(0);
+$("range").oninput=e=>seek(end*Number(e.target.value)/100000);
+for(const id of ["metric","window","diff"])$(id).onchange=prepare;
+function pick(e){const box=$("chart").getBoundingClientRect();seek(domain[0]+(domain[1]-domain[0])*Math.max(0,Math.min(1,(e.clientX-box.left-60)/(box.width-75))))}
+$("chart").onpointerdown=e=>{$("chart").setPointerCapture(e.pointerId);pick(e)};
+$("chart").onpointermove=e=>{if(e.buttons)pick(e)};
+try{scene()}catch(e){$("hint").textContent="请检查浏览器 WebGL 支持";console.error(e)}
+select("A2");new ResizeObserver(prepare).observe($("chart"))
+</script></html>

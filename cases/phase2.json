@@ -1,0 +1,34 @@
+{
+  "configuration": "A",
+  "model_revision": "20261223-eq47a-v1",
+  "units": "SI",
+  "enable_capture": false,
+  "common": {
+    "robot": {
+      "mass": 10, "inertia": [0.1, 0.15, 0.13, 0, 0, 0],
+      "position": [-1.9, 0, 0], "velocity": [0.30, 0, 0],
+      "quaternion": [1, 0, 0, 0], "omega": [0, 0, 0],
+      "contact": [0.05, 0, 0], "anchor": [0.05, 0, 0]
+    },
+    "target": {
+      "mass": 1000, "inertia": [390.0909, 490.9091, 422.7273, 0, 0, 0],
+      "position": [0, 0, 0], "velocity": [0, 0, 0],
+      "quaternion": [1, 0, 0, 0], "omega": [0, 0, 0],
+      "contact": [-1.8, 0, 0], "anchor": [-1.8, 0, 0]
+    },
+    "guide_axis": [-1, 0, 0], "target_normal": [-1, 0, 0],
+    "duration": 1.2, "step": 0.0001, "load": {"type": "series_normal"}
+  },
+  "material": {
+    "normal_stiffness": 2000000, "normal_damping": 200000,
+    "pad_stiffness": 120, "pad_base": 5, "pad_damping": 30, "max_pad": 0.005,
+    "buffer_stiffness": 100, "buffer_damping": 20, "max_stroke": 0.05
+  },
+  "cases": {
+    "A2": {"name": "A2 中心回弹", "duration": 10},
+    "short": {"name": "10 mm 短行程", "load": {"type": "series_normal", "max_stroke": 0.01}},
+    "relax": {"name": "未锁止垫回弹", "robot": {"velocity": [0,0,0]},
+              "load": {"type": "series_normal", "initial_pad": 0.003}},
+    "idle": {"name": "零载静止", "robot": {"velocity": [0,0,0]}, "duration": 0.1}
+  }
+}
