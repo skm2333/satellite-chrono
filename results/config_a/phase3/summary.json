@@ -1,0 +1,40 @@
+{
+  "checks": 243,
+  "failed": [
+    {
+      "case": "A3",
+      "step_us": 25.0,
+      "check": "diff_capture_stroke_m",
+      "error": 2.4241067162200647e-06,
+      "limit": 1e-06,
+      "passed": false
+    },
+    {
+      "case": "A3",
+      "step_us": 25.0,
+      "check": "diff_final_stroke_m",
+      "error": 2.358540942409837e-06,
+      "limit": 1e-06,
+      "passed": false
+    }
+  ],
+  "alerts": [
+    {
+      "case": "A3",
+      "step_us": 25.0,
+      "check": "diff_capture_stroke_m",
+      "error": 2.4241067162200647e-06,
+      "limit": 1e-06,
+      "passed": false
+    },
+    {
+      "case": "A3",
+      "step_us": 25.0,
+      "check": "diff_final_stroke_m",
+      "error": 2.358540942409837e-06,
+      "limit": 1e-06,
+      "passed": false
+    }
+  ],
+  "compared": true
+}

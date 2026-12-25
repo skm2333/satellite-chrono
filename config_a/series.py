@@ -3,7 +3,7 @@ from dataclasses import dataclass, asdict
 from math import isfinite
 from typing import NamedTuple
 
-from .interface import pressure
+from .interface import normal
 
 
 @dataclass(frozen=True)
@@ -59,10 +59,19 @@ class Solution(NamedTuple):
     residual: float
 
 
-def solve(m, b, gap, rigid_vn, projection=1.):
+def stroke_rate(m, s, drive, valve):
+    if drive < 0 and valve > 0:
+        fraction = max(s, 0.)/m.max_stroke
+        mobility = valve+(1-valve)*fraction**(2/3)
+        return Rate(mobility*drive/m.buffer_damping, drive, m.buffer_damping, 0.)
+    return rate(max(s, 0.), m.max_stroke, drive, m.buffer_damping)
+
+
+def solve(m, b, gap, rigid_vn, projection=1., *, bonded=False, valve=0., secant=False):
     """Solve (2-34) in the frictionless branch. rigid_vn excludes s' + q'."""
     s, q, locked = b
-    if not (0 <= s <= m.max_stroke and 0 <= q <= m.max_pad and
+    if not ((s >= 0 or bonded) and s <= m.max_stroke and
+            0 <= valve <= int(bonded) and 0 <= q <= m.max_pad and
             locked == (q == m.max_pad) and abs(projection) <= 1+1e-12):
         raise ValueError(f"Invalid internal state or projection: {b}")
     ks = m.buffer_stiffness*s
@@ -71,9 +80,9 @@ def solve(m, b, gap, rigid_vn, projection=1.):
 
     def trial(u):
         vn = rigid_vn+projection*u
-        force = pressure(gap, vn, m)
+        force = normal(gap, vn, m, bonded)
         axial = projection*force
-        a = rate(s, m.max_stroke, axial-ks, m.buffer_damping)
+        a = stroke_rate(m, s, axial-ks, valve)
         d = rate(q, m.max_pad, axial-kq, eta, locked)
         return Solution(force, axial, vn, a, d, u-a.speed-d.speed)
 
@@ -84,6 +93,12 @@ def solve(m, b, gap, rigid_vn, projection=1.):
     end = trial(bound)
     if abs(end.residual) <= 1e-14:
         return end
+    # A single affine segment is common once the pad has locked.
+    # Accept its secant only after checking the complete constitutive law.
+    if bonded or secant:
+        candidate = trial(bound*bound/(end.residual+bound))
+        if abs(candidate.residual) <= 1e-13:
+            return candidate
     lo, hi = sorted((0., bound))
     for _ in range(64):
         u = .5*(lo+hi)
