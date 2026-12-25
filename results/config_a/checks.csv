@@ -1,0 +1,209 @@
+﻿case,step_s,quantity,error,limit,unit,passed
+A1,0.002,bodies,0.0,0.0,count,True
+A1,0.002,links,0.0,0.0,count,True
+A1,0.002,fixed_or_collision,0.0,0.0,count,True
+A1,0.002,initial_gap,1.8041124150158794e-16,1e-12,m,True
+A1,0.002,initial_offset,0.0,1e-12,m,True
+A1,0.002,initial_vn,0.0,1e-12,m/s,True
+A1,0.002,end_x,1.1013412404281553e-13,1e-10,m,True
+A1,0.002,time,0.0,1e-10,s,True
+A1,0.002,contacts,0.0,0.0,count,True
+A1,0.002,linear,0.0,1e-09,N s,True
+A1,0.002,angular,0.0,1e-09,N m s,True
+A1,0.002,quaternion,0.0,1e-10,1,True
+A1,0.002,velocity,0.0,1e-10,m/s,True
+A1,0.002,position,1.1013412404281553e-13,1e-10,m,True
+A1,0.002,orientation,0.0,1e-10,rad,True
+A1,0.002,omega,0.0,1e-10,rad/s,True
+A1,0.002,work,0.0,1e-10,J,True
+approach,0.0001,bodies,0.0,0.0,count,True
+approach,0.0001,links,0.0,0.0,count,True
+approach,0.0001,fixed_or_collision,0.0,0.0,count,True
+approach,0.0001,initial_gap,1.8041124150158794e-16,1e-12,m,True
+approach,0.0001,initial_offset,0.0,1e-12,m,True
+approach,0.0001,initial_vn,0.0,1e-12,m/s,True
+approach,0.0001,touch_time,2.7755575615628914e-17,1e-12,s,True
+approach,0.0001,touch_gap,4.241051954068098e-14,1e-10,m,True
+approach,0.0001,early_penetration,0.0,1e-10,m,True
+approach,0.0001,time,0.0,1e-10,s,True
+approach,0.0001,contacts,0.0,0.0,count,True
+approach,0.0001,linear,4.440892098500626e-16,1e-09,N s,True
+approach,0.0001,angular,0.0,1e-09,N m s,True
+approach,0.0001,quaternion,0.0,1e-10,1,True
+approach,0.0001,velocity,5.551115123125783e-17,1e-10,m/s,True
+approach,0.0001,position,4.263256414560601e-14,1e-10,m,True
+approach,0.0001,orientation,0.0,1e-10,rad,True
+approach,0.0001,omega,0.0,1e-10,rad/s,True
+approach,0.0001,work,1.6653345369377348e-16,1e-10,J,True
+central,0.002,bodies,0.0,0.0,count,True
+central,0.002,links,0.0,0.0,count,True
+central,0.002,fixed_or_collision,0.0,0.0,count,True
+central,0.002,initial_gap,1.8041124150158794e-16,1e-12,m,True
+central,0.002,initial_offset,0.0,1e-12,m,True
+central,0.002,initial_vn,0.0,1e-12,m/s,True
+central,0.002,time,0.0,1e-10,s,True
+central,0.002,contacts,0.0,0.0,count,True
+central,0.002,linear,2.4868995751603507e-14,1e-09,N s,True
+central,0.002,angular,0.0,1e-09,N m s,True
+central,0.002,quaternion,0.0,1e-10,1,True
+central,0.002,velocity,3.83026943495679e-15,1e-10,m/s,True
+central,0.002,position,0.0002600000000017033,0.0002600001,m,True
+central,0.002,orientation,0.0,0.0010000001,rad,True
+central,0.002,omega,0.0,1e-10,rad/s,True
+central,0.002,work,9.992007221626409e-15,1e-10,J,True
+central,0.002,robot_accel,0.0,1e-09,m/s2,True
+central,0.002,robot_alpha,0.0,1e-09,rad/s2,True
+central,0.002,target_accel,4.336808689942018e-19,1e-09,m/s2,True
+central,0.002,target_alpha,0.0,1e-09,rad/s2,True
+central,0.001,bodies,0.0,0.0,count,True
+central,0.001,links,0.0,0.0,count,True
+central,0.001,fixed_or_collision,0.0,0.0,count,True
+central,0.001,initial_gap,1.8041124150158794e-16,1e-12,m,True
+central,0.001,initial_offset,0.0,1e-12,m,True
+central,0.001,initial_vn,0.0,1e-12,m/s,True
+central,0.001,time,0.0,1e-10,s,True
+central,0.001,contacts,0.0,0.0,count,True
+central,0.001,linear,2.2426505097428162e-14,1e-09,N s,True
+central,0.001,angular,0.0,1e-09,N m s,True
+central,0.001,quaternion,0.0,1e-10,1,True
+central,0.001,velocity,6.6058269965196814e-15,1e-10,m/s,True
+central,0.001,position,0.00013000000000173983,0.00013000010000000002,m,True
+central,0.001,orientation,0.0,0.0005000001,rad,True
+central,0.001,omega,0.0,1e-10,rad/s,True
+central,0.001,work,1.73749903353837e-14,1e-10,J,True
+central,0.001,robot_accel,0.0,1e-09,m/s2,True
+central,0.001,robot_alpha,0.0,1e-09,rad/s2,True
+central,0.001,target_accel,4.336808689942018e-19,1e-09,m/s2,True
+central,0.001,target_alpha,0.0,1e-09,rad/s2,True
+central,0.0005,bodies,0.0,0.0,count,True
+central,0.0005,links,0.0,0.0,count,True
+central,0.0005,fixed_or_collision,0.0,0.0,count,True
+central,0.0005,initial_gap,1.8041124150158794e-16,1e-12,m,True
+central,0.0005,initial_offset,0.0,1e-12,m,True
+central,0.0005,initial_vn,0.0,1e-12,m/s,True
+central,0.0005,time,0.0,1e-10,s,True
+central,0.0005,contacts,0.0,0.0,count,True
+central,0.0005,linear,1.0436096431476471e-13,1e-09,N s,True
+central,0.0005,angular,0.0,1e-09,N m s,True
+central,0.0005,quaternion,0.0,1e-10,1,True
+central,0.0005,velocity,9.936496070395151e-15,1e-10,m/s,True
+central,0.0005,position,6.500000000286832e-05,6.50001e-05,m,True
+central,0.0005,orientation,0.0,0.0002500001,rad,True
+central,0.0005,omega,0.0,1e-10,rad/s,True
+central,0.0005,work,2.6423307986078726e-14,1e-10,J,True
+central,0.0005,robot_accel,0.0,1e-09,m/s2,True
+central,0.0005,robot_alpha,0.0,1e-09,rad/s2,True
+central,0.0005,target_accel,4.336808689942018e-19,1e-09,m/s2,True
+central,0.0005,target_alpha,0.0,1e-09,rad/s2,True
+central,0.0005,position_ratio,0.5000000000153724,0.6,1,True
+eccentric,0.002,bodies,0.0,0.0,count,True
+eccentric,0.002,links,0.0,0.0,count,True
+eccentric,0.002,fixed_or_collision,0.0,0.0,count,True
+eccentric,0.002,initial_gap,1.8041124150158794e-16,1e-12,m,True
+eccentric,0.002,initial_offset,0.0,1e-12,m,True
+eccentric,0.002,initial_vn,0.0,1e-12,m/s,True
+eccentric,0.002,time,0.0,1e-10,s,True
+eccentric,0.002,contacts,0.0,0.0,count,True
+eccentric,0.002,linear,2.4868995751603507e-14,1e-09,N s,True
+eccentric,0.002,angular,1.27675647831893e-13,1e-09,N m s,True
+eccentric,0.002,quaternion,2.220446049250313e-15,1e-10,1,True
+eccentric,0.002,velocity,3.83026943495679e-15,1e-10,m/s,True
+eccentric,0.002,position,0.0002600000000017033,0.0002600001,m,True
+eccentric,0.002,orientation,0.0009999999999031387,0.0010000001,rad,True
+eccentric,0.002,omega,3.249622793077833e-13,1e-10,rad/s,True
+eccentric,0.002,work,3.22519788653608e-14,1e-10,J,True
+eccentric,0.002,robot_accel,0.0,1e-09,m/s2,True
+eccentric,0.002,robot_alpha,2.220446049250313e-16,1e-09,rad/s2,True
+eccentric,0.002,target_accel,4.336808689942018e-19,1e-09,m/s2,True
+eccentric,0.002,target_alpha,0.0,1e-09,rad/s2,True
+eccentric,0.001,bodies,0.0,0.0,count,True
+eccentric,0.001,links,0.0,0.0,count,True
+eccentric,0.001,fixed_or_collision,0.0,0.0,count,True
+eccentric,0.001,initial_gap,1.8041124150158794e-16,1e-12,m,True
+eccentric,0.001,initial_offset,0.0,1e-12,m,True
+eccentric,0.001,initial_vn,0.0,1e-12,m/s,True
+eccentric,0.001,time,0.0,1e-10,s,True
+eccentric,0.001,contacts,0.0,0.0,count,True
+eccentric,0.001,linear,2.2426505097428162e-14,1e-09,N s,True
+eccentric,0.001,angular,4.986844270860047e-13,1e-09,N m s,True
+eccentric,0.001,quaternion,2.6645352591003757e-15,1e-10,1,True
+eccentric,0.001,velocity,6.6058269965196814e-15,1e-10,m/s,True
+eccentric,0.001,position,0.00013000000000173983,0.00013000010000000002,m,True
+eccentric,0.001,orientation,0.0004999999994415391,0.0005000001,rad,True
+eccentric,0.001,omega,1.7307266730881565e-12,1e-10,rad/s,True
+eccentric,0.001,work,2.0750068330244176e-13,1e-10,J,True
+eccentric,0.001,robot_accel,0.0,1e-09,m/s2,True
+eccentric,0.001,robot_alpha,2.220446049250313e-16,1e-09,rad/s2,True
+eccentric,0.001,target_accel,4.336808689942018e-19,1e-09,m/s2,True
+eccentric,0.001,target_alpha,0.0,1e-09,rad/s2,True
+eccentric,0.0005,bodies,0.0,0.0,count,True
+eccentric,0.0005,links,0.0,0.0,count,True
+eccentric,0.0005,fixed_or_collision,0.0,0.0,count,True
+eccentric,0.0005,initial_gap,1.8041124150158794e-16,1e-12,m,True
+eccentric,0.0005,initial_offset,0.0,1e-12,m,True
+eccentric,0.0005,initial_vn,0.0,1e-12,m/s,True
+eccentric,0.0005,time,0.0,1e-10,s,True
+eccentric,0.0005,contacts,0.0,0.0,count,True
+eccentric,0.0005,linear,1.0436096431476471e-13,1e-09,N s,True
+eccentric,0.0005,angular,1.3780920848915912e-12,1e-09,N m s,True
+eccentric,0.0005,quaternion,5.995204332975845e-15,1e-10,1,True
+eccentric,0.0005,velocity,9.936496070395151e-15,1e-10,m/s,True
+eccentric,0.0005,position,6.500000000286832e-05,6.50001e-05,m,True
+eccentric,0.0005,orientation,0.00024999999856461765,0.0002500001,rad,True
+eccentric,0.0005,omega,5.978550987606468e-12,1e-10,rad/s,True
+eccentric,0.0005,work,7.506217869490683e-13,1e-10,J,True
+eccentric,0.0005,robot_accel,0.0,1e-09,m/s2,True
+eccentric,0.0005,robot_alpha,0.0,1e-09,rad/s2,True
+eccentric,0.0005,target_accel,4.336808689942018e-19,1e-09,m/s2,True
+eccentric,0.0005,target_alpha,0.0,1e-09,rad/s2,True
+eccentric,0.0005,position_ratio,0.5000000000153724,0.6,1,True
+eccentric,0.0005,orientation_ratio,0.4999999994899697,0.6,1,True
+spin,0.002,bodies,0.0,0.0,count,True
+spin,0.002,links,0.0,0.0,count,True
+spin,0.002,fixed_or_collision,0.0,0.0,count,True
+spin,0.002,time,0.0,1e-10,s,True
+spin,0.002,contacts,0.0,0.0,count,True
+spin,0.002,linear,0.0,1e-09,N s,True
+spin,0.002,angular,0.00010208150208808079,0.001,N m s,True
+spin,0.002,quaternion,3.1086244689504383e-15,1e-10,1,True
+spin,0.002,velocity,3.878959614448864e-18,1e-10,m/s,True
+spin,0.002,position,1.8207723320268702e-13,1e-10,m,True
+spin,0.002,robot_spin_energy,7.441187723176386e-05,0.0005,1,True
+spin,0.002,robot_spin_L,0.00023235523013565972,0.001,1,True
+spin,0.002,target_spin_energy,3.5770274505911944e-07,0.0005,1,True
+spin,0.002,target_spin_L,2.2145164026406514e-06,0.001,1,True
+spin,0.002,work,7.447846266828151e-06,0.0001,J,True
+spin,0.001,bodies,0.0,0.0,count,True
+spin,0.001,links,0.0,0.0,count,True
+spin,0.001,fixed_or_collision,0.0,0.0,count,True
+spin,0.001,time,0.0,1e-10,s,True
+spin,0.001,contacts,0.0,0.0,count,True
+spin,0.001,linear,0.0,1e-09,N s,True
+spin,0.001,angular,5.104345101013882e-05,0.001,N m s,True
+spin,0.001,quaternion,8.43769498715119e-15,1e-10,1,True
+spin,0.001,velocity,3.878959614448864e-18,1e-10,m/s,True
+spin,0.001,position,2.6201268896342553e-13,1e-10,m,True
+spin,0.001,robot_spin_energy,3.720062898111604e-05,0.0005,1,True
+spin,0.001,robot_spin_L,0.00011617313070453732,0.001,1,True
+spin,0.001,target_spin_energy,1.7886401956643523e-07,0.0005,1,True
+spin,0.001,target_spin_L,1.107257967136276e-06,0.001,1,True
+spin,0.001,work,3.723478560591076e-06,0.0001,J,True
+spin,0.0005,bodies,0.0,0.0,count,True
+spin,0.0005,links,0.0,0.0,count,True
+spin,0.0005,fixed_or_collision,0.0,0.0,count,True
+spin,0.0005,time,0.0,1e-10,s,True
+spin,0.0005,contacts,0.0,0.0,count,True
+spin,0.0005,linear,0.0,1e-09,N s,True
+spin,0.0005,angular,2.552199076923928e-05,0.001,N m s,True
+spin,0.0005,quaternion,5.995204332975845e-15,1e-10,1,True
+spin,0.0005,velocity,3.878959614448864e-18,1e-10,m/s,True
+spin,0.0005,position,2.620137761033231e-13,1e-10,m,True
+spin,0.0005,robot_spin_energy,1.8598928971685086e-05,0.0005,1,True
+spin,0.0005,robot_spin_L,5.8085439588754365e-05,0.001,1,True
+spin,0.0005,target_spin_energy,8.938810899868509e-08,0.0005,1,True
+spin,0.0005,target_spin_L,5.536272268666818e-07,0.001,1,True
+spin,0.0005,work,1.8615158556833933e-06,0.0001,J,True
+spin,0.0005,robot_spin_energy_ratio,0.4999627554987407,0.6,1,True
+spin,0.0005,robot_spin_L_ratio,0.4999903096050914,0.6,1,True
+spin,0.0005,target_spin_energy_ratio,0.5000353562757072,0.6,1,True
+spin,0.0005,target_spin_L_ratio,0.49999989425047864,0.6,1,True

@@ -1,0 +1,18 @@
+﻿case,step_s,quantity,error,limit,unit,passed
+A1,0.002,bodies,0.0,0.0,count,True
+A1,0.002,links,0.0,0.0,count,True
+A1,0.002,fixed_or_collision,0.0,0.0,count,True
+A1,0.002,initial_gap,1.8041124150158794e-16,1e-12,m,True
+A1,0.002,initial_offset,0.0,1e-12,m,True
+A1,0.002,initial_vn,0.0,1e-12,m/s,True
+A1,0.002,end_x,1.1013412404281553e-13,1e-10,m,True
+A1,0.002,time,0.0,1e-10,s,True
+A1,0.002,contacts,0.0,0.0,count,True
+A1,0.002,linear,0.0,1e-09,N s,True
+A1,0.002,angular,0.0,1e-09,N m s,True
+A1,0.002,quaternion,0.0,1e-10,1,True
+A1,0.002,velocity,0.0,1e-10,m/s,True
+A1,0.002,position,1.1013412404281553e-13,1e-10,m,True
+A1,0.002,orientation,0.0,1e-10,rad,True
+A1,0.002,omega,0.0,1e-10,rad/s,True
+A1,0.002,work,0.0,1e-10,J,True

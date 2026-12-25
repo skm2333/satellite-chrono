@@ -1,0 +1,20 @@
+﻿case,step_s,quantity,error,limit,unit,passed
+approach,0.0001,bodies,0.0,0.0,count,True
+approach,0.0001,links,0.0,0.0,count,True
+approach,0.0001,fixed_or_collision,0.0,0.0,count,True
+approach,0.0001,initial_gap,1.8041124150158794e-16,1e-12,m,True
+approach,0.0001,initial_offset,0.0,1e-12,m,True
+approach,0.0001,initial_vn,0.0,1e-12,m/s,True
+approach,0.0001,touch_time,2.7755575615628914e-17,1e-12,s,True
+approach,0.0001,touch_gap,4.241051954068098e-14,1e-10,m,True
+approach,0.0001,early_penetration,0.0,1e-10,m,True
+approach,0.0001,time,0.0,1e-10,s,True
+approach,0.0001,contacts,0.0,0.0,count,True
+approach,0.0001,linear,4.440892098500626e-16,1e-09,N s,True
+approach,0.0001,angular,0.0,1e-09,N m s,True
+approach,0.0001,quaternion,0.0,1e-10,1,True
+approach,0.0001,velocity,5.551115123125783e-17,1e-10,m/s,True
+approach,0.0001,position,4.263256414560601e-14,1e-10,m,True
+approach,0.0001,orientation,0.0,1e-10,rad,True
+approach,0.0001,omega,0.0,1e-10,rad/s,True
+approach,0.0001,work,1.6653345369377348e-16,1e-10,J,True

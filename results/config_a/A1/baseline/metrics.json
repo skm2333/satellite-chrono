@@ -1,0 +1,53 @@
+[
+  {
+    "step_s": 0.002,
+    "end": {
+      "time_s": 10.0,
+      "gap_m": 1.04999999999989,
+      "vn_mps": 0.1,
+      "vt_mps": 0.0,
+      "kinetic_J": 0.05,
+      "momentum_error_Ns": 0.0,
+      "angular_error_Nms": 0.0,
+      "work_error_J": 0.0,
+      "robot_rx": -2.8999999999998898,
+      "robot_ry": 0.0,
+      "robot_rz": 0.0,
+      "robot_vx": -0.1,
+      "robot_vy": 0.0,
+      "robot_vz": 0.0,
+      "robot_qw": 1.0,
+      "robot_qx": 0.0,
+      "robot_qy": 0.0,
+      "robot_qz": 0.0,
+      "robot_w_bodyx": 0.0,
+      "robot_w_bodyy": 0.0,
+      "robot_w_bodyz": 0.0,
+      "target_rx": 0.0,
+      "target_ry": 0.0,
+      "target_rz": 0.0,
+      "target_vx": 0.0,
+      "target_vy": 0.0,
+      "target_vz": 0.0,
+      "target_qw": 1.0,
+      "target_qx": 0.0,
+      "target_qy": 0.0,
+      "target_qz": 0.0,
+      "target_w_bodyx": 0.0,
+      "target_w_bodyy": 0.0,
+      "target_w_bodyz": 0.0
+    },
+    "maxima": {
+      "time": 0.0,
+      "contacts": 0.0,
+      "linear": 0.0,
+      "angular": 0.0,
+      "quaternion": 0.0,
+      "velocity": 0.0,
+      "position": 1.1013412404281553e-13,
+      "orientation": 0.0,
+      "omega": 0.0,
+      "work": 0.0
+    }
+  }
+]

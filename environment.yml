@@ -5,4 +5,5 @@ channels:
   - nodefaults
 dependencies:
   - python=3.12
+  - numpy=2.5.5
   - projectchrono::pychrono=10.0.0=py312h418371c_677

@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>配置 A · 两星自由刚体验证</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#edf2f6;color:#102c41;font:14px/1.55 "Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1230px;margin:auto;padding:24px}header,.bar,.tools,nav,.ctrl{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+header,.bar{justify-content:space-between}h1,h2,p{margin:0}h1{font-size:25px;letter-spacing:.03em}h2{font-size:17px}
+small,.note{color:#516b7d;font-size:13px}#badge{background:#d5f2eb;color:#006753;border-radius:8px;padding:6px 12px}
+nav{margin:18px 0 12px;gap:6px}button,a{color:#104860}button,select{font:inherit;border:1px solid #cdd9e1;padding:7px 13px;border-radius:7px;background:white;cursor:pointer}
+button:hover{background:#def0ef}button[aria-pressed=true],#play{background:#006f6a;color:white;border-color:transparent}
+.grid{display:grid;grid-template-columns: minmax(0,1fr) 305px;gap:12px}
+article,aside,section{background:white;border-radius:12px;overflow:hidden;border:1px solid #d5e0e8}
+#space{height:clamp(325px,39vw,465px);position:relative;background:radial-gradient(ellipse at 45% 95%,#173b51,#081729 65%,#050d1c);color:#fff}
+canvas{display:block;width:100%;height:100%;touch-action:none;cursor:grab}
+#legend,#hint{position:absolute;left:15px;font-size:12px;pointer-events:none;background:#091827c9;padding:5px 9px;border-radius:6px}
+#legend{top:12px}#hint{bottom:10px;color:#c0dcf0}.ctrl{padding:12px 14px;gap:9px}input{accent-color:#007d78;flex:1;min-width:60px}
+aside,section{padding:18px}aside{display:flex;flex-direction:column;gap:11px}
+dd,dl{margin:0}dl>div{display:flex;align-items:baseline;justify-content:space-between;padding:9px 0;border-bottom:1px solid #e6edf2;gap:4px}
+dt{color:#516b7d;font-size:13px}dd{font-weight:600}#note{margin-top:auto;background:#eff7f8;padding:12px;border-radius:9px;color:#18555c}
+section{margin-top:12px}.scroll{overflow:auto}table{width:100%;border-collapse:collapse;margin:10px 0 0;font-size:13px;white-space:nowrap}
+td,th{text-align:right;padding:8px;border-bottom:1px solid #e2e9ed}th{background:#f4f7f9;color:#435e71;font-weight:500}td:first-child,th:first-child{text-align:left}
+.tools button{padding:5px 10px}#clock{min-width:74px;text-align:center}summary{cursor:pointer}
+@media(max-width:850px){.grid{grid-template-columns:1fr}main{padding:12px}h1{font-size:20px}button,select{padding:6px 8px}#space{height:330px}.ctrl{gap:6px;padding:10px}aside,section{padding:12px}}
+</style>
+<main>
+<header><div><small>PyChrono　/　配置 A　/　第一阶段</small><h1>两星自由刚体与基础受力</h1></div><b id="badge"></b></header>
+<nav id="cases" aria-label="试验工况"></nav>
+<div class="grid">
+<article>
+<div id="space"><div id="legend">蓝色 · 机器人卫星　 金色 · 目标星</div><div id="hint">拖动旋转　滚轮缩放</div></div>
+<div class="ctrl"><button id="play">播放</button><button id="home">归零</button><input id="range" aria-label="回放时间" type="range" min="0" max="10000" value="0"><span id="clock"></span>
+<select id="speed" aria-label="播放速度"><option value=".05">0.05×</option><option value=".25">0.25×</option><option value="1" selected>1×</option><option value="2">2×</option></select></div>
+</article>
+<aside><div class="bar"><h2 id="name"></h2><small id="step"></small></div>
+<div class="tools" id="views"><button value="0">双星全景</button><button value="1">跟随机器人</button><button value="2">正侧视图</button></div>
+<dl id="values"></dl><p id="note"></p><a id="source">查看原始时程 CSV</a></aside></div>
+<section><div class="bar"><h2>步长减半时的最大误差</h2><a href="convergence.csv">收敛数据</a></div>
+<div class="scroll"><table><thead><tr><th>工况与指标</th><th>2 ms</th><th>1 ms</th><th>0.5 ms</th><th>最大误差比</th></tr></thead><tbody id="conv"></tbody></table></div>
+<p class="note">位置和姿态与恒力解析解比较。自由转动对比初始自转能量和惯性系自转角动量。误差比取相邻两档细步误差与粗步误差之比的较大值。</p></section>
+<section><details><summary id="detail"></summary><div class="scroll"><table><thead><tr><th>检查量</th><th>步长 / ms</th><th>误差</th><th>限值</th><th>单位</th><th>结果</th></tr></thead><tbody id="checks"></tbody></table></div></details></section>
+</main>
+<script>/*THREE*/</script>
+<script>
+"use strict";
+const data=/*DATA*/, $=id=>document.getElementById(id);
+const notes={
+ A1:"机器人以 0.10 m/s 远离目标面。10 s 时，质心 X 坐标的理论值为 −2.900 m。",
+ approach:"从 50 mm 间隙自由接近，在预计初触时刻停止。当前阶段没有接触响应。",
+ central:"沿 X 轴施加大小为 2.6 N 的一对恒力。作用线穿过两星质心，转动应保持为零。",
+ eccentric:"恒力作用线沿 Y 偏置 50 mm。机器人绕 Z 轴的角加速度应为 1 rad/s²。箭头仅示意方向。",
+ spin:"两星具有不同的三轴初始角速度。没有外载时，角动量与动能应守恒。"
+};
+const label={position:"位置 / m",orientation:"姿态 / rad",robot_spin_energy:"机器人自转能量相对误差",robot_spin_L:"机器人自转角动量相对误差",target_spin_energy:"目标星自转能量相对误差",target_spin_L:"目标星自转角动量相对误差",
+ bodies:"刚体数偏差",links:"连接副数量",fixed_or_collision:"固定或启用碰撞",initial_gap:"初始间隙",initial_offset:"初始切向偏差",initial_vn:"初始法向速度",time:"时间",contacts:"接触对数量",linear:"线动量",angular:"角动量",velocity:"速度",omega:"角速度",work:"动能与功",quaternion:"四元数单位模",end_x:"终点 X",touch_time:"初触时间",touch_gap:"初触间隙",early_penetration:"提前穿透",robot_accel:"机器人加速度",robot_alpha:"机器人角加速度",target_accel:"目标星加速度",target_alpha:"目标星角加速度"};
+const sci=n=>n===0?"0":n.toExponential(3);
+const tr=values=>"<tr>"+values.map(x=>"<td>"+x+"</td>").join("")+"</tr>";
+const ok=data.checks.filter(x=>x.passed).length;
+$("badge").textContent=ok+" / "+data.checks.length+" 项数值检查通过";
+if(ok!==data.checks.length)$("badge").style.background="#ffded1";
+$("conv").innerHTML=data.convergence.map(r=>tr([data.cases[r.case].name+" · "+label[r.quantity],sci(r.coarse),sci(r.middle),sci(r.fine),r.max_ratio.toFixed(4)])).join("");
+let current,frame,t=0,view=1,playing=false,previous=0,paint=()=>{},reset=()=>{};
+function scene(){
+ const T=THREE,area=$("space"),world=new T.Scene(),cam=new T.PerspectiveCamera(36,1,.002,90);
+ const renderer=new T.WebGLRenderer({antialias:true,alpha:true});
+ renderer.setPixelRatio(Math.min(devicePixelRatio,2));area.prepend(renderer.domElement);
+ world.add(new T.HemisphereLight(0xe7f3ff,0x9ab4d0,1.18));
+ function sun(x,y,z,col,power){let lamp=new T.DirectionalLight(col,power);lamp.position.set(x,y,z);world.add(lamp)}
+ sun(-2,4,3,0xfff3df,2.25);sun(2,1,-2,0x9cdaff,3.3);sun(1,-2,1,0xd4e7ff,.54);
+ let seed=734;
+ function random(){seed=(seed*16807)%2147483647;return seed/2147483647}
+ const starPoints=[];
+ for(let i=0;i<3400;i++)starPoints.push(...new T.Vector3(random()-.5,random()-.5,random()-.5).normalize().multiplyScalar(28).toArray());
+ const stars=new T.BufferGeometry();stars.setAttribute("position",new T.Float32BufferAttribute(starPoints,3));
+ world.add(new T.Points(stars,new T.PointsMaterial({size:.031,color:0x9cc5e9,opacity:.62,transparent:true})));
+ /*SHAPES*/
+ const robot=make(data.shapes.robot),target=make(data.shapes.target);
+ const arrows=[-1,1].map((d,i)=>{
+    const arrow=new T.ArrowHelper(new T.Vector3(d,0,0),new T.Vector3(),.16,i?0xffb847:0x50f3e0,.036,.02);
+    for(const part of [arrow.line,arrow.cone]){part.material.depthTest=false;part.renderOrder=10;}
+    world.add(arrow);return arrow
+ });
+ let yaw,pitch,dist,drag;
+ const origin=new T.Vector3();
+ reset=()=>{[yaw,pitch,dist]=[[-1.13,.34,9.2],[-.7,.26,1.04],[0,0,1.2]][view]};
+ function size(){cam.aspect=area.clientWidth/area.clientHeight;cam.updateProjectionMatrix();renderer.setSize(area.clientWidth,area.clientHeight,false);if(frame)paint(frame)}
+ paint=r=>{
+   for(const [o,j] of [[robot,8],[target,15]]){
+    o.position.fromArray(r,j);o.quaternion.set(r[j+4],r[j+5],r[j+6],r[j+3]).normalize()
+   }
+   for(const a of arrows){a.visible=current.load.type==="pair";if(a.visible)a.position.fromArray(current.load.point)}
+   if(view===0)origin.set(-.64,0,0);
+   else if(view===1)origin.copy(robot.position).x-=.055;
+   else origin.set((robot.position.x+target.position.x-1.99)/2,0,0);
+   const scale=view===2?Math.max(1,Math.abs(robot.position.x+1.8)+.45):1;
+   const d=dist*Math.max(1,(view===0?1.85:1.1)*scale/cam.aspect);
+   cam.position.set(d*Math.sin(yaw)*Math.cos(pitch),d*Math.sin(pitch),d*Math.cos(yaw)*Math.cos(pitch)).add(origin);
+   cam.lookAt(origin);renderer.render(world,cam)
+ };
+ const el=renderer.domElement;
+ el.onpointerdown=e=>{el.setPointerCapture(e.pointerId);drag=[e.clientX,e.clientY]};
+ el.onpointerup=el.onpointercancel=()=>drag=null;
+ el.onpointermove=e=>{if(!drag)return;yaw-=(e.clientX-drag[0])*.008;pitch=Math.min(1.48,Math.max(-1.48,pitch+(e.clientY-drag[1])*.008));drag=[e.clientX,e.clientY];paint(frame)};
+ el.addEventListener("wheel",e=>{e.preventDefault();dist=Math.min(26,Math.max(.35,dist*Math.exp(e.deltaY*.001)));paint(frame)},{passive:false});
+ new ResizeObserver(size).observe(area);size()
+}
+function render(){
+ let a=current.frames,i=Math.min(a.length-1,Math.round(t/current.duration*(a.length-1)));
+ while(i>0&&Math.abs(a[i-1][0]-t)<Math.abs(a[i][0]-t))i--;
+ while(i<a.length-1&&Math.abs(a[i+1][0]-t)<Math.abs(a[i][0]-t))i++;
+ const r=frame=a[i];paint(r);
+ $("range").value=t/current.duration*10000;$("clock").textContent=r[0].toFixed(5)+" s";
+ const fmt=(v,d)=>(Math.abs(v)<.5*10**-d?0:v).toFixed(d);
+ const list=[["法向间隙",fmt(r[1]*1000,3)+" mm"],["机器人 X",fmt(r[8],6)+" m"],["机器人 X 速度",fmt(r[3],4)+" m/s"],["目标星 X 速度",fmt(r[4]*1000,4)+" mm/s"],["机器人本体 ωz",fmt(r[5],5)+" rad/s"],["角动量误差",sci(r[6])+" N·m·s"]];
+ $("values").innerHTML=list.map(([k,v])=>"<div><dt>"+k+"</dt><dd>"+v+"</dd></div>").join("")
+}
+let raf=0;
+function play(on){cancelAnimationFrame(raf);playing=on;$("play").textContent=on?"暂停":"播放";if(on){previous=performance.now();raf=requestAnimationFrame(tick)}}
+function tick(now){if(!playing)return;t=Math.min(current.duration,t+Math.min(.1,(now-previous)/1000)*Number($("speed").value));previous=now;render();if(t>=current.duration)play(false);else raf=requestAnimationFrame(tick)}
+function selectView(v){view=v;for(const b of $("views").children)b.setAttribute("aria-pressed",Number(b.value)===view);reset();render()}
+function select(k){
+ play(false);t=0;current=data.cases[k];$("name").textContent=current.name;
+ $("step").textContent=current.step*1000+" ms 步长";$("note").textContent=notes[k];
+ $("speed").value=k==="approach"?".05":k==="A1"?"1":".25";
+ $("source").href=k+"/baseline/history.csv";
+ for(const b of $("cases").children)b.setAttribute("aria-pressed",b.value===k);
+ const rows=data.checks.filter(c=>c.case===k);
+ $("detail").textContent=current.name+" · "+rows.length+" 项检查";
+ $("checks").innerHTML=rows.map(r=>tr([(label[r.quantity.replace("_ratio","")]||r.quantity)+(r.quantity.endsWith("_ratio")?" 比值":""),r.step_s*1000,sci(r.error),sci(r.limit),r.unit,r.passed?"通过":"失败"])).join("");
+ selectView(1)
+}
+for(const [k,c] of Object.entries(data.cases)){const b=document.createElement("button");b.textContent=c.name;b.value=k;b.onclick=()=>select(k);$("cases").append(b)}
+for(const b of $("views").children)b.onclick=()=>selectView(Number(b.value));
+$("play").onclick=()=>{if(t>=current.duration)t=0;play(!playing)};
+$("home").onclick=()=>{play(false);t=0;render()};
+$("range").oninput=e=>{play(false);t=current.duration*Number(e.target.value)/10000;render()};
+try{scene()}catch(e){$("hint").textContent="三维视图不可用，请检查浏览器 WebGL 支持";console.error(e)}
+select("approach");
+</script></html>
