@@ -1,0 +1,94 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1800" height="940" viewBox="0 0 1800 940">
+<rect width="1800" height="940" fill="white"/>
+<g font-family="Arial, Microsoft YaHei, sans-serif" fill="#182d43">
+<text x="66" y="75" font-size="34" font-weight="600" fill="#182d43" text-anchor="start">工况</text>
+<text x="296" y="75" font-size="34" font-weight="600" fill="#182d43" text-anchor="start">最大缓冲行程 / mm</text>
+<text x="880" y="75" font-size="34" font-weight="600" fill="#182d43" text-anchor="start">法向压力峰值 / N</text>
+<text x="1450" y="75" font-size="34" font-weight="600" fill="#182d43" text-anchor="start">10 s 末态</text>
+<path d="M300,151 L300,797" fill="none" stroke="#d9e1e8" stroke-width="2" stroke-dasharray="none"/>
+<text x="300" y="134" font-size="27" font-weight="400" fill="#475c70" text-anchor="middle">0</text>
+<path d="M388,151 L388,797" fill="none" stroke="#d9e1e8" stroke-width="2" stroke-dasharray="none"/>
+<text x="388" y="134" font-size="27" font-weight="400" fill="#475c70" text-anchor="middle">10</text>
+<path d="M476,151 L476,797" fill="none" stroke="#d9e1e8" stroke-width="2" stroke-dasharray="none"/>
+<text x="476" y="134" font-size="27" font-weight="400" fill="#475c70" text-anchor="middle">20</text>
+<path d="M564,151 L564,797" fill="none" stroke="#d9e1e8" stroke-width="2" stroke-dasharray="none"/>
+<text x="564" y="134" font-size="27" font-weight="400" fill="#475c70" text-anchor="middle">30</text>
+<path d="M652,151 L652,797" fill="none" stroke="#d9e1e8" stroke-width="2" stroke-dasharray="none"/>
+<text x="652" y="134" font-size="27" font-weight="400" fill="#475c70" text-anchor="middle">40</text>
+<path d="M740,151 L740,797" fill="none" stroke="#d9e1e8" stroke-width="2" stroke-dasharray="none"/>
+<text x="740" y="134" font-size="27" font-weight="400" fill="#475c70" text-anchor="middle">50</text>
+<path d="M884,151 L884,797" fill="none" stroke="#d9e1e8" stroke-width="2" stroke-dasharray="none"/>
+<text x="884" y="134" font-size="27" font-weight="400" fill="#475c70" text-anchor="middle">0</text>
+<path d="M972,151 L972,797" fill="none" stroke="#d9e1e8" stroke-width="2" stroke-dasharray="none"/>
+<text x="972" y="134" font-size="27" font-weight="400" fill="#475c70" text-anchor="middle">60</text>
+<path d="M1060,151 L1060,797" fill="none" stroke="#d9e1e8" stroke-width="2" stroke-dasharray="none"/>
+<text x="1060" y="134" font-size="27" font-weight="400" fill="#475c70" text-anchor="middle">120</text>
+<path d="M1148,151 L1148,797" fill="none" stroke="#d9e1e8" stroke-width="2" stroke-dasharray="none"/>
+<text x="1148" y="134" font-size="27" font-weight="400" fill="#475c70" text-anchor="middle">180</text>
+<path d="M1236,151 L1236,797" fill="none" stroke="#d9e1e8" stroke-width="2" stroke-dasharray="none"/>
+<text x="1236" y="134" font-size="27" font-weight="400" fill="#475c70" text-anchor="middle">240</text>
+<path d="M1324,151 L1324,797" fill="none" stroke="#d9e1e8" stroke-width="2" stroke-dasharray="none"/>
+<text x="1324" y="134" font-size="27" font-weight="400" fill="#475c70" text-anchor="middle">300</text>
+<text x="66" y="202" font-size="33" font-weight="600" fill="#182d43" text-anchor="start">A2</text>
+<text x="134" y="201" font-size="26" font-weight="400" fill="#475c70" text-anchor="start">回弹</text>
+<path d="M300,191 L722.142,191" fill="none" stroke="#165f9c" stroke-width="22" stroke-dasharray="none"/>
+<text x="738.1422605692931" y="201" font-size="28" font-weight="400" fill="#182d43" text-anchor="start">48.0</text>
+<path d="M884,191 L901.545,191" fill="none" stroke="#165f9c" stroke-width="22" stroke-dasharray="none"/>
+<text x="917.5449243648256" y="201" font-size="28" font-weight="400" fill="#182d43" text-anchor="start">12.0</text>
+<text x="1450" y="202" font-size="31" font-weight="400" fill="#182d43" text-anchor="start">关闭捕获，分离</text>
+<text x="66" y="282" font-size="33" font-weight="600" fill="#182d43" text-anchor="start">A3</text>
+<text x="134" y="281" font-size="26" font-weight="400" fill="#475c70" text-anchor="start">中心</text>
+<path d="M300,271 L719.759,271" fill="none" stroke="#165f9c" stroke-width="22" stroke-dasharray="none"/>
+<text x="735.7587333127991" y="281" font-size="28" font-weight="400" fill="#182d43" text-anchor="start">47.7</text>
+<path d="M884,271 L901.546,271" fill="none" stroke="#165f9c" stroke-width="22" stroke-dasharray="none"/>
+<text x="917.546428730844" y="281" font-size="28" font-weight="400" fill="#182d43" text-anchor="start">12.0</text>
+<text x="1450" y="282" font-size="31" font-weight="400" fill="#182d43" text-anchor="start">已达稳</text>
+<text x="66" y="362" font-size="33" font-weight="600" fill="#182d43" text-anchor="start">A4</text>
+<text x="134" y="361" font-size="26" font-weight="400" fill="#475c70" text-anchor="start">偏心</text>
+<path d="M300,351 L718.798,351" fill="none" stroke="#165f9c" stroke-width="22" stroke-dasharray="none"/>
+<text x="734.797949559694" y="361" font-size="28" font-weight="400" fill="#182d43" text-anchor="start">47.6</text>
+<path d="M884,351 L901.418,351" fill="none" stroke="#165f9c" stroke-width="22" stroke-dasharray="none"/>
+<text x="917.4176861307277" y="361" font-size="28" font-weight="400" fill="#182d43" text-anchor="start">11.9</text>
+<text x="1450" y="362" font-size="31" font-weight="400" fill="#182d43" text-anchor="start">已达稳</text>
+<text x="66" y="442" font-size="33" font-weight="600" fill="#182d43" text-anchor="start">A5</text>
+<text x="134" y="441" font-size="26" font-weight="400" fill="#475c70" text-anchor="start">斜碰</text>
+<path d="M300,431 L719.214,431" fill="none" stroke="#165f9c" stroke-width="22" stroke-dasharray="none"/>
+<text x="735.2143459019255" y="441" font-size="28" font-weight="400" fill="#182d43" text-anchor="start">47.6</text>
+<path d="M884,431 L901.199,431" fill="none" stroke="#165f9c" stroke-width="22" stroke-dasharray="none"/>
+<text x="917.1990149572707" y="441" font-size="28" font-weight="400" fill="#182d43" text-anchor="start">11.7</text>
+<text x="1450" y="442" font-size="31" font-weight="400" fill="#182d43" text-anchor="start">已捕获，未达稳</text>
+<text x="66" y="522" font-size="33" font-weight="600" fill="#182d43" text-anchor="start">A6</text>
+<text x="134" y="521" font-size="26" font-weight="400" fill="#475c70" text-anchor="start">短行程</text>
+<path d="M300,511 L388,511" fill="none" stroke="#b7481b" stroke-width="22" stroke-dasharray="none"/>
+<text x="404.0" y="521" font-size="28" font-weight="400" fill="#182d43" text-anchor="start">10.0</text>
+<path d="M884,511 L1305.95,511" fill="none" stroke="#b7481b" stroke-width="22" stroke-dasharray="none"/>
+<text x="1321.9539668808623" y="521" font-size="28" font-weight="400" fill="#182d43" text-anchor="start">287.7</text>
+<text x="1450" y="522" font-size="31" font-weight="400" fill="#182d43" text-anchor="start">已捕获，未达稳</text>
+<text x="66" y="602" font-size="33" font-weight="600" fill="#182d43" text-anchor="start">B4</text>
+<text x="134" y="601" font-size="26" font-weight="400" fill="#475c70" text-anchor="start">偏心斜碰</text>
+<path d="M300,591 L718.167,591" fill="none" stroke="#165f9c" stroke-width="22" stroke-dasharray="none"/>
+<text x="734.1666087489866" y="601" font-size="28" font-weight="400" fill="#182d43" text-anchor="start">47.5</text>
+<path d="M884,591 L900.999,591" fill="none" stroke="#165f9c" stroke-width="22" stroke-dasharray="none"/>
+<text x="916.9994722096533" y="601" font-size="28" font-weight="400" fill="#182d43" text-anchor="start">11.6</text>
+<text x="1450" y="602" font-size="31" font-weight="400" fill="#182d43" text-anchor="start">已捕获，未达稳</text>
+<text x="66" y="682" font-size="33" font-weight="600" fill="#182d43" text-anchor="start">B5</text>
+<text x="134" y="681" font-size="26" font-weight="400" fill="#475c70" text-anchor="start">高速偏心</text>
+<path d="M300,671 L740,671" fill="none" stroke="#b7481b" stroke-width="22" stroke-dasharray="none"/>
+<text x="756.0" y="681" font-size="28" font-weight="400" fill="#182d43" text-anchor="start">50.0</text>
+<path d="M884,671 L1237.07,671" fill="none" stroke="#b7481b" stroke-width="22" stroke-dasharray="none"/>
+<text x="1253.06886788081" y="681" font-size="28" font-weight="400" fill="#182d43" text-anchor="start">240.7</text>
+<text x="1450" y="682" font-size="31" font-weight="400" fill="#182d43" text-anchor="start">已捕获，未达稳</text>
+<text x="66" y="762" font-size="33" font-weight="600" fill="#182d43" text-anchor="start">B6</text>
+<text x="134" y="761" font-size="26" font-weight="400" fill="#475c70" text-anchor="start">高速斜碰</text>
+<path d="M300,751 L740,751" fill="none" stroke="#b7481b" stroke-width="22" stroke-dasharray="none"/>
+<text x="756.0" y="761" font-size="28" font-weight="400" fill="#182d43" text-anchor="start">50.0</text>
+<path d="M884,751 L1235.42,751" fill="none" stroke="#b7481b" stroke-width="22" stroke-dasharray="none"/>
+<text x="1251.4199845447633" y="761" font-size="28" font-weight="400" fill="#182d43" text-anchor="start">239.6</text>
+<text x="1450" y="762" font-size="31" font-weight="400" fill="#182d43" text-anchor="start">拒绝捕获，分离</text>
+<path d="M60,824 L1738,824" fill="none" stroke="#d9e1e8" stroke-width="2" stroke-dasharray="none"/>
+<path d="M66,880 L119,880" fill="none" stroke="#165f9c" stroke-width="18" stroke-dasharray="none"/>
+<text x="140" y="890" font-size="28" font-weight="400" fill="#182d43" text-anchor="start">未触限</text>
+<path d="M294,880 L347,880" fill="none" stroke="#b7481b" stroke-width="18" stroke-dasharray="none"/>
+<text x="368" y="890" font-size="28" font-weight="400" fill="#182d43" text-anchor="start">发生触限</text>
+<text x="594" y="890" font-size="28" font-weight="400" fill="#475c70" text-anchor="start">图中数值取自 Chrono。两套仿真的捕获、分离及稳定判定一致。</text>
+</g></svg>

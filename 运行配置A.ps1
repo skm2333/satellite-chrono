@@ -1,9 +1,9 @@
 param(
-    [ValidateSet(1,2,3,4,5)][int]$Phase=5,
+    [ValidateSet(1,2,3,4,5,6)][int]$Phase=6,
     [switch]$TestOnly,
     [switch]$RefreshReference
 )
-if ($RefreshReference -and ($TestOnly -or $Phase -eq 1)) {throw 'Use -RefreshReference with phase 2 to 5.'}
+if ($RefreshReference -and ($TestOnly -or $Phase -eq 1 -or $Phase -eq 6)) {throw 'Use -RefreshReference with phase 2 to 5.'}
 $ErrorActionPreference='Stop'
 $prefix=Join-Path $PSScriptRoot '.conda'
 $python=Join-Path $prefix 'python.exe'
@@ -19,7 +19,7 @@ try {
     if (!$TestOnly) {
         & $python -B -E -s -X utf8 -m "config_a.phase$Phase"
         if ($LASTEXITCODE -ne 0) {throw "Phase $Phase calculation failed"}
-        if ($Phase -ge 2) {
+        if ($Phase -ge 2 -and $Phase -le 5) {
             $exporters = @{2=@('a2'); 3=@('capture'); 4=@('spatial'); 5=@('limits','probes')}
             $comparator = @{2='config_a.compare'; 3='config_a.compare_capture'; 4='config_a.compare_spatial'; 5='config_a.compare_limits'}[$Phase]
             if ($RefreshReference) {

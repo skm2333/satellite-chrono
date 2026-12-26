@@ -1,5 +1,7 @@
 # 配置 A · 两星碰撞与连接的 Chrono 独立验证
 
+**[打开论文与答辩素材总览](results/config_a/phase6/report.html)**　·　**[第六阶段 · 前五阶段验证汇总](第六阶段验证汇总.md)**　·　[八工况交互回放](results/config_a/phase6/index.html)　·　[42 秒答辩视频](results/config_a/phase6/media/defense.mp4)　·　[论文图表和讲解](答辩素材说明.md)　·　[工况简表](results/config_a/phase6/outcomes.csv)
+
 **[打开 B4、B5、B6 捕获判定回放](results/config_a/phase5/index.html)**　·　[第五阶段验证报告](第五阶段验证.md)　·　[过零及分离时差](results/config_a/phase5/event_timing.csv)　·　[临界扰动与再接触](results/config_a/phase5/boundary.csv)　·　[检查表](results/config_a/phase5/checks.csv)
 
 **[打开 A4 与 A5 三维回放](results/config_a/phase4/index.html)**　·　[第四阶段验证报告](第四阶段验证.md)　·　[捕获时差](results/config_a/phase4/capture_timing.csv)　·　[指标对照](results/config_a/phase4/comparison.csv)　·　[检查表](results/config_a/phase4/checks.csv)
@@ -12,6 +14,8 @@
 
 ## 本机运行
 
+双击 `results/config_a/phase6/index.html` 可在支持 WebGL 的浏览器中离线回放，支持自动分镜、事件跳转、旋转缩放、全屏及高清截图。姿态以四元数球面插值恢复，平动和标量按相邻实算帧插值。变速与定格仅用于展示，定量分析以保存的求解步和事件表为准。第一阶段自由运动保留在原基准回放。
+
 双击 `results/config_a/phase5/index.html` 查看三组工况。默认停在 B6 拒绝捕获的瞬间，虚线标出切速门限。选择“分离”和“末态”检查固定装置力，切换 B5 后选择“再次触限”查看第二次到达行程上限。
 
 双击 `results/config_a/phase4/index.html` 查看 A4 偏心正碰和 A5 斜碰。选择 A5 的“转黏着”“再滑移”“完全接入”或“姿态峰值”观察摩擦退出与姿态变化。箭头分别缩放示意法向与切向力，图表按 SI 数据换算。输入文件中的机器人位置由程序按指定法向间隙重新瞄准，实际初值见结果目录内的 `case.json`。
@@ -23,16 +27,19 @@
 在本目录 PowerShell 中任选一条运行。计算会更新对应阶段的同名输出。
 
 ```powershell
-.\运行配置A.ps1                    # 重新计算第五阶段，使用随工程保存的 v3.5 参考数据
-.\运行配置A.ps1 -RefreshReference  # 同时在同级 satellite-collision-simulator/.venv 中重算参考数据
+.\运行配置A.ps1                    # 默认执行第六阶段，从前五阶段已保存的结果生成汇总与回放
+.\运行配置A.ps1 -Phase 5           # 重新计算第五阶段，使用随工程保存的 v3.5 参考数据
+.\运行配置A.ps1 -Phase 5 -RefreshReference  # 同时在同级 satellite-collision-simulator/.venv 中重算参考数据
 .\运行配置A.ps1 -Phase 4           # 第四阶段，可附加 -RefreshReference
 .\运行配置A.ps1 -Phase 3           # 第三阶段，可附加 -RefreshReference
 .\运行配置A.ps1 -Phase 2           # 第二阶段，可附加 -RefreshReference
 .\运行配置A.ps1 -Phase 1           # 第一阶段
-.\运行配置A.ps1 -TestOnly          # 五个阶段的单元测试
+.\运行配置A.ps1 -TestOnly          # 六个阶段的单元测试
 ```
 
 本机已有 `.conda`。另建 Windows x64 环境时先执行 `conda create --prefix .\.conda --file .\conda-win-64.lock -y`。Chrono 积分不读取参考程序或参考时程。参考数据仅用于事后对照，输入校验不匹配时用 `-RefreshReference` 更新。显示库随工程保存，见 [Three.js 许可](vendor/LICENSE)。第五阶段重算参考数据还会读取同级 `毕设论文/v3.5仿真报告-20261220/data` 的原批次 JSON 和全工况指标 CSV。默认运行无需原批次文件。
+
+第六阶段不重新积分。若改动了工况或模型，请先复跑对应阶段，再生成汇总。第六阶段读取结果并核对配置、参考记录、判定及三档步长数据，更新 CSV、JSON、SVG 和离线 HTML。PNG 和 MP4 为独立导出，更新步骤见[答辩素材说明](答辩素材说明.md)。
 
 ## 模块
 
@@ -54,5 +61,7 @@
 | [过程核对](config_a/spatial_checks.py) · [测试](tests/config_a/test_phase4.py) · [参考](tools/reference_spatial.py) · [对照](config_a/compare_spatial.py) · [回放](config_a/spatial_replay.py) | 角动量与功率、三轴补充、切速门限、有无摩擦配对、时程和事件差异 |
 | [第五阶段输入](cases/phase5.json) · [计算入口](config_a/phase5.py) · [补充算例](config_a/boundary_probes.py) · [测试](tests/config_a/test_phase5.py) | 记录每段接触、过零判据、触限与分离，复核临界角和再次接触 |
 | [原工况复算](tools/reference_limits.py) · [补充参考](tools/reference_probes.py) · [验证](config_a/compare_limits.py) · [回放](config_a/limits_replay.py) | 比对事件序列、步长细化、同步时程、末态和捕获判定 |
+| [第六阶段入口](config_a/phase6.py) · [论文图表](config_a/paper_figures.py) · [测试](tests/config_a/test_phase6.py) | 汇总五阶段检查记录，输出八工况简表、步长与事件数据和 SVG |
+| [答辩回放](config_a/view/defense.html) · [导出脚本](tools/render_defense.cjs) | 双星实算位姿、机构剖视、时间映射、事件定格、高清静帧和视频 |
 
 配置 B 已冻结在 [GitHub 的 config-b 标签](https://github.com/skm2333/satellite-chrono/tree/config-b)。日常使用只需当前分支。需要查阅旧工程时，可在同级空闲路径另行检出该标签。

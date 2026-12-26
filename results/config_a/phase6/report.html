@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>两星碰撞附着仿真 · 论文与答辩素材</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#edf2f6;color:#132e49;font:16px/1.65 "Segoe UI","Microsoft YaHei",sans-serif}
+main,header>div{max-width:1190px;margin:auto;padding:24px}header{background:#0c233a;color:#f6faff}header>div{padding-block:37px}small{color:#81dbc7;letter-spacing:1px;font-weight:600}
+h1,h2,h3,p{margin:0}h1{font-size:clamp(25px,3.4vw,40px);margin:7px 0 13px}h2{font-size:23px}h3{font-size:17px;margin-bottom:8px}
+header p{max-width:940px;color:#d4e3ed}nav,.row,.links{display:flex;gap:12px;align-items:center;flex-wrap:wrap}.row{justify-content:space-between}nav{margin-top:22px}
+a{text-decoration:none;color:#145a88;font-weight:600;border-bottom:1px solid #b9ccdf}a:hover{color:#008671}
+nav a,button{font:inherit;font-weight:600;padding:6px 15px;border:1px solid #537188;border-radius:6px;color:white;cursor:pointer}
+nav a:hover,nav a:first-child{color:#093748;background:#7ce4ca;border-color:transparent}
+section{background:#fff;margin-bottom:22px;padding:28px;border:1px solid #d7e1eb;border-radius:10px}section p{color:#3a5367;margin-top:10px}img,video{display:block;width:100%;height:auto}video{background:#081522;aspect-ratio:16/9;border-radius:6px}
+.grid{display:grid;grid-template-columns:minmax(0,2.2fr) minmax(240px,1fr);gap:24px;margin-top:20px}
+button{background:#f1f6fa;color:#23435d;border-color:#d5e1e9}button[aria-pressed=true]{color:white;background:#135877;border-color:#135877}
+.links{margin:15px 0}.caption{border-left:4px solid #1c967e;padding-left:16px}aside p{margin-bottom:21px}article{margin-top:25px;padding-top:20px;border-top:1px solid #d6e0e8}
+@media(max-width:760px){.grid{grid-template-columns:1fr}main,section{padding:12px}}
+@media print{nav,button,.links,a,#movies{display:none}body,header,section{background:white;color:#182d43}header p,small{color:#182d43}header>div,main,section{padding:5px}article,section{break-inside:avoid;border:0}#plots{break-inside:auto}}
+</style>
+<header><div><small>PyChrono　/　配置 A　·　v3.5 同规律验证</small>
+<h1>两星碰撞附着仿真</h1>
+<p>八组接触工况中，两套程序对捕获、分离和稳定状态的判定一致。主要响应曲线基本重合，关键事件时差在微秒量级。在这些工况与数值精度范围内，可以认为两套仿真结果一致。</p>
+<nav><a href="index.html">三维交互回放</a><a href="#movies">答辩视频</a><a href="#plots">论文插图</a><a href="outcomes.csv">工况简表</a><a href="../../../第六阶段验证汇总.md">完整报告</a></nav>
+</div></header>
+<main>
+<section>
+<div class="row"><h2>触限、捕获与稳定</h2><div class="links"><a href="figures/01_outcomes.svg">SVG 矢量图</a><a href="figures/01_outcomes.png">PNG 高清图</a></div></div>
+<img src="figures/01_outcomes.svg" alt="八个接触工况的行程、峰值与10秒末态">
+<p class="caption">A1 自由运动基准单独验证。八组接触工况中，A2 关闭捕获后回弹，B6 未满足捕获条件。其余六组成功捕获，其中 A3、A4 在 10 s 内达到稳定标准。</p>
+</section>
+<section id="movies">
+<div class="row"><h2>答辩视频</h2><a id="file" href="media/defense.mp4" download>下载合辑</a></div>
+<div class="links" id="tabs"></div>
+<div class="grid"><video controls playsinline preload="metadata" poster="media/A3_overview.png" src="media/defense.mp4"></video>
+<aside><h3 id="title"></h3><p id="desc"></p><h3>画面读法</h3><p>青色弹簧表示缓冲机构，橙色薄层表示黏附缓冲垫，金线表示并联固定装置。动画包含变速和定格，右上角为仿真时间。</p><a href="media/">全部静帧与视频</a></aside></div></section>
+<section id="plots"><h2>论文插图</h2>
+<div id="charts"></div>
+</section>
+<section><h2>验证范围</h2>
+<p>两套程序从各自初值独立计算，采用相同接触和机构规律。A3 对默认参考解的两项行程差略超原检查限值，参考解加密后均回到限值内。结论限定于已测工况下的数值一致性，不能据此推断实物捕获成功率。</p>
+<div class="links"><a href="../index.html">Ⅰ　自由刚体</a><a href="../phase2/index.html">Ⅱ　缓冲</a><a href="../phase3/index.html">Ⅲ　连接</a><a href="../phase4/index.html">Ⅳ　偏心与摩擦</a><a href="../phase5/index.html">Ⅴ　边界</a></div>
+</section>
+</main>
+<script>
+const clips=[
+ ["defense","完整演示","42 秒 · 稳定捕获、触限与分离","先看中心捕获，再对照两组高速碰撞。接近速度和偏心距相同，过零时切速落在门限的两侧。","A3_overview"],
+ ["A3","A3 中心捕获","14 秒 · 捕获并达稳","两级缓冲先后工作，过零切速满足要求。捕获后固定装置逐渐接入，末态达到稳定标准。","A3_gate"],
+ ["B5","B5 高速偏心","14 秒 · 触限后仍能捕获","过零时切速低于门限，机构在同一段连接内两次触限。固定装置已完全接入，末态仍未达稳。","B5_gate"],
+ ["B6","B6 高速偏心斜碰","14 秒 · 拒绝捕获后分离","法线偏航 −5°，过零切速超过 10 mm/s。两星分离，后续未再次接触。","B6_gate"]
+];
+const q=s=>document.querySelector(s),v=q("video");
+for(const [k,label,title,desc,pic] of clips){
+ const b=document.createElement("button");b.textContent=label;
+ b.onclick=()=>{for(const x of q("#tabs").children)x.setAttribute("aria-pressed",x===b);
+  v.pause();v.poster="media/"+pic+".png";v.src=q("#file").href="media/"+k+".mp4";q("#file").textContent="下载"+label;
+  q("#title").textContent=title;q("#desc").textContent=desc};
+ q("#tabs").append(b)
+}
+q("#tabs button").click();
+for(const [file,title,desc] of [
+ ["02_threshold","同样触限，为什么捕获结果不同？","B5、B6 的接近速度和偏心距相同。各自法向速度过零时，B5 切速低于门限，B6 已超过门限。"],
+ ["03_spatial","偏心碰撞与斜碰的切向力和力矩","A4 偏心正碰的目标星力矩更大，A5 斜碰的切向力更显著。图中比较的是两种工况的综合响应。"],
+ ["04_stroke","缩短缓冲行程如何影响峰值载荷？","A6 将行程上限从 50 mm 缩至 10 mm。机构提前触限，压力峰值显著升高，回程中出现黏附拉力。"]
+]){
+ q("#charts").insertAdjacentHTML("beforeend",'<article><div class="row"><h3>'+title+'</h3><div class="links"><a href="figures/'+file+'.svg">SVG 矢量图</a><a href="figures/'+file+'.png">PNG 高清图</a></div></div><img src="figures/'+file+'.svg" alt="'+title+'"><p class="caption">'+desc+'</p></article>')
+}
+</script></html>

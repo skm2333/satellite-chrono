@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>两星碰撞与附着 · 配置 A 答辩回放</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#e6f3ff;background:#070e19;font:15px "Microsoft YaHei",sans-serif}main{max-width:min(1600px,calc((100vh - 164px)*1.778));margin:auto;min-width:min(100%,860px)}
+nav,footer{display:flex;gap:7px;align-items:center;flex-wrap:wrap;padding:9px}button,select,a{color:#d5e3f4;background:#132339;border:1px solid #233a53;padding:7px 11px;border-radius:6px;cursor:pointer;font:inherit;text-decoration:none}
+button:hover,select:hover,a:hover{border-color:#42d3ca}button.active,#play{background:#56e4d2;color:#081c2e}input{flex:1;accent-color:#56e4d2;min-width:100px}#screen{display:block;width:100%;aspect-ratio:16/9;touch-action:none;cursor:grab}#screen:fullscreen{width:100vw;height:100vh;object-fit:contain;background:black}small{color:#b6cbe1}#cases{justify-content:space-between}#events{padding-top:0}#events button{font-size:13px}
+</style>
+<main><nav id="cases"></nav><canvas id="screen" width="1920" height="1080" aria-label="两星仿真回放"></canvas>
+<nav><button id="play">播放</button><button id="home">重播</button><input aria-label="演示进度" type="range" id="seek" min="0" max="14000" step="1" value="0">
+<select id="mode" aria-label="镜头"><option>自动分镜</option><option>双星全景</option><option>机器人跟随</option><option>机构剖视</option></select>
+<button id="cycle">连播</button><button id="save">保存图片</button><button id="full">全屏</button></nav><nav id="events"></nav>
+<footer><a id="detail">本阶段数据对照</a><a href="../index.html">第一阶段基准</a><a href="outcomes.csv">汇总表</a><small>空格暂停 / 播放　← → 逐帧　拖动旋转　滚轮缩放　双击恢复镜头　·　演示采用变速与定格，读数按仿真时间显示</small></footer></main>
+<script>/*THREE*/</script><script>
+const data=/*DATA*/, T=THREE,$=id=>document.getElementById(id);
+const out=$("screen"),g=out.getContext("2d",{alpha:false}),world=new T.Scene(),cam=new T.PerspectiveCamera(34,1380/734,.001,65);
+const renderer=new T.WebGLRenderer({alpha:true,antialias:true,preserveDrawingBuffer:true});
+renderer.setSize(1380,734,false);
+ world.add(new T.HemisphereLight(0xd3e8ff,0x6273ab,1.13));
+ function sun(x,y,z,col,power){let lamp=new T.DirectionalLight(col,power);lamp.position.set(x,y,z);world.add(lamp)}
+ sun(-3,4,2,0xfff0d2,2.55);sun(2,1,-2,0x99d6ff,3.5);sun(-2,-2,1,0x7caaff,.8);
+ let seed=734;
+ function random(){seed=(seed*16807)%2147483647;return seed/2147483647}
+ /*SHAPES*/
+ const base=make(data.shapes.base),support=make(data.shapes.support),foot=make(data.shapes.foot),target=make(data.shapes.target);
+ const pad=new T.Mesh(new T.CylinderGeometry(.055,.055,1,64).rotateZ(Math.PI/2),new T.MeshStandardMaterial({color:0xff8538,emissive:0x6b2207}));
+ const rod=new T.Mesh(new T.CylinderGeometry(.013,.013,1,32).rotateZ(Math.PI/2),new T.MeshStandardMaterial({color:0x7b94ac,metalness:.5}));
+ const coil=[];
+ for(let i=0;i<=280;i++){const angle=i*16*Math.PI/280;coil.push(new T.Vector3(i/280*.095,.036*Math.cos(angle),.036*Math.sin(angle)))}
+ const spring=new T.Mesh(new T.TubeGeometry(new T.CatmullRomCurve3(coil),280,.0026,10,false),new T.MeshStandardMaterial({color:0x2ce4d6,metalness:.15,roughness:.36}));
+ world.add(pad,spring,rod);
+ const links=[-1,1].map(sign=>{
+   const link=new T.Mesh(new T.CylinderGeometry(.003,.003,1,24).rotateZ(Math.PI/2),new T.MeshStandardMaterial({color:0xffc446,emissive:0x9d600f,transparent:true}));
+   link.position.y=sign*.073;world.add(link);return link
+ });
+ const origin=new T.Vector3(),robot=new T.Group(),plate=make(data.shapes.plate);
+ world.add(robot);robot.add(base,support,foot,spring,pad,rod);target.add(plate);
+ const X=new T.Vector3(1,0,0),negX=new T.Vector3(-1,0,0);
+
+const bg=document.createElement("canvas");bg.width=1920;bg.height=1080;
+const stars=bg.getContext("2d"),sky=stars.createRadialGradient(590,545,0,570,530,940);
+sky.addColorStop(0,"#173954");sky.addColorStop(.62,"#0a1b31");sky.addColorStop(1,"#060f1e");stars.fillStyle=sky;stars.fillRect(0,0,1920,1080);
+for(let i=0;i<1600;i++){
+ const x=random()*1370,y=random()*730+160,size=.5+random()**6*2.6;
+ stars.fillStyle="rgba(193,223,255,"+(.16+.6*random())+")";stars.fillRect(x,y,size,size);
+}
+const white="#eef6ff",soft="#a4bcd6",teal="#57ebd4",gold="#ffbd67",red="#ff9274",line="#2b455f";
+function txt(x,y,s,size=28,color=white,bold=false,align="left"){
+ g.fillStyle=color;g.textAlign=align;g.font=(bold?"600 ":"400 ")+size+'px "Segoe UI","Microsoft YaHei",sans-serif';g.fillText(s,x,y)
+}
+function rect(x,y,w,h,col){g.fillStyle=col;g.fillRect(x,y,w,h)}
+const clamp=(f,a=0,b=1)=>Math.min(b,Math.max(a,f)),mix=(a,b,f)=>a+(b-a)*f;
+let key,c,m,E,track,pos=0,mode=0,dx=0,dy=0,zoom=1;
+const order=["A3","B5","B6","A2","A4","A5","A6","B4"];
+function load(k){
+ key=k;c=data.cases[k];m=c.meta;E=c.events;
+ const decision=E.normal_zero??E.stroke_reverse,start=E.contact_start;
+ track=[[0,0],[1.8,.3*start],[3.4,start],[6.1,decision],[7.65,decision],
+        [9.3,E.contact_end??(key==="A6"?E.pull_peak:Math.min(.66,decision+.21))],
+        [10.25,E.second_upper??(E.attachment_complete?2:1.1)],[11.1,E.attachment_complete??2.1],[12.45,10],[14,10]];
+}
+function warp(x,reverse=false){
+ const a=reverse?1:0,b=1-a;
+ for(let i=1;i<track.length;i++){
+  const l=track[i-1],r=track[i];
+  if(x<=r[a])return mix(l[b],r[b],clamp((x-l[a])/(r[a]-l[a]||1)));
+ }
+ return track.at(-1)[b]
+}
+function sample(t){
+ const arr=c.frames;let lo=0,hi=arr.length-1;
+ while(hi>lo+1){const mid=(hi+lo)>>1;if(arr[mid][0]<=t)lo=mid;else hi=mid}
+ const a=arr[lo],b=arr[hi],u=clamp((t-a[0])/(b[0]-a[0])),r=a.map((v,j)=>mix(v,b[j],u));
+ for(const i of [4,11]){
+  const q=new T.Quaternion(a[i+1],a[i+2],a[i+3],a[i]).normalize();
+  q.slerp(new T.Quaternion(b[i+1],b[i+2],b[i+3],b[i]).normalize(),u);
+  r.splice(i,4,q.w,q.x,q.y,q.z)
+ }
+ return r
+}
+function render3D(r,t,view){
+   const s=r[15],q=r[16],n=new T.Vector3(...c.normal);
+   robot.position.fromArray(r,1);robot.quaternion.set(r[5],r[6],r[7],r[4]).normalize();
+   target.position.fromArray(r,8);target.quaternion.set(r[12],r[13],r[14],r[11]).normalize();
+   plate.position.fromArray(c.point);plate.quaternion.setFromUnitVectors(negX,n);
+   for(const [i,link] of links.entries()){
+    const left=robot.localToWorld(new T.Vector3(-.142,i?.073:-.073,0));
+    const right=plate.localToWorld(new T.Vector3(0,i?.073:-.073,0));
+    link.visible=!!c.events.capture&&t>=c.events.capture;
+    link.scale.x=left.distanceTo(right);link.position.lerpVectors(left,right,.5);
+    link.quaternion.setFromUnitVectors(X,right.sub(left).normalize());link.material.opacity=.14+.86*r[19]
+   }
+   support.position.x=-s;foot.position.x=-s-q;
+   pad.position.x=-s-.0315-q/2;pad.scale.x=.011-q;
+   spring.position.x=-.140;spring.scale.x=(.095-s)/.095;
+   rod.position.x=-.140+(.095-s)/2;rod.scale.x=.095-s;
+
+   for(const mesh of cover)mesh.visible=view!==2;
+   const u=pos<6.1?pos:pos<7.65?6.1:Math.min(pos,12.45)-1.55;
+   const wide=E.contact_end&&t>=E.contact_end?[-.66,.28,10.45]:[-1.26+.075*Math.min(u,2),.28,10.1];
+   let [yaw,pitch,d]=[wide,[-.72+.065*(u-2),.20,1.04],[-.12+.025*(u-5),.065,.535]][view];
+   if(view===0)origin.copy(target.position).add(new T.Vector3(t>=E.contact_end?-1.24:-.43,0,0));
+   else origin.copy(robot.localToWorld(new T.Vector3(view===1?-.076:-.054-s*.46,0,0)));
+   yaw+=dx;pitch=clamp(pitch+dy,-1.45,1.45);d*=zoom;
+   cam.position.set(d*Math.sin(yaw)*Math.cos(pitch),d*Math.sin(pitch),d*Math.cos(yaw)*Math.cos(pitch)).add(origin);
+   cam.lookAt(origin);renderer.render(world,cam);g.drawImage(renderer.domElement,0,158);
+}
+function graph(t){
+ const a=E.contact_start,b=E.contact_end??.59,ma=m.limit_mm,lower=key==='A6'?-20:0;
+ const x=sec=>1440+394*clamp((sec-a)/(b-a)),y=mm=>817-117*(mm-lower)/(ma-lower);
+ txt(1435,636,"接触初期行程",26,white,true);txt(1836,636,"mm",24,soft,false,"right");
+ for(const v of (lower?[ma,0,lower]:[ma,ma/2,0])){rect(1440,y(v),394,1,line);txt(1440,y(v)-8,v.toString(),20,soft)}
+ g.strokeStyle=teal;g.lineWidth=4;g.beginPath();
+ for(const p of c.frames)if(p[0]>=a-1e-10&&p[0]<=b)g.lineTo(x(p[0]),y(p[15]*1000));
+ g.stroke();if(t>=a&&t<=b){const u=clamp(t,a,b);rect(x(u)-1,682,2,137,gold);g.beginPath();g.arc(x(u),y(sample(u)[15]*1000),7,0,2*Math.PI);g.fillStyle=gold;g.fill()}
+ txt(1440,855,a.toFixed(3)+" s",22,soft);txt(1835,855,b.toFixed(3)+" s",22,soft,false,"right");
+}
+function draw(seconds,exact){
+ pos=clamp(seconds,0,14);
+ const t=exact??warp(pos),r=sample(t),gate=E.normal_zero??E.stroke_reverse;
+ const freeze=pos>=6.1-1e-9&&pos<=7.65,done=t>=9.999999;
+ const view=mode?mode-1:pos<1.8?0:pos<3.4?1:pos<9.3?2:E.contact_end?0:pos<11.1?2:1;
+ g.drawImage(bg,0,0);render3D(r,t,view);
+ rect(0,0,1920,158,"#081422");rect(0,156,1920,2,line);rect(55,41,7,74,teal);
+ txt(88,69,"配置 A    /    PyChrono    ·    两星碰撞与附着",26,teal,true);
+ txt(86,125,m.name,46,white,true);
+ txt(1360,66,"接近速度  "+m.speed_mps.toFixed(1)+" m/s      偏心距  "+m.offset_m.toFixed(1)+" m      偏航角  "+(m.yaw_deg>0?"+":"")+m.yaw_deg+"°",26,soft,false,"right");
+ txt(1360,120,["双星全景","机器人跟随","缓冲机构剖视"][view],30,white,true,"right");
+ rect(1380,0,540,892,"#0c1b2e");rect(1380,0,2,892,line);
+ txt(1433,68,"仿真时间",26,soft);txt(1836,68,freeze||done?"定格":"变速回放",24,teal,false,"right");
+ txt(1430,132,t.toFixed(6)+"  s",49,white,true);
+ const values=[["法向力",Math.abs(r[17])<.005?0:r[17],2,"N"],["机构行程",r[15]*1000,3,"mm"],["切向速率",r[18]*1000,3,"mm/s"],["固定装置接入",r[19]*100,1,"%"],["法向间隙",Math.abs(r[20])<5e-7?0:r[20]*1000,3,"mm"]];
+ values.forEach(([label,v,k,u],i)=>{
+  const y=160+82*i;rect(1435,y,400,1,line);txt(1435,y+53,label,25,soft);
+  txt(1837,y+54,v.toFixed(k)+" "+u,31,i===2&&freeze&&E.normal_zero?(m.captured?teal:red):white,true,"right")
+ });
+ rect(1435,574,400,1,line);graph(t);
+ rect(0,892,1920,188,"#081422");rect(0,892,1920,2,line);
+ let title,desc,col=teal;
+ if(done){
+   title="10 s 末态 · "+m.outcome;
+   desc=m.captured?"法向锚点误差 "+m.final_error_mm.toFixed(3)+" mm    /    相对角速率 "+m.spin_degps.toFixed(3)+"°/s    /    稳定要求连续达标 1 s":"两星已分离，接触载荷归零，固定装置未接入。";
+   if(!m.stable)col=gold
+ }else if(t<E.contact_start-1e-10){
+   title="自由接近";desc="蓝色机器人卫星沿初始速度方向接近目标星，初始法向间隙为 50 mm。"
+ }else if(t<gate-1e-10){
+   title=t>=E.stroke_upper?"到达行程上限":t>=E.pad_locked?"缓冲垫锁止":"两级缓冲开始压缩";
+   desc=t>=E.stroke_upper?"机构触限后，止挡承担额外载荷。":"青色弹簧表示缓冲机构，橙色表示不可逆压缩的黏附缓冲垫。"
+ }else if(t>=E.contact_end-1e-10){
+   title="两星分离";col=gold;desc="分离时刻 "+(1000*E.contact_end).toFixed(3)+" ms    /    无黏附拉力，固定装置未接入。"
+ }else if(key==="A2"){
+   title="关闭捕获 · 机构回弹";desc="机构达到最大行程 "+m.stroke_mm.toFixed(3)+" mm 后回弹，缓冲垫保持压缩。"
+ }else if(freeze||Math.abs(t-gate)<1e-9){
+   title=m.captured?"法向速度过零 · 捕获":"法向速度过零 · 拒绝捕获";col=m.captured?teal:red;
+   desc="过零切速 "+m.zero_vt_mmps.toFixed(5)+" mm/s   "+(m.captured?"＜":"≥")+"   "+c.gate+" mm/s    /    "+(m.captured?"满足捕获条件，建立连接零位。":"未满足切速条件，继续回弹。")
+ }else if(!m.captured){
+   title="未捕获 · 机构回弹";col=gold;desc="过零时切向速率超过门限，固定装置保持关闭。"
+ }else{
+   title=t>=E.attachment_complete?"固定装置完全接入":t>=E.second_upper?"再次到达行程上限":r[17]<-.001?"黏附界面受拉":"并联固定装置接入";
+   desc=t>=E.attachment_complete?"是否达稳还需检查锚点偏差、误差速率及相对角速率。":"金线示意并联固定装置，亮度随接入权重变化。"
+ }
+ txt(58,962,title,41,col,true);txt(58,1027,desc,29);
+ rect(0,1072,1920,8,"#20364a");rect(0,1072,1920*pos/14,8,teal);
+ $("seek").value=pos*1000;
+}
+let clock,playing=false,loop=false,raf,drag;
+function pause(){playing=false;cancelAnimationFrame(raf);$("play").textContent="播放"}
+function play(){
+ pause();if(pos>=14)pos=0;playing=true;$("play").textContent="暂停";clock=performance.now()-1000*pos;
+ function tick(now){
+  draw((now-clock)/1000);
+  if(pos>=14){
+   if(!loop)return pause();
+   select(order[(order.indexOf(key)+1)%order.length]);return play()
+  }
+  raf=requestAnimationFrame(tick)
+ }
+ raf=requestAnimationFrame(tick)
+}
+function reset(){dx=dy=0;zoom=1}
+function select(k){
+ pause();reset();load(k);draw(0);
+ for(const b of $("cases").children)b.classList.toggle("active",b.value===key);
+ $("detail").href="../phase"+m.phase+"/index.html";$("events").replaceChildren();
+ const names={contact_start:"初触",pad_locked:"缓冲垫锁止",stroke_upper:"触限",stroke_release:"解除限位",second_upper:"再次触限",normal_zero:"过零判定",pull_peak:"拉力峰值",attachment_complete:"完全接入",contact_end:"分离",end:"末态"};
+ for(const [name,time] of Object.entries({...E,end:10}).sort((a,b)=>a[1]-b[1])){
+  if(!names[name])continue;
+  const b=document.createElement("button");b.textContent=names[name];b.onclick=()=>{pause();draw(warp(time,true),time)};$("events").append(b)
+ }
+}
+for(const k of order){
+ const b=document.createElement("button");b.value=k;b.textContent=data.cases[k].meta.name;
+ b.onclick=()=>select(k);$("cases").append(b)
+}
+$("home").onclick=()=>{select(key);play()};
+$("play").onclick=()=>playing?pause():play();
+$("cycle").onclick=()=>{loop=!loop;$("cycle").classList.toggle("active",loop);if(loop&&!playing)play()};
+$("seek").oninput=e=>{pause();draw(e.target.value/1000)};
+$("mode").onchange=e=>{mode=e.target.selectedIndex;reset();draw(pos)};
+$("full").onclick=()=>out.requestFullscreen();
+$("save").onclick=()=>{const a=document.createElement("a");a.href=out.toDataURL();a.download=key+"-"+warp(pos).toFixed(6)+".png";a.click()};
+out.onpointerdown=e=>{out.setPointerCapture(e.pointerId);drag=[e.clientX,e.clientY]};
+out.onpointermove=e=>{if(!drag)return;dx-=(e.clientX-drag[0])*.007;dy=clamp(dy+(e.clientY-drag[1])*.007,-1.45,1.45);drag=[e.clientX,e.clientY];draw(pos)};
+out.onpointerup=out.onpointercancel=()=>drag=null;
+out.ondblclick=()=>{reset();draw(pos)};
+out.onwheel=e=>{e.preventDefault();zoom=clamp(zoom*Math.exp(e.deltaY*.001),.32,4);draw(pos)};
+document.onkeydown=e=>{if(e.target.tagName==="SELECT")return;if(e.code==="Space"){e.preventDefault();$("play").click()}
+ if(e.key==="ArrowLeft"||e.key==="ArrowRight"){e.preventDefault();pause();draw(pos+(e.key==="ArrowLeft"?-1:1)/24)}};
+select(order.includes(location.hash.slice(1))?location.hash.slice(1):"A3")
+</script></html>
