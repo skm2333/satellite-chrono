@@ -1,14 +1,18 @@
 # 配置 A · 两星碰撞与连接的 Chrono 独立验证
 
+**[打开 B4、B5、B6 捕获判定回放](results/config_a/phase5/index.html)**　·　[第五阶段验证报告](第五阶段验证.md)　·　[过零及分离时差](results/config_a/phase5/event_timing.csv)　·　[临界扰动与再接触](results/config_a/phase5/boundary.csv)　·　[检查表](results/config_a/phase5/checks.csv)
+
 **[打开 A4 与 A5 三维回放](results/config_a/phase4/index.html)**　·　[第四阶段验证报告](第四阶段验证.md)　·　[捕获时差](results/config_a/phase4/capture_timing.csv)　·　[指标对照](results/config_a/phase4/comparison.csv)　·　[检查表](results/config_a/phase4/checks.csv)
 
 **[打开 A3 与 A6 捕获回放](results/config_a/phase3/index.html)**　·　[第三阶段验证报告](第三阶段验证.md)　·　[捕获时差](results/config_a/phase3/capture_timing.csv)　·　[指标与加密解](results/config_a/phase3/comparison.csv)
 
 **[打开 A2 三维回放与曲线对照](results/config_a/phase2/index.html)**　·　[第二阶段验证报告](第二阶段验证.md)　·　[指标对照](results/config_a/phase2/comparison.csv)　·　[逐项检查](results/config_a/phase2/checks.csv)
 
-本地 `config-a` 分支以[动力学建模报告 v3.5](../毕设论文/动力学建模报告_v3.5-20261223.md)为依据，实施计划见[技术路线](../docs/Chrono物理仿真_可行性讨论总结.md)。[第一阶段](第一阶段验证.md)完成两星自由刚体和已知载荷验证，保留[基础运动回放](results/config_a/index.html)。第二阶段完成关闭捕获的中心正碰，包含法向接触、无惯性串联缓冲、垫锁止和机构限位。第三阶段完成中心捕获、界面拉伸、回程过渡和并联固定装置。第四阶段已完成偏心正碰与斜碰的三维受力、黏滑摩擦、摩擦退场及附加力矩验证。
+本地 `config-a` 分支以[动力学建模报告 v3.5](../毕设论文/动力学建模报告_v3.5-20261223.md)为依据，实施计划见[技术路线](../docs/Chrono物理仿真_可行性讨论总结.md)。[第一阶段](第一阶段验证.md)完成两星自由刚体和已知载荷验证，保留[基础运动回放](results/config_a/index.html)。第二阶段完成关闭捕获的中心正碰，包含法向接触、无惯性串联缓冲、垫锁止和机构限位。第三阶段完成中心捕获、界面拉伸、回程过渡和并联固定装置。第四阶段已完成偏心正碰与斜碰的三维受力、黏滑摩擦、摩擦退场及附加力矩验证。第五阶段复核偏心斜碰、高速触限、捕获失败和再次接触。B4～B6 为原工况号，均使用配置 A。
 
 ## 本机运行
+
+双击 `results/config_a/phase5/index.html` 查看三组工况。默认停在 B6 拒绝捕获的瞬间，虚线标出切速门限。选择“分离”和“末态”检查固定装置力，切换 B5 后选择“再次触限”查看第二次到达行程上限。
 
 双击 `results/config_a/phase4/index.html` 查看 A4 偏心正碰和 A5 斜碰。选择 A5 的“转黏着”“再滑移”“完全接入”或“姿态峰值”观察摩擦退出与姿态变化。箭头分别缩放示意法向与切向力，图表按 SI 数据换算。输入文件中的机器人位置由程序按指定法向间隙重新瞄准，实际初值见结果目录内的 `case.json`。
 
@@ -19,15 +23,16 @@
 在本目录 PowerShell 中任选一条运行。计算会更新对应阶段的同名输出。
 
 ```powershell
-.\运行配置A.ps1                    # 重新计算第四阶段，使用随工程保存的 v3.5 参考数据
+.\运行配置A.ps1                    # 重新计算第五阶段，使用随工程保存的 v3.5 参考数据
 .\运行配置A.ps1 -RefreshReference  # 同时在同级 satellite-collision-simulator/.venv 中重算参考数据
+.\运行配置A.ps1 -Phase 4           # 第四阶段，可附加 -RefreshReference
 .\运行配置A.ps1 -Phase 3           # 第三阶段，可附加 -RefreshReference
 .\运行配置A.ps1 -Phase 2           # 第二阶段，可附加 -RefreshReference
 .\运行配置A.ps1 -Phase 1           # 第一阶段
-.\运行配置A.ps1 -TestOnly          # 四个阶段的单元测试
+.\运行配置A.ps1 -TestOnly          # 五个阶段的单元测试
 ```
 
-本机已有 `.conda`。另建 Windows x64 环境时先执行 `conda create --prefix .\.conda --file .\conda-win-64.lock -y`。Chrono 积分不读取参考程序或参考时程。参考数据仅用于事后对照，输入校验不匹配时用 `-RefreshReference` 更新。显示库随工程保存，见 [Three.js 许可](vendor/LICENSE)。
+本机已有 `.conda`。另建 Windows x64 环境时先执行 `conda create --prefix .\.conda --file .\conda-win-64.lock -y`。Chrono 积分不读取参考程序或参考时程。参考数据仅用于事后对照，输入校验不匹配时用 `-RefreshReference` 更新。显示库随工程保存，见 [Three.js 许可](vendor/LICENSE)。第五阶段重算参考数据还会读取同级 `毕设论文/v3.5仿真报告-20261220/data` 的原批次 JSON 和全工况指标 CSV。默认运行无需原批次文件。
 
 ## 模块
 
@@ -47,5 +52,7 @@
 | [独立参考](tools/reference_capture.py) · [对照](config_a/compare_capture.py) · [回放](config_a/capture_replay.py) · [测试](tests/config_a/test_phase3.py) | 默认 BDF、过零短窗口与全程加密解，保留原始超差项 |
 | [第四阶段输入](cases/phase4.json) · [入口](config_a/phase4.py) · [黏滑摩擦](config_a/friction.py) · [三维推进](config_a/spatial.py) | 运动接触点、耦合求根、切向变形、摩擦退场、三向锚点力与力矩 |
 | [过程核对](config_a/spatial_checks.py) · [测试](tests/config_a/test_phase4.py) · [参考](tools/reference_spatial.py) · [对照](config_a/compare_spatial.py) · [回放](config_a/spatial_replay.py) | 角动量与功率、三轴补充、切速门限、有无摩擦配对、时程和事件差异 |
+| [第五阶段输入](cases/phase5.json) · [计算入口](config_a/phase5.py) · [补充算例](config_a/boundary_probes.py) · [测试](tests/config_a/test_phase5.py) | 记录每段接触、过零判据、触限与分离，复核临界角和再次接触 |
+| [原工况复算](tools/reference_limits.py) · [补充参考](tools/reference_probes.py) · [验证](config_a/compare_limits.py) · [回放](config_a/limits_replay.py) | 比对事件序列、步长细化、同步时程、末态和捕获判定 |
 
 配置 B 已冻结在 [GitHub 的 config-b 标签](https://github.com/skm2333/satellite-chrono/tree/config-b)。日常使用只需当前分支。需要查阅旧工程时，可在同级空闲路径另行检出该标签。

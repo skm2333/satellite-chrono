@@ -1,0 +1,694 @@
+{
+  "events": [
+    [
+      "contact_start",
+      0.10038198375434525
+    ],
+    [
+      "pad_upper",
+      0.11828683196241262
+    ],
+    [
+      "pad_locked",
+      0.11828683196241262
+    ],
+    [
+      "stroke_upper",
+      0.24285634963420888
+    ],
+    [
+      "normal_zero",
+      0.2501216298732495
+    ],
+    [
+      "capture_rejected",
+      0.2501216298732495
+    ],
+    [
+      "contact_end",
+      0.2868207167710307
+    ]
+  ],
+  "crossings": [
+    {
+      "time_s": 0.2501216298732495,
+      "gap_m": -0.00242989017936937,
+      "vt_mps": 0.010818250781279888,
+      "margin_mps": -0.0008182507812798875
+    }
+  ],
+  "metrics": {
+    "contact_start_s": 0.10038198375434525,
+    "pad_locked_s": 0.11828683196241262,
+    "capture_s": null,
+    "valve_complete_s": null,
+    "attachment_complete_s": null,
+    "normal_zero_s": 0.2501216298732495,
+    "contact_end_s": 0.2868207167710307,
+    "stroke_upper_s": 0.24285634963420888,
+    "zero_vt_mps": 0.010818250781279888,
+    "zero_gap_m": -0.00242989017936937,
+    "margin_mps": -0.0008182507812798875,
+    "stroke_hits": 1,
+    "zero_count": 1,
+    "recontacts": 0,
+    "final_gap_m": 2.073720965161224,
+    "final_vn_mps": 0.21771943819745598,
+    "stop_N": 234.0709203419766,
+    "extension_m": 0.0,
+    "outcome": "separated",
+    "pressure_N": 239.5661306176848,
+    "tension_N": 0.0,
+    "stroke_m": 0.05,
+    "friction_N": 8.409811901321099,
+    "pre_friction_N": 8.409811901321099,
+    "pre_moment_Nm": 92.37722704375716,
+    "robot_moment_Nm": 0.08213222781171314,
+    "target_moment_Nm": 92.37722704375716,
+    "extra_moment_Nm": 0.0,
+    "connection_N": 0.0,
+    "target_spin_radps": 0.006996139471890366,
+    "angle_rad": 0.06025879065341019,
+    "slip_m": 0.0004525617950942259,
+    "pre_slip_m": 7.905694373277577e-06,
+    "raw_slip_m": 0.00045256179509422595,
+    "raw_pre_slip_m": 7.905694373277577e-06,
+    "pre_path_m": 0.0005177088036496904,
+    "slip_J": 6.0706688377126986e-05,
+    "tangent_J": 0.0020848512372674513,
+    "impulse_Ns": 7.071513352493931,
+    "final_normal_m": null,
+    "final_tangent_m": null,
+    "final_rate_mps": null,
+    "final_spin_radps": 0.006068233250220163,
+    "stable": false,
+    "stable_time_s": null,
+    "final_duration_s": 0.0
+  },
+  "inputs": {
+    "robot_mass": 10.0,
+    "target_mass": 1000.0,
+    "robot_inertia": [
+      0.1,
+      0.15,
+      0.13,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "target_inertia": [
+      390.0909,
+      490.9091,
+      422.7273,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "robot_position": null,
+    "target_position": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "initial_gap": 0.05,
+    "initial_offset": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "robot_velocity": [
+      0.5,
+      0.0,
+      0.0
+    ],
+    "target_velocity": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "robot_quaternion": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "target_quaternion": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "robot_omega": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "target_omega": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "robot_contact": [
+      0.05,
+      0.0,
+      0.0
+    ],
+    "target_contact": [
+      -1.8,
+      0.5,
+      0.0
+    ],
+    "guide_axis": [
+      -1.0,
+      0.0,
+      0.0
+    ],
+    "target_normal": [
+      -0.9961946980917455,
+      0.08715574274765817,
+      0.0
+    ],
+    "normal_stiffness": 2000000.0,
+    "normal_damping": 200000.0,
+    "tangent_stiffness": 200.0,
+    "tangent_damping": 450.0,
+    "friction": 0.35,
+    "tangent_decay": 0.03,
+    "initial_tangent_deformation": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "pad_stiffness": 120.0,
+    "pad_base": 5.0,
+    "pad_damping": 30.0,
+    "max_pad": 0.005,
+    "initial_pad": 0.0,
+    "buffer_stiffness": 100.0,
+    "buffer_damping": 20.0,
+    "max_stroke": 0.05,
+    "initial_stroke": 0.0,
+    "valve_time": 0.01,
+    "enable_capture": true,
+    "capture_tangent_speed": 0.01,
+    "robot_anchor": [
+      0.05,
+      0.0,
+      0.0
+    ],
+    "target_anchor": [
+      -1.8,
+      0.5,
+      0.0
+    ],
+    "translation_stiffness": 4000.0,
+    "translation_damping": 1000.0,
+    "attachment_time": 3.0,
+    "stable_normal_tol": 0.0012,
+    "stable_tangent_tol": 0.001,
+    "stable_speed_tol": 0.001,
+    "stable_spin_tol": 0.0017453292519943296,
+    "stable_duration": 1.0,
+    "start": 0.0,
+    "end": 10.0,
+    "method": "BDF",
+    "max_step": 0.002,
+    "rtol": 1e-07,
+    "atol": 1e-09,
+    "constraint_tol": 1e-07,
+    "event_time_tol": 1e-09,
+    "root_tol": 1e-12,
+    "residual_tol": 1e-10,
+    "output_step": 0.001,
+    "replay_step": 0.02,
+    "normal_exponent": 1.5,
+    "pad_exponent": 1.35,
+    "mobility": 0.6666666666666666,
+    "component_atol": []
+  },
+  "runtime_s": 10.71323180000013,
+  "label": "D1 \u901f\u5ea6\u4e0e\u503e\u89d2 024",
+  "archive_key": "e42aa83fe21d8a9a62b1057879d70af5c09fb4fb183e335f4a2002f207809894",
+  "row": 172,
+  "sha256": "608792e32adc1fadbeb998ad374abce92715506b81b84f8e770dd766516978c0",
+  "refined": {
+    "events": [
+      [
+        "contact_start",
+        0.1003819837543013
+      ],
+      [
+        "pad_upper",
+        0.11828683216277558
+      ],
+      [
+        "pad_locked",
+        0.11828683216277558
+      ],
+      [
+        "stroke_upper",
+        0.24285633103455928
+      ],
+      [
+        "normal_zero",
+        0.2501216034093287
+      ],
+      [
+        "capture_rejected",
+        0.2501216034093287
+      ],
+      [
+        "contact_end",
+        0.2868304042611334
+      ]
+    ],
+    "crossings": [
+      {
+        "time_s": 0.2501216034093287,
+        "gap_m": -0.0024298912138915733,
+        "vt_mps": 0.01081833707288577,
+        "margin_mps": -0.0008183370728857692
+      }
+    ],
+    "metrics": {
+      "contact_start_s": 0.1003819837543013,
+      "pad_locked_s": 0.11828683216277558,
+      "capture_s": null,
+      "valve_complete_s": null,
+      "attachment_complete_s": null,
+      "normal_zero_s": 0.2501216034093287,
+      "contact_end_s": 0.2868304042611334,
+      "stroke_upper_s": 0.24285633103455928,
+      "zero_vt_mps": 0.01081833707288577,
+      "zero_gap_m": -0.0024298912138915733,
+      "margin_mps": -0.0008183370728857692,
+      "stroke_hits": 1,
+      "zero_count": 1,
+      "recontacts": 0,
+      "final_gap_m": 2.073726260427172,
+      "final_vn_mps": 0.21771998532041878,
+      "stop_N": 234.098527999519,
+      "extension_m": 0.0,
+      "outcome": "separated",
+      "pressure_N": 239.58475865334654,
+      "tension_N": 0.0,
+      "stroke_m": 0.05,
+      "friction_N": 8.41456853489739,
+      "pre_friction_N": 8.41456853489739,
+      "pre_moment_Nm": 92.39052938317582,
+      "robot_moment_Nm": 0.08213415502926442,
+      "target_moment_Nm": 92.39052938317582,
+      "extra_moment_Nm": 0.0,
+      "connection_N": 0.0,
+      "target_spin_radps": 0.006996140122275096,
+      "angle_rad": 0.0602592584677264,
+      "slip_m": 0.0004528467306633343,
+      "pre_slip_m": 7.901404971715946e-06,
+      "raw_slip_m": 0.0004528467306633343,
+      "raw_pre_slip_m": 7.901404971715948e-06,
+      "pre_path_m": 0.0005176455241696396,
+      "slip_J": 6.070123853472714e-05,
+      "tangent_J": 0.0020848592335686836,
+      "impulse_Ns": 7.071518646792599,
+      "final_normal_m": null,
+      "final_tangent_m": null,
+      "final_rate_mps": null,
+      "final_spin_radps": 0.006068280833035475,
+      "stable": false,
+      "stable_time_s": null,
+      "final_duration_s": 0.0
+    },
+    "inputs": {
+      "robot_mass": 10.0,
+      "target_mass": 1000.0,
+      "robot_inertia": [
+        0.1,
+        0.15,
+        0.13,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "target_inertia": [
+        390.0909,
+        490.9091,
+        422.7273,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "robot_position": null,
+      "target_position": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "initial_gap": 0.05,
+      "initial_offset": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "robot_velocity": [
+        0.5,
+        0.0,
+        0.0
+      ],
+      "target_velocity": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "robot_quaternion": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "target_quaternion": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "robot_omega": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "target_omega": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "robot_contact": [
+        0.05,
+        0.0,
+        0.0
+      ],
+      "target_contact": [
+        -1.8,
+        0.5,
+        0.0
+      ],
+      "guide_axis": [
+        -1.0,
+        0.0,
+        0.0
+      ],
+      "target_normal": [
+        -0.9961946980917455,
+        0.08715574274765817,
+        0.0
+      ],
+      "normal_stiffness": 2000000.0,
+      "normal_damping": 200000.0,
+      "tangent_stiffness": 200.0,
+      "tangent_damping": 450.0,
+      "friction": 0.35,
+      "tangent_decay": 0.03,
+      "initial_tangent_deformation": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "pad_stiffness": 120.0,
+      "pad_base": 5.0,
+      "pad_damping": 30.0,
+      "max_pad": 0.005,
+      "initial_pad": 0.0,
+      "buffer_stiffness": 100.0,
+      "buffer_damping": 20.0,
+      "max_stroke": 0.05,
+      "initial_stroke": 0.0,
+      "valve_time": 0.01,
+      "enable_capture": true,
+      "capture_tangent_speed": 0.01,
+      "robot_anchor": [
+        0.05,
+        0.0,
+        0.0
+      ],
+      "target_anchor": [
+        -1.8,
+        0.5,
+        0.0
+      ],
+      "translation_stiffness": 4000.0,
+      "translation_damping": 1000.0,
+      "attachment_time": 3.0,
+      "stable_normal_tol": 0.0012,
+      "stable_tangent_tol": 0.001,
+      "stable_speed_tol": 0.001,
+      "stable_spin_tol": 0.0017453292519943296,
+      "stable_duration": 1.0,
+      "start": 0.0,
+      "end": 10.0,
+      "method": "BDF",
+      "max_step": 0.0005,
+      "rtol": 1e-09,
+      "atol": 1e-11,
+      "constraint_tol": 1e-07,
+      "event_time_tol": 1e-09,
+      "root_tol": 1e-12,
+      "residual_tol": 1e-10,
+      "output_step": 0.001,
+      "replay_step": 0.02,
+      "normal_exponent": 1.5,
+      "pad_exponent": 1.35,
+      "mobility": 0.6666666666666666,
+      "component_atol": []
+    },
+    "runtime_s": 40.13978939999993
+  },
+  "radau": {
+    "events": [
+      [
+        "contact_start",
+        0.10038198375439024
+      ],
+      [
+        "pad_upper",
+        0.11828683216834675
+      ],
+      [
+        "pad_locked",
+        0.11828683216834675
+      ],
+      [
+        "stroke_upper",
+        0.24285633085455746
+      ],
+      [
+        "normal_zero",
+        0.25012160319375093
+      ],
+      [
+        "capture_rejected",
+        0.25012160319375093
+      ],
+      [
+        "contact_end",
+        0.28683056943231094
+      ]
+    ],
+    "crossings": [
+      {
+        "time_s": 0.25012160319375093,
+        "gap_m": -0.0024298912185458056,
+        "vt_mps": 0.010818337804514614,
+        "margin_mps": -0.0008183378045146135
+      }
+    ],
+    "metrics": {
+      "contact_start_s": 0.10038198375439024,
+      "pad_locked_s": 0.11828683216834675,
+      "capture_s": null,
+      "valve_complete_s": null,
+      "attachment_complete_s": null,
+      "normal_zero_s": 0.25012160319375093,
+      "contact_end_s": 0.28683056943231094,
+      "stroke_upper_s": 0.24285633085455746,
+      "zero_vt_mps": 0.010818337804514614,
+      "zero_gap_m": -0.0024298912185458056,
+      "margin_mps": -0.0008183378045146135,
+      "stroke_hits": 1,
+      "zero_count": 1,
+      "recontacts": 0,
+      "final_gap_m": 0.0009736060614162854,
+      "final_vn_mps": 0.051377792716455484,
+      "stop_N": 234.0913865355631,
+      "extension_m": 0.0,
+      "outcome": "separated",
+      "pressure_N": 239.57690139881237,
+      "tension_N": 0.0,
+      "stroke_m": 0.05,
+      "friction_N": 8.414121493689295,
+      "pre_friction_N": 8.414121493689295,
+      "pre_moment_Nm": 92.38857298894476,
+      "robot_moment_Nm": 0.08213357733100499,
+      "target_moment_Nm": 92.38857298894476,
+      "extra_moment_Nm": 0.0,
+      "connection_N": 0.0,
+      "target_spin_radps": 0.006996140121862946,
+      "angle_rad": 0.0015183000830638514,
+      "slip_m": 0.0004528083344336174,
+      "pre_slip_m": 7.871153497093721e-06,
+      "raw_slip_m": 0.0004528083344336174,
+      "raw_pre_slip_m": 7.871153497093721e-06,
+      "pre_path_m": 0.0005176405582612678,
+      "slip_J": 6.0700844036490064e-05,
+      "tangent_J": 0.002084859282700062,
+      "impulse_Ns": 7.071518682736502,
+      "final_normal_m": null,
+      "final_tangent_m": null,
+      "final_rate_mps": null,
+      "final_spin_radps": 0.006068281220785429,
+      "stable": false,
+      "stable_time_s": null,
+      "final_duration_s": 0.0
+    },
+    "inputs": {
+      "robot_mass": 10.0,
+      "target_mass": 1000.0,
+      "robot_inertia": [
+        0.1,
+        0.15,
+        0.13,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "target_inertia": [
+        390.0909,
+        490.9091,
+        422.7273,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "robot_position": null,
+      "target_position": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "initial_gap": 0.05,
+      "initial_offset": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "robot_velocity": [
+        0.5,
+        0.0,
+        0.0
+      ],
+      "target_velocity": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "robot_quaternion": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "target_quaternion": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "robot_omega": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "target_omega": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "robot_contact": [
+        0.05,
+        0.0,
+        0.0
+      ],
+      "target_contact": [
+        -1.8,
+        0.5,
+        0.0
+      ],
+      "guide_axis": [
+        -1.0,
+        0.0,
+        0.0
+      ],
+      "target_normal": [
+        -0.9961946980917455,
+        0.08715574274765817,
+        0.0
+      ],
+      "normal_stiffness": 2000000.0,
+      "normal_damping": 200000.0,
+      "tangent_stiffness": 200.0,
+      "tangent_damping": 450.0,
+      "friction": 0.35,
+      "tangent_decay": 0.03,
+      "initial_tangent_deformation": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "pad_stiffness": 120.0,
+      "pad_base": 5.0,
+      "pad_damping": 30.0,
+      "max_pad": 0.005,
+      "initial_pad": 0.0,
+      "buffer_stiffness": 100.0,
+      "buffer_damping": 20.0,
+      "max_stroke": 0.05,
+      "initial_stroke": 0.0,
+      "valve_time": 0.01,
+      "enable_capture": true,
+      "capture_tangent_speed": 0.01,
+      "robot_anchor": [
+        0.05,
+        0.0,
+        0.0
+      ],
+      "target_anchor": [
+        -1.8,
+        0.5,
+        0.0
+      ],
+      "translation_stiffness": 4000.0,
+      "translation_damping": 1000.0,
+      "attachment_time": 3.0,
+      "stable_normal_tol": 0.0012,
+      "stable_tangent_tol": 0.001,
+      "stable_speed_tol": 0.001,
+      "stable_spin_tol": 0.0017453292519943296,
+      "stable_duration": 1.0,
+      "start": 0.0,
+      "end": 0.32,
+      "method": "Radau",
+      "max_step": 0.00025,
+      "rtol": 1e-09,
+      "atol": 1e-11,
+      "constraint_tol": 1e-07,
+      "event_time_tol": 1e-09,
+      "root_tol": 1e-12,
+      "residual_tol": 1e-10,
+      "output_step": 0.001,
+      "replay_step": 0.02,
+      "normal_exponent": 1.5,
+      "pad_exponent": 1.35,
+      "mobility": 0.6666666666666666,
+      "component_atol": []
+    },
+    "runtime_s": 10.116270199999917
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "revision": "20261223-eq47a-v1",
+  "input_sha256": "2e59cf5a80ec4ae2429ed490ab4ed47e62922790360942961ec8c34427167153",
+  "scipy": "1.16.3",
+  "archive": {
+    "20261220-142125-4ae1c174.json": "b2be6f5ef0691dbda67775e61eccd3ea746db4f470b6575637e1562a407ec482",
+    "\u5168\u5de5\u51b5\u6307\u6807.csv": "b882f46326f77a082125c72aeb21ab09aedf79b47bb485716f7334bbf8a637dd"
+  },
+  "sources": {
+    "satellite_collision/__init__.py": "17ae07758852a58a7aea059dde15b82b40c0d53ea765cb971387cef110b6d112",
+    "satellite_collision/dynamics.py": "0486a246ad7eacb8812cd074521b21e3003968b33b2f92ed61ae4f90677eb9a7",
+    "satellite_collision/integration.py": "4e8fde96f131578c8edfd0cf853a245f4e2022108c266a5a3e61731f563f2d76",
+    "satellite_collision/reference.py": "fabf3bedf3e1649d7488a1acdf7b04eb8e491d7d40f2a3554b4511a4777d4161",
+    "satellite_collision/reference_config.py": "6ea32ae90a7df79833d4f6dce849a00e58ee60076a831dfcb9ceb41c8ede39c3",
+    "satellite_collision/rotation.py": "76de286cada6bbf820b67d1ac9d0208a439900f1cef351995338090da3ddbe76",
+    "satellite_collision/series.py": "979b209abd10f2f6ff21a6eb56caf91b9a4d7272bd37c1902977e04e4c32a740"
+  },
+  "results": {
+    "B4": "36e9a6af959053d55bcd26fb8e0e9cc92cae687f11908f15a9be425cd738dd19",
+    "B5": "529ee59cb86f5ed5798358be03cee66c7cba14a1b0cd3f48ccf535d8339eb740",
+    "B6": "a64452826eb4de1dd77fc632a80ab7a0e24144a337c5e6f67221c2f66a2ff363"
+  }
+}

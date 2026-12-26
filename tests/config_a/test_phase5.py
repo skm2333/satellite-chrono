@@ -1,0 +1,63 @@
+"""Local tests use only the independent Chrono model and analytic invariants."""
+from dataclasses import replace
+from math import cos,sin,radians
+import unittest
+
+from config_a.phase5 import scenarios,simulate,Spatial,LimitMonitor
+from config_a.geometry import aim
+
+(_,B4,M,F,L),(_,B5,*_),(_,B6,*_)=list(scenarios())
+
+
+class LimitsTests(unittest.TestCase):
+    def test_aimed_high_speed_pair(self):
+        for case,yaw in ((B5,0),(B6,-5)):
+            self.assertEqual(case.target.contact,case.target.anchor)
+            self.assertAlmostEqual(case.target.contact[1],.5)
+            g=Spatial(case,M,F,L).x.g
+            self.assertAlmostEqual(g.gap,.05)
+            self.assertAlmostEqual(g.vn,-.5*cos(radians(yaw)))
+        self.assertEqual(B4.robot.velocity[0],.3)
+
+    def test_equal_gate_not_accepted(self):
+        self.assertFalse(L.eligible(-.002,L.capture_tangent_speed))
+        self.assertFalse(L.eligible(.00001,0.))
+        self.assertTrue(L.eligible(-.002,.009999))
+
+    def test_shortened_free_approach_rejection(self):
+        # Shift only the free-flight portion, never an accepted contact state.
+        case=aim(replace(B6,step=.0001,duration=.20),.001)
+        rows,ev,r=simulate(case,M,F,L)
+        self.assertEqual(r["outcome"],"separated")
+        self.assertLess(r["margin_mps"],0.)
+        self.assertEqual(r["stroke_hits"],1)
+        self.assertNotIn("capture_s",r)
+        self.assertEqual(r["tension_N"],0.)
+        self.assertTrue(all(row["connection_weight"]==row["connection_N"]==row["B"]==0 for row in rows))
+        self.assertGreater(r["final_gap_m"],0.)
+
+    def test_inactive_free_flight_has_no_events(self):
+        c=replace(B4,duration=.001)
+        _,ev,r=simulate(c,M,F,L)
+        self.assertEqual(ev,[])
+        self.assertEqual(r["outcome"],"free")
+        self.assertIsNone(r["zero_vt_mps"])
+
+    def test_checkpoint_is_reversible(self):
+        sim=Spatial(B6,M,F,L)
+        original=sim.x
+        _,a,_=sim.trial(2e-5)
+        _,b,_=sim.trial(2e-5,True)
+        self.assertEqual(a.g.gap,b.g.gap)
+        self.assertIs(sim.x,original)
+        self.assertIsNone(sim.tc)
+        self.assertEqual(sim.deadlines,{})
+
+    def test_reencounter_fresh_gate(self):
+        robot=replace(B5.robot,velocity=(.015,0.,0.),quaternion=(cos(.3),0.,0.,-sin(.3)),omega=(0.,0.,5.))
+        c=aim(replace(B5,robot=robot,duration=1.45,step=.0002),.006)
+        _,events,r=simulate(c,M,F,L)
+        self.assertEqual([v["index"] for v in r["crossings"]],[1,2])
+        self.assertEqual([v["decision"] for v in r["crossings"]],["reject","reject"])
+        self.assertLess(r["episodes"][0]["end_s"],r["episodes"][1]["start_s"])
+        self.assertEqual(sum(e["event"]=="contact_end" for e in events),2)

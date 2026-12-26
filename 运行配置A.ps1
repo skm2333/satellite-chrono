@@ -1,9 +1,9 @@
 param(
-    [ValidateSet(1,2,3,4)][int]$Phase=4,
+    [ValidateSet(1,2,3,4,5)][int]$Phase=5,
     [switch]$TestOnly,
     [switch]$RefreshReference
 )
-if ($RefreshReference -and ($TestOnly -or $Phase -eq 1)) {throw 'Use -RefreshReference with phase 2, 3 or 4.'}
+if ($RefreshReference -and ($TestOnly -or $Phase -eq 1)) {throw 'Use -RefreshReference with phase 2 to 5.'}
 $ErrorActionPreference='Stop'
 $prefix=Join-Path $PSScriptRoot '.conda'
 $python=Join-Path $prefix 'python.exe'
@@ -20,16 +20,18 @@ try {
         & $python -B -E -s -X utf8 -m "config_a.phase$Phase"
         if ($LASTEXITCODE -ne 0) {throw "Phase $Phase calculation failed"}
         if ($Phase -ge 2) {
-            $exporter = if ($Phase -eq 2) {'tools/reference_a2.py'} elseif ($Phase -eq 3) {'tools/reference_capture.py'} else {'tools/reference_spatial.py'}
-            $comparator = if ($Phase -eq 2) {'config_a.compare'} elseif ($Phase -eq 3) {'config_a.compare_capture'} else {'config_a.compare_spatial'}
+            $exporters = @{2=@('a2'); 3=@('capture'); 4=@('spatial'); 5=@('limits','probes')}
+            $comparator = @{2='config_a.compare'; 3='config_a.compare_capture'; 4='config_a.compare_spatial'; 5='config_a.compare_limits'}[$Phase]
             if ($RefreshReference) {
                 $ref=Join-Path $PSScriptRoot '..\satellite-collision-simulator\.venv\Scripts\python.exe'
                 if (!(Test-Path -LiteralPath $ref)) {throw 'Reference interpreter missing.'}
                 $chronoPath=$env:PATH
                 $env:PATH=$oldPath
                 $env:CONDA_PREFIX=$oldPrefix
-                & $ref -B -E -s -X utf8 $exporter
-                if ($LASTEXITCODE -ne 0) {throw 'Reference calculation failed'}
+                foreach ($name in $exporters[$Phase]) {
+                    & $ref -B -E -s -X utf8 "tools/reference_$name.py"
+                    if ($LASTEXITCODE -ne 0) {throw "Reference calculation failed for $name"}
+                }
                 $env:PATH=$chronoPath
                 $env:CONDA_PREFIX=$prefix
             }
