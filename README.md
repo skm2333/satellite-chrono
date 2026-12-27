@@ -2,7 +2,7 @@
 
 **[工程交接](工程交接.md)**　·　[八工况完整合集（1 分 52 秒）](results/config_a/phase6/media/all_cases.mp4)　·　[独立视频与高清静帧](results/config_a/phase6/media)
 
-截至 2026-12-26，配置 A 六阶段已完成。新版第六阶段包含 8 段独立视频、2 个合集、74 张静帧和 4 组论文图表。最新模型与素材见 [config-a 分支](https://github.com/skm2333/satellite-chrono/tree/config-a)，提交 `5be860c` 为更新前的第六阶段初版。八个接触工况中，A3、A4 捕获并达稳，A5、A6、B4、B5 捕获但 10 s 内未达稳，A2、B6 分离。与 Python v3.5 的事件及末态判定一致。
+截至 2026-12-26，配置 A 六阶段已完成。新版第六阶段包含 8 段独立视频、2 个合集、74 张静帧和 4 组论文图表。最新模型与素材见 [main 主分支](https://github.com/skm2333/satellite-chrono/tree/main)，提交 `5be860c` 为更新前的第六阶段初版。八个接触工况中，A3、A4 捕获并达稳，A5、A6、B4、B5 捕获但 10 s 内未达稳，A2、B6 分离。与 Python v3.5 的事件及末态判定一致。
 
 **[打开论文与答辩素材总览](results/config_a/phase6/report.html)**　·　**[第六阶段 · 前五阶段验证汇总](第六阶段验证汇总.md)**　·　[八工况交互回放](results/config_a/phase6/index.html)　·　[42 秒答辩视频](results/config_a/phase6/media/defense.mp4)　·　[论文图表和讲解](答辩素材说明.md)　·　[工况简表](results/config_a/phase6/outcomes.csv)
 
@@ -14,7 +14,7 @@
 
 **[打开 A2 三维回放与曲线对照](results/config_a/phase2/index.html)**　·　[第二阶段验证报告](第二阶段验证.md)　·　[指标对照](results/config_a/phase2/comparison.csv)　·　[逐项检查](results/config_a/phase2/checks.csv)
 
-本地 `config-a` 分支以[动力学建模报告 v3.5](../毕设论文/动力学建模报告_v3.5-20261223.md)为依据，实施计划见[技术路线](../docs/Chrono物理仿真_可行性讨论总结.md)。[第一阶段](第一阶段验证.md)完成两星自由刚体和已知载荷验证，保留[基础运动回放](results/config_a/index.html)。第二阶段完成关闭捕获的中心正碰，包含法向接触、无惯性串联缓冲、垫锁止和机构限位。第三阶段完成中心捕获、界面拉伸、回程过渡和并联固定装置。第四阶段已完成偏心正碰与斜碰的三维受力、黏滑摩擦、摩擦退场及附加力矩验证。第五阶段复核偏心斜碰、高速触限、捕获失败和再次接触。B4～B6 为原工况号，均使用配置 A。
+本地 `main` 分支以[动力学建模报告 v3.5](../毕设论文/动力学建模报告_v3.5-20261223.md)为依据，实施计划见[技术路线](../docs/Chrono物理仿真_可行性讨论总结.md)。[第一阶段](第一阶段验证.md)完成两星自由刚体和已知载荷验证，保留[基础运动回放](results/config_a/index.html)。第二阶段完成关闭捕获的中心正碰，包含法向接触、无惯性串联缓冲、垫锁止和机构限位。第三阶段完成中心捕获、界面拉伸、回程过渡和并联固定装置。第四阶段已完成偏心正碰与斜碰的三维受力、黏滑摩擦、摩擦退场及附加力矩验证。第五阶段复核偏心斜碰、高速触限、捕获失败和再次接触。B4～B6 为原工况号，均使用配置 A。
 
 ## 本机运行
 
@@ -71,4 +71,4 @@
 | [斜碰角度](config_a/incidence.py) · [几何与接触显示](config_a/view/exposed.js) | 区分速度、姿态和局部法线，按显示比例调整支路、本体与支杆 |
 | [答辩回放](config_a/view/defense.html) · [导出脚本](tools/render_defense.cjs) | 双星运动回放、外露机构特写、时间映射、事件定格、高清静帧和视频 |
 
-配置 B 已冻结在 [GitHub 的 config-b 标签](https://github.com/skm2333/satellite-chrono/tree/config-b)。日常使用只需当前分支。需要查阅旧工程时，可在同级空闲路径另行检出该标签。
+配置 A 的后续开发使用 `main`。配置 B 保存在 [config-b 分支](https://github.com/skm2333/satellite-chrono/tree/config-b)，原始基线仍由 `refs/tags/config-b` 标记。
