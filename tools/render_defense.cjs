@@ -6,7 +6,7 @@ const {pathToFileURL}=require("node:url");
 const fs=require("node:fs"),path=require("node:path");
 const dir=path.resolve(__dirname,"../results/config_a/phase6");
 const media=path.join(dir,"media"),fig=path.join(dir,"figures");
-const fps=24,duration=14,keys=["A3","B5","B6"];
+const fps=24,duration=14,keys=["A3","B5","B6","A2","A4","A5","A6","B4"];
 async function encode(page,k,ffmpeg){
   const tmp=path.join(media,k+".part.mp4");
   const child=spawn(ffmpeg,["-nostdin","-loglevel","error","-y","-f","image2pipe","-vcodec","mjpeg",
@@ -18,7 +18,7 @@ async function encode(page,k,ffmpeg){
   let buffer;
   try{
     for(let i=0;i<fps*duration;i++){
-      const t=i/fps;
+      const t=i/(fps*duration-1)*duration;
       // Only the 3D pose is held. Progress and timestamps are drawn by the player.
       const jpg=await page.evaluate(t=>{draw(t);return out.toDataURL("image/jpeg",.96).split(",")[1]},t);
       buffer=Buffer.from(jpg,"base64");
@@ -53,19 +53,31 @@ async function encode(page,k,ffmpeg){
     await p.evaluate(()=>document.fonts.ready);
     for(const k of keys){
       await p.evaluate(k=>select(k),k);
-      for(const [event,t] of [["gate",6.75],["end",13],...(k==="A3"?[["overview",.8],["robot",2.65],["buffer",4.7]]:[])]){
-        const png=await p.evaluate(x=>{draw(x);return out.toDataURL().split(",")[1]},t);
-        fs.writeFileSync(path.join(media,k+"_"+event+".png"),Buffer.from(png,"base64"));
+      const shots=await p.evaluate(()=>[
+        ["overview",.8],["robot",2.65],["buffer",warp((E.contact_start+E.pad_locked)/2,true)],
+        ["side",3.4,2,.63,-.20],["oblique",3.4,2,-.18,.28],
+        ["stroke",warp(E.stroke_upper??E.stroke_reverse,true),3,0,-.035],
+        ["gate",6.75],["end",14],
+        ...(E.pull_peak?[["pull",warp(E.pull_peak,true),3]]:[]),
+        ...(E.attachment_complete?[["fixed",warp(E.attachment_complete,true),2,.05,-.12]]:[["separation",11.6,1]])
+      ]);
+      for(const shot of shots){
+        const png=await p.evaluate(([x,t,v=0,yaw=0,pitch=0])=>{
+          mode=v;dx=yaw;dy=pitch;draw(t);return out.toDataURL().split(",")[1]
+        },shot);
+        fs.writeFileSync(path.join(media,k+"_"+shot[0]+".png"),Buffer.from(png,"base64"));
       }
+      await p.evaluate(()=>{mode=0;reset()});
+      console.log("Saved",k,shots.length,"views");
       if(errors.length)throw Error(errors.join("\n"));
       if(ffmpeg)await encode(p,k,ffmpeg);
     }
-    if(ffmpeg){
-      fs.writeFileSync(path.join(media,"clips.txt"),keys.map(k=>"file '"+k+".mp4'\n").join(""));
-      execFileSync(ffmpeg,["-v","error","-y","-f","concat","-safe","1","-i","clips.txt","-c","copy",
-        "-movflags","+faststart","defense.mp4"],{cwd:media,windowsHide:true});
-      execFileSync(ffmpeg,["-v","error","-xerror","-i","defense.mp4","-f","null","-"],{cwd:media,windowsHide:true});
-      console.log("Verified defense.mp4");
+    if(ffmpeg)for(const [dest,list] of [["defense",keys.slice(0,3)],["all_cases",[...keys].sort()]]){
+      fs.writeFileSync(path.join(media,dest==="defense"?"clips.txt":"all_clips.txt"),list.map(k=>"file '"+k+".mp4'\n").join(""));
+      execFileSync(ffmpeg,["-v","error","-y","-f","concat","-safe","1","-i",dest==="defense"?"clips.txt":"all_clips.txt","-c","copy",
+        "-movflags","+faststart",dest+".mp4"],{cwd:media,windowsHide:true});
+      execFileSync(ffmpeg,["-v","error","-xerror","-i",dest+".mp4","-f","null","-"],{cwd:media,windowsHide:true});
+      console.log("Verified",dest);
     }
     if(errors.length)throw Error(errors.join("\n"));
   }finally{await b.close()}

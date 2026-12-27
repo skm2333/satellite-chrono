@@ -1,13 +1,15 @@
 """Assemble the five saved verification runs without running or changing their solvers."""
 from dataclasses import asdict, replace
-from math import degrees, atan2, isfinite
+from math import dist, degrees, atan2, isfinite
 import csv
 import json
 
 from .paper_figures import create
+from .incidence import angles
+from .scenarios import Case, BodySpec
 from .phase1 import digest, csv_file, json_file
 from .scenarios import ROOT, REVISION
-from .visuals import robot_hull, contact_foot, target_hull, cyl
+from .visuals import robot_hull, target_hull, cyl, box
 
 BASE = ROOT / "results/config_a"
 OUT = BASE / "phase6"
@@ -132,7 +134,12 @@ def case_data(key,n):
               "拒绝捕获后分离" if c["enable_capture"] else "关闭捕获后分离")
     title={"contact_end":"分离","capture":"捕获","normal_zero":"过零拒绝"}[event]
     normal=c["target_normal"]
-    meta=dict(case=key,phase=n,name=c["name"],speed_mps=c["robot"]["velocity"][0],
+    cfg=Case(**{k:c[k] for k in Case.__annotations__ if k not in ("robot","target")},
+             robot=BodySpec(**c["robot"]),target=BodySpec(**c["target"]))
+    alpha,beta,gamma=angles(cfg)
+    velocity=[a-b for a,b in zip(cfg.robot.velocity,cfg.target.velocity)]
+    meta=dict(case=key,phase=n,name=c["name"],speed_mps=dist(cfg.robot.velocity,cfg.target.velocity),
+              alpha_deg=alpha,beta_deg=beta,gamma_deg=gamma,
               offset_m=c["target"]["contact"][1],yaw_deg=round(degrees(atan2(-normal[1],-normal[0])),6),
               limit_mm=c["material"]["max_stroke"]*1000,event=title,chrono_ms=t*1000,python_ms=ref_t*1000,
               refined_ms=fine_t*1000,delta_us=(t-ref_t)*1e6,refined_delta_us=(t-fine_t)*1e6,
@@ -147,18 +154,28 @@ def case_data(key,n):
               spin_degps=degrees(m.get("final_spin_radps",0)) if captured else None)
     if m.get("tension_N",0)>0:
         times["pull_peak"]=m["peak_times"]["tension_N"]
-    data=dict(meta=meta,events=times,point=c["target"]["contact"],normal=normal,gate=gate,
+    data=dict(meta=meta,events=times,velocity=velocity,point=c["target"]["contact"],normal=normal,gate=gate,
               frames=frames(d/"history.csv",set(times.values())|set(m.get("peak_times",{}).values())))
     return data
 
 
 def geometry():
-    hull=target_hull()
-    face=[p for p in hull if p.center[0]<-1.66]
-    shapes=dict(base=robot_hull()+[cyl(-.146,.065,.012,"778fa3")],
-                support=[cyl(-.041,.062,.008,"5c94be")],foot=contact_foot(),
-                target=[p for p in hull if p not in face],
-                plate=[replace(p,center=(p.center[0]+1.8,*p.center[1:])) for p in face])
+    # The contact point stays at the recorded x=0.05 m. Move only the housing
+    # artwork aft, keeping the physical origin, inertia and travel unchanged.
+    # Mount ends at -16 mm; spring spans -16..34, plate 34..45, pad 45..50 mm.
+    base=[replace(p,cover=False) for p in robot_hull(offset=.009)]
+    base.append(cyl(-.027,.082,.022,"a2b6ca"))
+    support=[cyl(.0395,.059,.011,"b8c9db")]
+    # Extend the actual front bus section to x=-1.8. No separate strike plate.
+    hull=[p for p in target_hull() if p.center[0]>-1.65]
+    hull=[replace(p,center=(-1.225,0,0),size=(1.15,1.96,1.48)) if
+          p.center==(-1.15,0,0) and p.surface=="foil" else p for p in hull]
+    for sign in (-1,1):
+        hull.append(box(-1.785,sign*.96,0,.03,.04,1.48,"536780"))
+        hull.append(box(-1.785,0,sign*.721,.03,1.89,.038,"536780"))
+        for y in (-.86,-.43,0,.43,.86):
+            hull.append(cyl(-1.799,.009,.002,"c1d1dc",y,sign*.721))
+    shapes=dict(base=base,support=support,target=hull)
     return {k:[asdict(s) for s in ss] for k,ss in shapes.items()}
 
 
@@ -198,10 +215,21 @@ def evidence():
     for k,n in CASES.items():
         files.append(phase(n)/"reference"/(k+".csv"))
         files.extend(phase(n)/k/name for name in ("metrics.json","events.csv","history.csv","case.json"))
-    files.extend([VIEW/"defense.html",VIEW/"report.html",VIEW/"satellites.js",ROOT/"config_a/phase6.py",
+    files.extend([VIEW/"defense.html",VIEW/"exposed.js",VIEW/"report.html",VIEW/"satellites.js",ROOT/"config_a/phase6.py",ROOT/"config_a/incidence.py",
                   ROOT/"config_a/visuals.py",ROOT/"config_a/paper_figures.py",ROOT/"vendor/three.min.js",
                   ROOT/"tools/render_defense.cjs"])
     return {p.relative_to(ROOT).as_posix():digest(p) for p in sorted(files)}
+
+
+def write_replay(cases):
+    payload=dict(cases=cases,shapes=geometry())
+    html=(VIEW/"defense.html").read_text(encoding="utf8")
+    for tag,value in [("THREE",(ROOT/"vendor/three.min.js").read_text(encoding="utf8")),
+                      ("SHAPES",(VIEW/"satellites.js").read_text(encoding="utf8")),
+                      ("EXPOSED",(VIEW/"exposed.js").read_text(encoding="utf8")),
+                      ("DATA",json.dumps(payload,ensure_ascii=False,allow_nan=False,separators=(",",":")))]:
+        html=html.replace("/*"+tag+"*/",value)
+    (OUT/"index.html").write_text(html,encoding="utf8")
 
 
 def run():
@@ -215,7 +243,7 @@ def run():
     metrics=[c["meta"] for c in cases.values()]
     print(stages,flush=True)
     csv_file(OUT/"outcomes.csv",[{
-        "工况":r["name"],"接近速度 (m/s)":r["speed_mps"],"法线偏航 (°)":int(r["yaw_deg"]),
+        "工况":r["name"],"接近速度 (m/s)":r["speed_mps"],"初始α (°)":r["alpha_deg"],"初始β (°)":r["beta_deg"],"初始γ (°)":r["gamma_deg"],"局部法线偏航 (°)":int(r["yaw_deg"]),
         "偏心距 (m)":r["offset_m"],"行程上限 (mm)":r["limit_mm"],"最大行程 (mm)":round(r["stroke_mm"],1),
         "压力峰值 (N)":round(r["pressure_N"],1),"触限次数":r["stroke_hits"],
         "关键事件":r["event"],"事件时刻 (ms)":round(r["chrono_ms"]),
@@ -225,13 +253,7 @@ def run():
     csv_file(OUT/"step_study.csv",study(metrics))
     create(OUT,metrics)
     json_file(OUT/"summary.json",dict(stages=stages,exceptions=issues,metrics=metrics))
-    payload=dict(cases=cases,shapes=geometry())
-    html=(VIEW/"defense.html").read_text(encoding="utf8")
-    for tag,value in [("THREE",(ROOT/"vendor/three.min.js").read_text(encoding="utf8")),
-                      ("SHAPES",(VIEW/"satellites.js").read_text(encoding="utf8")),
-                      ("DATA",json.dumps(payload,ensure_ascii=False,allow_nan=False,separators=(",",":")))]:
-        html=html.replace("/*"+tag+"*/",value)
-    (OUT/"index.html").write_text(html,encoding="utf8")
+    write_replay(cases)
     (OUT/"report.html").write_bytes((VIEW/"report.html").read_bytes())
     json_file(OUT/"manifest.json",dict(configuration="A",model_revision=REVISION,input_sha256=evidence()))
     unexpected=[r for r in issues if r["case"]!="A3" or r["check"] not in

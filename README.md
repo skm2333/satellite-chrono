@@ -1,5 +1,9 @@
 # 配置 A · 两星碰撞与连接的 Chrono 独立验证
 
+**[工程交接](工程交接.md)**　·　[八工况完整合集（1 分 52 秒）](results/config_a/phase6/media/all_cases.mp4)　·　[独立视频与高清静帧](results/config_a/phase6/media)
+
+截至 2026-12-26，配置 A 六阶段已完成。新版第六阶段包含 8 段独立视频、2 个合集、74 张静帧和 4 组论文图表。最新模型与素材见 [config-a 分支](https://github.com/skm2333/satellite-chrono/tree/config-a)，提交 `5be860c` 为更新前的第六阶段初版。八个接触工况中，A3、A4 捕获并达稳，A5、A6、B4、B5 捕获但 10 s 内未达稳，A2、B6 分离。与 Python v3.5 的事件及末态判定一致。
+
 **[打开论文与答辩素材总览](results/config_a/phase6/report.html)**　·　**[第六阶段 · 前五阶段验证汇总](第六阶段验证汇总.md)**　·　[八工况交互回放](results/config_a/phase6/index.html)　·　[42 秒答辩视频](results/config_a/phase6/media/defense.mp4)　·　[论文图表和讲解](答辩素材说明.md)　·　[工况简表](results/config_a/phase6/outcomes.csv)
 
 **[打开 B4、B5、B6 捕获判定回放](results/config_a/phase5/index.html)**　·　[第五阶段验证报告](第五阶段验证.md)　·　[过零及分离时差](results/config_a/phase5/event_timing.csv)　·　[临界扰动与再接触](results/config_a/phase5/boundary.csv)　·　[检查表](results/config_a/phase5/checks.csv)
@@ -15,6 +19,8 @@
 ## 本机运行
 
 双击 `results/config_a/phase6/index.html` 可在支持 WebGL 的浏览器中离线回放，支持自动分镜、事件跳转、旋转缩放、全屏及高清截图。姿态以四元数球面插值恢复，平动和标量按相邻实算帧插值。变速与定格仅用于展示，定量分析以保存的求解步和事件表为准。第一阶段自由运动保留在原基准回放。
+
+回放默认轴向放大 3 倍，可切换到真实比例。标准机构与垫圆柱初长分别为 50 和 5 mm，A6 采用 10 mm 短行程。完整外壳外保留 8 圈细弹簧、刚性支撑板和两根金色固定支杆。橙色半椭球只示意贴合。导出的静帧与视频采用 3 倍显示，机器人显示位置及支杆长度同步调整，读数保持实算值。论文和答辩请优先使用第六阶段素材。
 
 双击 `results/config_a/phase5/index.html` 查看三组工况。默认停在 B6 拒绝捕获的瞬间，虚线标出切速门限。选择“分离”和“末态”检查固定装置力，切换 B5 后选择“再次触限”查看第二次到达行程上限。
 
@@ -62,6 +68,7 @@
 | [第五阶段输入](cases/phase5.json) · [计算入口](config_a/phase5.py) · [补充算例](config_a/boundary_probes.py) · [测试](tests/config_a/test_phase5.py) | 记录每段接触、过零判据、触限与分离，复核临界角和再次接触 |
 | [原工况复算](tools/reference_limits.py) · [补充参考](tools/reference_probes.py) · [验证](config_a/compare_limits.py) · [回放](config_a/limits_replay.py) | 比对事件序列、步长细化、同步时程、末态和捕获判定 |
 | [第六阶段入口](config_a/phase6.py) · [论文图表](config_a/paper_figures.py) · [测试](tests/config_a/test_phase6.py) | 汇总五阶段检查记录，输出八工况简表、步长与事件数据和 SVG |
-| [答辩回放](config_a/view/defense.html) · [导出脚本](tools/render_defense.cjs) | 双星实算位姿、机构剖视、时间映射、事件定格、高清静帧和视频 |
+| [斜碰角度](config_a/incidence.py) · [几何与接触显示](config_a/view/exposed.js) | 区分速度、姿态和局部法线，按显示比例调整支路、本体与支杆 |
+| [答辩回放](config_a/view/defense.html) · [导出脚本](tools/render_defense.cjs) | 双星运动回放、外露机构特写、时间映射、事件定格、高清静帧和视频 |
 
 配置 B 已冻结在 [GitHub 的 config-b 标签](https://github.com/skm2333/satellite-chrono/tree/config-b)。日常使用只需当前分支。需要查阅旧工程时，可在同级空闲路径另行检出该标签。

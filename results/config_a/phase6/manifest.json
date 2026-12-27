@@ -7,10 +7,12 @@
     "cases/phase3.json": "249d3dc3b357ae504e3595664c55b6aae105566357945fdd670f06366724416a",
     "cases/phase4.json": "f16295fb895250b9bf2047ead26fbbb6c769e821d68f09c9c23d7e43258dd81b",
     "cases/phase5.json": "2e59cf5a80ec4ae2429ed490ab4ed47e62922790360942961ec8c34427167153",
+    "config_a/incidence.py": "e5c37d57c0e20c392c2506fa48394e8b2cd9540c5b0730c39c431851e9d608cd",
     "config_a/paper_figures.py": "81f82fd21df969dd067bd1b5b83839b4f1b12061c1b9b0a69c8bb51159b8b322",
-    "config_a/phase6.py": "a06e12abcd37a63b409acee63f2f2dd7167421c4e84723abf87f36a54f3ad4d3",
-    "config_a/view/defense.html": "fb30345bb7bd62b88f8ed91fedff08a9ce003b942873d70e8e7c5cd4af4f9c6d",
-    "config_a/view/report.html": "c9f8919d8eed30511cdb9d4701cc7bc696659fb22905eacbdd1d4d98be603757",
+    "config_a/phase6.py": "b2bbc83b54c4deac7827bfa828286c121aa226860d2597a6f108ae502b8635a8",
+    "config_a/view/defense.html": "6150be80b35e64c2b04679a43461ec8981ac7c9a3c5a1cd44c8bcc7c83c292f3",
+    "config_a/view/exposed.js": "546ed1ebf7814f168e51e4d99a4535144b7346f16a91746af29430c66a57a5d1",
+    "config_a/view/report.html": "d6b888b5352d31d2f512aa84fc2bf966349797c38eaa158f63ec22b6df8503d1",
     "config_a/view/satellites.js": "12c740bc269b471963452b36493a299f6eb7cb4d8e072c08f50829d6e6c77800",
     "config_a/visuals.py": "be1bb278022e2c062760a987a3d514204762899d8930d93171b09678a03c631f",
     "results/config_a/checks.csv": "c759a2455a7d80aa81ad9a72ef0f2938eeff62f71c5fb1c222bfc50e181ca95d",
@@ -81,7 +83,7 @@
     "results/config_a/phase5/reference/probes.json": "905bb912e397d3d947e89235797d87cc6f8c27ecc523fc8b872eb71b250ef798",
     "results/config_a/phase5/summary.json": "10707b6ff1a757da8c4483626195f111c4594037f2108ab79533c348ce96a349",
     "results/config_a/summary.json": "6c4ea4c3a61f3377f1fb32264a3e0995fd08e65c4e401b709b54b2dbde48d424",
-    "tools/render_defense.cjs": "1562d11a87c7530ea7399c4adc313402f44240a914fde7f78ddbce5eadd2c147",
+    "tools/render_defense.cjs": "201ba0642c517e3c1f21bb1a20e38a5f917391c81b3a05b556ad6bc704b34ee5",
     "vendor/three.min.js": "170c6789f43217c96b3170f4b42fafe135de7f7cd48497a4218f9757ee1d49fa"
   }
 }

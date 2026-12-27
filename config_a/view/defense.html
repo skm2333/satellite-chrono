@@ -8,7 +8,8 @@ button:hover,select:hover,a:hover{border-color:#42d3ca}button.active,#play{backg
 </style>
 <main><nav id="cases"></nav><canvas id="screen" width="1920" height="1080" aria-label="两星仿真回放"></canvas>
 <nav><button id="play">播放</button><button id="home">重播</button><input aria-label="演示进度" type="range" id="seek" min="0" max="14000" step="1" value="0">
-<select id="mode" aria-label="镜头"><option>自动分镜</option><option>双星全景</option><option>机器人跟随</option><option>机构剖视</option></select>
+<select id="mode" aria-label="镜头"><option>自动分镜</option><option>双星全景</option><option>机器人跟随</option><option>机构特写</option></select>
+<select id="scale" aria-label="缓冲支路轴向比例"><option value="3">演示放大 3 倍</option><option value="1">真实比例 1 倍</option></select>
 <button id="cycle">连播</button><button id="save">保存图片</button><button id="full">全屏</button></nav><nav id="events"></nav>
 <footer><a id="detail">本阶段数据对照</a><a href="../index.html">第一阶段基准</a><a href="outcomes.csv">汇总表</a><small>空格暂停 / 播放　← → 逐帧　拖动旋转　滚轮缩放　双击恢复镜头　·　演示采用变速与定格，读数按仿真时间显示</small></footer></main>
 <script>/*THREE*/</script><script>
@@ -22,21 +23,7 @@ renderer.setSize(1380,734,false);
  let seed=734;
  function random(){seed=(seed*16807)%2147483647;return seed/2147483647}
  /*SHAPES*/
- const base=make(data.shapes.base),support=make(data.shapes.support),foot=make(data.shapes.foot),target=make(data.shapes.target);
- const pad=new T.Mesh(new T.CylinderGeometry(.055,.055,1,64).rotateZ(Math.PI/2),new T.MeshStandardMaterial({color:0xff8538,emissive:0x6b2207}));
- const rod=new T.Mesh(new T.CylinderGeometry(.013,.013,1,32).rotateZ(Math.PI/2),new T.MeshStandardMaterial({color:0x7b94ac,metalness:.5}));
- const coil=[];
- for(let i=0;i<=280;i++){const angle=i*16*Math.PI/280;coil.push(new T.Vector3(i/280*.095,.036*Math.cos(angle),.036*Math.sin(angle)))}
- const spring=new T.Mesh(new T.TubeGeometry(new T.CatmullRomCurve3(coil),280,.0026,10,false),new T.MeshStandardMaterial({color:0x2ce4d6,metalness:.15,roughness:.36}));
- world.add(pad,spring,rod);
- const links=[-1,1].map(sign=>{
-   const link=new T.Mesh(new T.CylinderGeometry(.003,.003,1,24).rotateZ(Math.PI/2),new T.MeshStandardMaterial({color:0xffc446,emissive:0x9d600f,transparent:true}));
-   link.position.y=sign*.073;world.add(link);return link
- });
- const origin=new T.Vector3(),robot=new T.Group(),plate=make(data.shapes.plate);
- world.add(robot);robot.add(base,support,foot,spring,pad,rod);target.add(plate);
- const X=new T.Vector3(1,0,0),negX=new T.Vector3(-1,0,0);
-
+ /*EXPOSED*/
 const bg=document.createElement("canvas");bg.width=1920;bg.height=1080;
 const stars=bg.getContext("2d"),sky=stars.createRadialGradient(590,545,0,570,530,940);
 sky.addColorStop(0,"#173954");sky.addColorStop(.62,"#0a1b31");sky.addColorStop(1,"#060f1e");stars.fillStyle=sky;stars.fillRect(0,0,1920,1080);
@@ -79,28 +66,20 @@ function sample(t){
  return r
 }
 function render3D(r,t,view){
-   const s=r[15],q=r[16],n=new T.Vector3(...c.normal);
-   robot.position.fromArray(r,1);robot.quaternion.set(r[5],r[6],r[7],r[4]).normalize();
-   target.position.fromArray(r,8);target.quaternion.set(r[12],r[13],r[14],r[11]).normalize();
-   plate.position.fromArray(c.point);plate.quaternion.setFromUnitVectors(negX,n);
-   for(const [i,link] of links.entries()){
-    const left=robot.localToWorld(new T.Vector3(-.142,i?.073:-.073,0));
-    const right=plate.localToWorld(new T.Vector3(0,i?.073:-.073,0));
-    link.visible=!!c.events.capture&&t>=c.events.capture;
-    link.scale.x=left.distanceTo(right);link.position.lerpVectors(left,right,.5);
-    link.quaternion.setFromUnitVectors(X,right.sub(left).normalize());link.material.opacity=.14+.86*r[19]
-   }
-   support.position.x=-s;foot.position.x=-s-q;
-   pad.position.x=-s-.0315-q/2;pad.scale.x=.011-q;
-   spring.position.x=-.140;spring.scale.x=(.095-s)/.095;
-   rod.position.x=-.140+(.095-s)/2;rod.scale.x=.095-s;
-
-   for(const mesh of cover)mesh.visible=view!==2;
+   updateModel(r,t);
    const u=pos<6.1?pos:pos<7.65?6.1:Math.min(pos,12.45)-1.55;
    const wide=E.contact_end&&t>=E.contact_end?[-.66,.28,10.45]:[-1.26+.075*Math.min(u,2),.28,10.1];
-   let [yaw,pitch,d]=[wide,[-.72+.065*(u-2),.20,1.04],[-.12+.025*(u-5),.065,.535]][view];
+   let [yaw,pitch,d]=[wide,[-.72+.065*(u-2),.20,1.04],[-.12+.025*(u-5),.035,.36]][view];
    if(view===0)origin.copy(target.position).add(new T.Vector3(t>=E.contact_end?-1.24:-.43,0,0));
-   else origin.copy(robot.localToWorld(new T.Vector3(view===1?-.076:-.054-s*.46,0,0)));
+   else origin.copy(robot.localToWorld(new T.Vector3(view===1?(tipX-.256)*.5:(mountX+tipX)*.5,0,0)));
+   if(view===2){
+    d=Math.max(.36,(tipX-mountX)*2.42);
+    // Look along the wall, keeping the camera on the approach side.
+    const offset=new T.Vector3((tipX-mountX)*.5-.012,0,0).applyQuaternion(robot.quaternion);
+    yaw=Math.asin(clamp(offset.x/d,-.6,.6))-.025;
+    pitch=.012;
+   }
+   if(view===1)d=Math.max(d,(tipX+.256)*2.65);
    yaw+=dx;pitch=clamp(pitch+dy,-1.45,1.45);d*=zoom;
    cam.position.set(d*Math.sin(yaw)*Math.cos(pitch),d*Math.sin(pitch),d*Math.cos(yaw)*Math.cos(pitch)).add(origin);
    cam.lookAt(origin);renderer.render(world,cam);g.drawImage(renderer.domElement,0,158);
@@ -119,13 +98,17 @@ function draw(seconds,exact){
  pos=clamp(seconds,0,14);
  const t=exact??warp(pos),r=sample(t),gate=E.normal_zero??E.stroke_reverse;
  const freeze=pos>=6.1-1e-9&&pos<=7.65,done=t>=9.999999;
- const view=mode?mode-1:pos<1.8?0:pos<3.4?1:pos<9.3?2:E.contact_end?0:pos<11.1?2:1;
+ const view=mode?mode-1:pos<1.8?0:pos<3.4?1:pos<9.3?2:E.contact_end?0:1;
  g.drawImage(bg,0,0);render3D(r,t,view);
+ rect(26,178,478,49,"#081422db");
+ txt(42,211,axialScale===3?"缓冲支路轴向放大 3 倍 · 读数为实际值":"缓冲支路真实比例 · 读数为实际值",23,teal,true);
  rect(0,0,1920,158,"#081422");rect(0,156,1920,2,line);rect(55,41,7,74,teal);
  txt(88,69,"配置 A    /    PyChrono    ·    两星碰撞与附着",26,teal,true);
  txt(86,125,m.name,46,white,true);
- txt(1360,66,"接近速度  "+m.speed_mps.toFixed(1)+" m/s      偏心距  "+m.offset_m.toFixed(1)+" m      偏航角  "+(m.yaw_deg>0?"+":"")+m.yaw_deg+"°",26,soft,false,"right");
- txt(1360,120,["双星全景","机器人跟随","缓冲机构剖视"][view],30,white,true,"right");
+ const deg=x=>x==null?"—":Number(x.toFixed(2))+"°";
+ txt(1360,66,"初始夹角    α "+deg(m.alpha_deg)+"    β "+deg(m.beta_deg)+"    γ "+deg(m.gamma_deg),26,soft,false,"right");
+ txt(965,120,"相对速度 "+m.speed_mps.toFixed(2)+" m/s   偏心距 "+m.offset_m.toFixed(2)+" m",24,soft,false,"right");
+ txt(1360,120,["双星全景","机器人跟随","缓冲机构特写"][view],30,white,true,"right");
  rect(1380,0,540,892,"#0c1b2e");rect(1380,0,2,892,line);
  txt(1433,68,"仿真时间",26,soft);txt(1836,68,freeze||done?"定格":"变速回放",24,teal,false,"right");
  txt(1430,132,t.toFixed(6)+"  s",49,white,true);
@@ -142,7 +125,7 @@ function draw(seconds,exact){
    desc=m.captured?"法向锚点误差 "+m.final_error_mm.toFixed(3)+" mm    /    相对角速率 "+m.spin_degps.toFixed(3)+"°/s    /    稳定要求连续达标 1 s":"两星已分离，接触载荷归零，固定装置未接入。";
    if(!m.stable)col=gold
  }else if(t<E.contact_start-1e-10){
-   title="自由接近";desc="蓝色机器人卫星沿初始速度方向接近目标星，初始法向间隙为 50 mm。"
+   title="自由接近";desc="箭头为初始相对速度。α 为碰撞倾角，β 为接近方向偏差，γ 为导轨倾角。"
  }else if(t<gate-1e-10){
    title=t>=E.stroke_upper?"到达行程上限":t>=E.pad_locked?"缓冲垫锁止":"两级缓冲开始压缩";
    desc=t>=E.stroke_upper?"机构触限后，止挡承担额外载荷。":"青色弹簧表示缓冲机构，橙色表示不可逆压缩的黏附缓冲垫。"
@@ -157,7 +140,7 @@ function draw(seconds,exact){
    title="未捕获 · 机构回弹";col=gold;desc="过零时切向速率超过门限，固定装置保持关闭。"
  }else{
    title=t>=E.attachment_complete?"固定装置完全接入":t>=E.second_upper?"再次到达行程上限":r[17]<-.001?"黏附界面受拉":"并联固定装置接入";
-   desc=t>=E.attachment_complete?"是否达稳还需检查锚点偏差、误差速率及相对角速率。":"金线示意并联固定装置，亮度随接入权重变化。"
+   desc=t>=E.attachment_complete?"是否达稳还需检查锚点偏差、误差速率及相对角速率。":"两侧金色支杆示意并联固定装置，随接入权重逐渐显现。"
  }
  txt(58,962,title,41,col,true);txt(58,1027,desc,29);
  rect(0,1072,1920,8,"#20364a");rect(0,1072,1920*pos/14,8,teal);
@@ -196,9 +179,10 @@ $("home").onclick=()=>{select(key);play()};
 $("play").onclick=()=>playing?pause():play();
 $("cycle").onclick=()=>{loop=!loop;$("cycle").classList.toggle("active",loop);if(loop&&!playing)play()};
 $("seek").oninput=e=>{pause();draw(e.target.value/1000)};
+$("scale").onchange=e=>{axialScale=Number(e.target.value);draw(pos)};
 $("mode").onchange=e=>{mode=e.target.selectedIndex;reset();draw(pos)};
 $("full").onclick=()=>out.requestFullscreen();
-$("save").onclick=()=>{const a=document.createElement("a");a.href=out.toDataURL();a.download=key+"-"+warp(pos).toFixed(6)+".png";a.click()};
+$("save").onclick=()=>{const a=document.createElement("a");a.href=out.toDataURL();a.download=key+"-"+axialScale+"x-"+warp(pos).toFixed(6)+".png";a.click()};
 out.onpointerdown=e=>{out.setPointerCapture(e.pointerId);drag=[e.clientX,e.clientY]};
 out.onpointermove=e=>{if(!drag)return;dx-=(e.clientX-drag[0])*.007;dy=clamp(dy+(e.clientY-drag[1])*.007,-1.45,1.45);drag=[e.clientX,e.clientY];draw(pos)};
 out.onpointerup=out.onpointercancel=()=>drag=null;
