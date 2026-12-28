@@ -43,7 +43,7 @@ class Rate(NamedTuple):
 
 
 def rate(x, upper, drive, viscosity, fixed=False):
-    """(2-27),(2-30) with B=0. At an active stop no dashpot work is done."""
+    """(2-27)–(2-32) with B=0. At an active stop no dashpot work is done."""
     distance = upper-x if drive > 0 else x
     if fixed or distance == 0 or drive == 0:
         return Rate(0., drive, viscosity, drive)
@@ -68,23 +68,23 @@ def stroke_rate(m, s, drive, valve):
 
 
 def solve(m, b, gap, rigid_vn, projection=1., *, bonded=False, valve=0., secant=False):
-    """Solve (2-34) in the frictionless branch. rigid_vn excludes s' + q'."""
+    """Solve r(u)=0 (2-35), projection=a_n in the frictionless branch. rigid_vn excludes s' + q'."""
     s, q, locked = b
     if not ((s >= 0 or bonded) and s <= m.max_stroke and
             0 <= valve <= int(bonded) and 0 <= q <= m.max_pad and
             locked == (q == m.max_pad) and abs(projection) <= 1+1e-12):
         raise ValueError(f"Invalid internal state or projection: {b}")
-    ks = m.buffer_stiffness*s
-    kq = m.pad_stiffness*q**1.35
-    eta = m.pad_base+m.pad_damping*q**1.35
+    F_se = m.buffer_stiffness*s
+    F_qe = m.pad_stiffness*q**1.35
+    eta_q = m.pad_base+m.pad_damping*q**1.35
 
     def trial(u):
         vn = rigid_vn+projection*u
-        force = normal(gap, vn, m, bonded)
-        axial = projection*force
-        a = stroke_rate(m, s, axial-ks, valve)
-        d = rate(q, m.max_pad, axial-kq, eta, locked)
-        return Solution(force, axial, vn, a, d, u-a.speed-d.speed)
+        F_n = normal(gap, vn, m, bonded)
+        Q = projection*F_n
+        a = stroke_rate(m, s, Q-F_se, valve)
+        d = rate(q, m.max_pad, Q-F_qe, eta_q, locked)
+        return Solution(F_n, Q, vn, a, d, u-a.speed-d.speed)
 
     # The RHS is nonincreasing in u: dQ/du <= 0 for either sign of projection.
     # Consequently 0 and RHS(0) always bracket the unique root.

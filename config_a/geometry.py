@@ -21,25 +21,25 @@ class Geometry:
 
 
 def evaluate(case, state, s=0., q=0., u=0.):
-    """s and q are metres, u = ds/dt + dq/dt. Anchor quantities use target axes."""
+    """s and q are metres, u = ds/dt + dq/dt. Anchor positions are inertial; offset and rate use target axes."""
     r, t = state.robot, state.target
     R, T = r.rotation(), t.rotation()
     guide, n = R @ case.guide_axis, T @ case.target_normal
-    p = r.position + R @ case.robot.contact + (s + q) * guide
-    c = t.position + T @ case.target.contact
-    gap = float(n @ (p - c))
-    wr, wt = R @ r.omega, T @ t.omega
+    r_P = r.position + R @ case.robot.contact + (s + q) * guide
+    r_C = t.position + T @ case.target.contact
+    gap = float(n @ (r_P - r_C))
+    Omega_R, Omega_T = R @ r.omega, T @ t.omega
 
-    def relative(at):
-        return (np.subtract(r.velocity, t.velocity) + np.cross(wr, at - r.position)
-                - np.cross(wt, at - t.position))
+    def relative(point):
+        return (np.subtract(r.velocity, t.velocity) + np.cross(Omega_R, point - r.position)
+                - np.cross(Omega_T, point - t.position))
 
-    v = relative(p) + u * guide
-    vn = float(n @ v)
-    ar = r.position + R @ case.robot.anchor
-    at = t.position + T @ case.target.anchor
-    return Geometry(p, c, guide, n, gap, p - c - gap*n, vn, v - vn*n,
-                    ar, at, T.T @ (ar - at), T.T @ relative(ar))
+    v_r = relative(r_P) + u * guide
+    vn = float(n @ v_r)
+    r_Ra = r.position + R @ case.robot.anchor
+    r_Ta = t.position + T @ case.target.anchor
+    return Geometry(r_P, r_C, guide, n, gap, r_P - r_C - gap*n, vn, v_r - vn*n,
+                    r_Ra, r_Ta, T.T @ (r_Ra - r_Ta), T.T @ relative(r_Ra))
 
 
 def aim(case, gap, offset=(0., 0., 0.), s=0., q=0.):

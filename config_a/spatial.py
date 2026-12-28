@@ -15,7 +15,7 @@ class Pose(NamedTuple):
     p: np.ndarray
     v: np.ndarray
     R: np.ndarray
-    omega: np.ndarray   # world
+    omega: np.ndarray   # Omega_i in world axes; State.omega is body omega_i
 
     @classmethod
     def read(cls,state):
@@ -35,16 +35,16 @@ def geometry(case,r,t,b):
 
     a=r.R@case.guide_axis
     n=t.R@case.target_normal
-    P=r.p+r.R@case.robot.contact+(b.s+b.q)*a
-    C=t.p+t.R@case.target.contact
-    A=r.p+r.R@case.robot.anchor
-    B=t.p+t.R@case.target.anchor
+    r_P=r.p+r.R@case.robot.contact+(b.s+b.q)*a
+    r_C=t.p+t.R@case.target.contact
+    r_Ra=r.p+r.R@case.robot.anchor
+    r_Ta=t.p+t.R@case.target.anchor
     def relative(x):
         return r.v-t.v+cross(r.omega,x-r.p)-cross(t.omega,x-t.p)
-    v=relative(P)
-    gap=float(n@(P-C))
-    vn=float(n@v)
-    return Geometry(P,C,a,n,gap,P-C-gap*n,vn,v-vn*n,A,B,t.R.T@(A-B),t.R.T@relative(A))
+    V_P=relative(r_P)
+    gap=float(n@(r_P-r_C))
+    vn=float(n@V_P)
+    return Geometry(r_P,r_C,a,n,gap,r_P-r_C-gap*n,vn,V_P-vn*n,r_Ra,r_Ta,t.R.T@(r_Ra-r_Ta),t.R.T@relative(r_Ra))
 
 @dataclass
 
@@ -60,17 +60,18 @@ class Frame:
     valve: float
     weight: float
     deformation: np.ndarray
-    fa: np.ndarray
-    mr: np.ndarray
-    mt: np.ndarray
+    fa: np.ndarray  # F_Ra
+    mr: np.ndarray  # M_R
+    mt: np.ndarray  # M_T
     extra: np.ndarray
 
 def moments(g,r,t,contact,fa):
 
     # Common application at the robot anchor already includes the target couple.
-    mr=cross(g.point-r.p,contact)+cross(g.anchor_robot-r.p,fa)
-    mt=cross(g.point-t.p,-contact)+cross(g.anchor_robot-t.p,-fa)
-    return mr,mt,cross(fa,g.anchor_robot-g.anchor_target)
+    F_Rc,F_Ra=contact,fa
+    M_Rc,M_Ra=cross(g.point-r.p,F_Rc),cross(g.anchor_robot-r.p,F_Ra)
+    M_Tc,M_Ta=cross(g.point-t.p,-F_Rc),cross(g.anchor_robot-t.p,-F_Ra)
+    return M_Rc+M_Ra,M_Tc+M_Ta,cross(F_Ra,g.anchor_robot-g.anchor_target)
 
 def advance_buffer(m,b,f,B,bond,h):
 
@@ -103,14 +104,14 @@ class Spatial:
 
     def frame(self,time,r,t,b,xi):
         g=geometry(self.case,r,t,b)
-        B,w=self.link.weights(time,self.tc)
+        B,link_weight=self.link.weights(time,self.tc)
         bond=self.tc is not None
         n=self.case.target_normal
         xi=xi-np.multiply(n,xi@n)
-        f=solve(g,b,self.m,self.friction,t.R@xi,bond,B,w)
+        f=solve(g,b,self.m,self.friction,t.R@xi,bond,B,link_weight)
         err=g.anchor_offset-self.rest if bond else np.zeros(3)
-        fa=t.R@self.link.component(w,err,g.anchor_rate)
-        return Frame(time,r,t,b,xi,g,f,bond,B,w,err,fa,*moments(g,r,t,f.contact,fa))
+        fa=t.R@self.link.component(link_weight,err,g.anchor_rate)
+        return Frame(time,r,t,b,xi,g,f,bond,B,link_weight,err,fa,*moments(g,r,t,f.contact,fa))
 
     def current(self,state,b,xi):
         return self.frame(state.time,Pose.read(state.robot),Pose.read(state.target),b,xi)

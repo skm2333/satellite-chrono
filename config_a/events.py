@@ -1,4 +1,4 @@
-"""Directional remaining-stroke coordinate, equation (2-35)."""
+"""Directional remaining-stroke coordinate, equation (3-3)."""
 from math import cbrt, inf, nextafter
 
 

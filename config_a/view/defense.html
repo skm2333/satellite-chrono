@@ -106,13 +106,13 @@ function draw(seconds,exact){
  txt(88,69,"配置 A    /    PyChrono    ·    两星碰撞与附着",26,teal,true);
  txt(86,125,m.name,46,white,true);
  const deg=x=>x==null?"—":Number(x.toFixed(2))+"°";
- txt(1360,66,"初始夹角    α "+deg(m.alpha_deg)+"    β "+deg(m.beta_deg)+"    γ "+deg(m.gamma_deg),26,soft,false,"right");
+ txt(1360,66,"碰撞倾角 "+deg(m.alpha_deg)+"   接近方向偏差 "+deg(m.beta_deg)+"   导轨倾角 "+deg(m.gamma_deg),23,soft,false,"right");
  txt(965,120,"相对速度 "+m.speed_mps.toFixed(2)+" m/s   偏心距 "+m.offset_m.toFixed(2)+" m",24,soft,false,"right");
  txt(1360,120,["双星全景","机器人跟随","缓冲机构特写"][view],30,white,true,"right");
  rect(1380,0,540,892,"#0c1b2e");rect(1380,0,2,892,line);
  txt(1433,68,"仿真时间",26,soft);txt(1836,68,freeze||done?"定格":"变速回放",24,teal,false,"right");
  txt(1430,132,t.toFixed(6)+"  s",49,white,true);
- const values=[["法向力",Math.abs(r[17])<.005?0:r[17],2,"N"],["机构行程",r[15]*1000,3,"mm"],["切向速率",r[18]*1000,3,"mm/s"],["固定装置接入",r[19]*100,1,"%"],["法向间隙",Math.abs(r[20])<5e-7?0:r[20]*1000,3,"mm"]];
+ const values=[["法向载荷 Fₙ",Math.abs(r[17])<.005?0:r[17],2,"N"],["机构行程",r[15]*1000,3,"mm"],["切向速率",r[18]*1000,3,"mm/s"],["固定装置接入",r[19]*100,1,"%"],["法向间隙",Math.abs(r[20])<5e-7?0:r[20]*1000,3,"mm"]];
  values.forEach(([label,v,k,u],i)=>{
   const y=160+82*i;rect(1435,y,400,1,line);txt(1435,y+53,label,25,soft);
   txt(1837,y+54,v.toFixed(k)+" "+u,31,i===2&&freeze&&E.normal_zero?(m.captured?teal:red):white,true,"right")
@@ -125,7 +125,7 @@ function draw(seconds,exact){
    desc=m.captured?"法向锚点误差 "+m.final_error_mm.toFixed(3)+" mm    /    相对角速率 "+m.spin_degps.toFixed(3)+"°/s    /    稳定要求连续达标 1 s":"两星已分离，接触载荷归零，固定装置未接入。";
    if(!m.stable)col=gold
  }else if(t<E.contact_start-1e-10){
-   title="自由接近";desc="箭头为初始相对速度。α 为碰撞倾角，β 为接近方向偏差，γ 为导轨倾角。"
+   title="自由接近";desc="箭头为初始相对速度。上方三个角度由初始相对速度、机器人姿态和目标面法线确定。"
  }else if(t<gate-1e-10){
    title=t>=E.stroke_upper?"到达行程上限":t>=E.pad_locked?"缓冲垫锁止":"两级缓冲开始压缩";
    desc=t>=E.stroke_upper?"机构触限后，止挡承担额外载荷。":"青色弹簧表示缓冲机构，橙色表示不可逆压缩的黏附缓冲垫。"

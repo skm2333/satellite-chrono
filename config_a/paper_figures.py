@@ -1,6 +1,7 @@
 """Editable SVG figures in physical units, from saved trajectories with no time shifting."""
 from xml.sax.saxutils import escape
 import csv
+import re
 
 INK="#182d43"
 MUTED="#475c70"
@@ -16,8 +17,11 @@ class Figure:
                     '<g font-family="Arial, Microsoft YaHei, sans-serif" fill="#182d43">']
 
     def text(self,x,y,s,size=30,color=INK,anchor="start",weight=400):
+        label = re.sub(r"([A-Za-z])_([A-Za-z+])",
+                       r'\1<tspan baseline-shift="sub" font-size="72%">\2</tspan>',
+                       escape(str(s)))
         self.items.append(f'<text x="{x}" y="{y}" font-size="{size}" font-weight="{weight}" '
-                          f'fill="{color}" text-anchor="{anchor}">{escape(str(s))}</text>')
+                          f'fill="{color}" text-anchor="{anchor}">{label}</text>')
 
     def line(self,x1,y1,x2,y2,color=GRID,w=2,dash="none"):
         self.items.append(f'<path d="M{x1:g},{y1:g} L{x2:g},{y2:g}" fill="none" '
@@ -34,8 +38,8 @@ def outcomes(folder,metrics):
     """Compare operating regimes. Very small inter-solver differences stay in the raw data."""
     fig=Figure()
     fig.text(66,75,"工况",34,weight=600)
-    fig.text(296,75,"最大缓冲行程 / mm",34,weight=600)
-    fig.text(880,75,"法向压力峰值 / N",34,weight=600)
+    fig.text(296,75,"最大缓冲行程 s_p / mm",34,weight=600)
+    fig.text(880,75,"压缩载荷 N_+ 峰值 / N",34,weight=600)
     fig.text(1450,75,"10 s 末态",34,weight=600)
     for x,step in [(300,10),(884,60)]:
         for i in range(6):
@@ -97,10 +101,10 @@ def pair(folder,phase,meta,keys,panels,xs,filename):
             x=X(v)
             fig.line(x,Y(ys[-1]),x,748,GRID if j else MUTED)
             fig.text(x,794,f"{v:g}",29,MUTED,"middle")
-        fig.text(left+w/2,850,"仿真时间 / ms",33,INK,"middle")
+        fig.text(left+w/2,850,"仿真时间 t / ms",33,INK,"middle")
         if a=="tangent_speed_mps":
             fig.line(left,Y(10),left+w,Y(10),MUTED,3,"6 9")
-            fig.text(left+18,Y(10)-14,"捕获门限",27,MUTED)
+            fig.text(left+18,Y(10)-14,"捕获门限 v_c",27,MUTED)
         for j,k in enumerate(keys):
             color=[BLUE,ORANGE][j]
             for index,field in enumerate((a,b)):
@@ -140,14 +144,14 @@ def create(out,metrics):
     outcomes(folder,metrics)
     meta={r["case"]:r for r in metrics}
     pair(folder,out.parent/"phase5",meta,["B5","B6"],[
-        ("法向速度 / (mm/s)","normal_speed_mps","normal_speed_mps",1000,[-150,-100,-50,0,50,100,150]),
-        ("切向速率 / (mm/s)","tangent_speed_mps","tangent_speed_mps",1000,[0,5,10,15,20])],
+        ("法向速度 v_n / (mm/s)","normal_speed_mps","normal_speed_mps",1000,[-150,-100,-50,0,50,100,150]),
+        ("切向速率 ‖v_t‖ / (mm/s)","tangent_speed_mps","tangent_speed_mps",1000,[0,5,10,15,20])],
         [245,247,249,251,253,255],"02_threshold.svg")
     pair(folder,out.parent/"phase4",meta,["A4","A5"],[
-        ("切向力 / N","friction_N","tangent_force_n",1,[0,.5,1,1.5,2,2.5]),
-        ("目标星力矩 / (N·m)","target_moment_Nm","target_moment_nm",1,[0,2,4,6,8])],
+        ("摩擦力 ‖F_f‖ / N","friction_N","tangent_force_n",1,[0,.5,1,1.5,2,2.5]),
+        ("目标星合力矩 ‖M_T‖ / (N·m)","target_moment_Nm","target_moment_nm",1,[0,2,4,6,8])],
         [150,200,250,300,350,400,450,500],"03_spatial.svg")
     pair(folder,out.parent/"phase3",meta,["A3","A6"],[
-        ("缓冲机构行程 / mm","stroke_m","stroke_m",1000,[-20,-10,0,10,20,30,40,50]),
-        ("法向力 / N","normal_N","normal_force_n",1,[-50,0,50,100,150,200,250,300])],
+        ("缓冲机构行程 s / mm","stroke_m","stroke_m",1000,[-20,-10,0,10,20,30,40,50]),
+        ("法向载荷 F_n / N","normal_N","normal_force_n",1,[-50,0,50,100,150,200,250,300])],
         [150,250,350,450,550,650],"04_stroke.svg")

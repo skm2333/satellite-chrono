@@ -36,7 +36,7 @@ td,th{text-align:right;padding:7px;border-bottom:1px solid #e2e9ed}th{background
 <div class="tools" id="views"><button value="0">双星全景</button><button value="1">机器人</button><button value="2">缓冲剖视</button></div>
 <dl id="values"></dl><p id="note"></p></aside></div>
 <section><div class="bar"><div class="tools"><b>同一仿真时刻</b>
-<select id="metric" aria-label="曲线"><option>界面压力 / N</option><option>机构行程 / mm</option><option>垫压缩 / mm</option><option>界面间隙 / mm</option></select>
+<select id="metric" aria-label="曲线"><option>压缩载荷 N₊ / N</option><option>机构行程 / mm</option><option>垫压缩 / mm</option><option>界面间隙 / mm</option></select>
 <select id="window" aria-label="时间范围"><option>接触与回弹</option><option>初触特写</option><option>全时程</option></select></div>
 <label id="diffbox"><input id="diff" type="checkbox"> 仅看差值</label></div>
 <div id="read" class="note"></div><canvas id="chart" aria-label="按时间比较两套实算结果"></canvas>
@@ -226,7 +226,7 @@ function render(){
  const line=[["接触状态",t<c.events.contact_start?"接近":t<c.events.contact_end?"受压":c.events.contact_end?"已分离":"无接触"],
  ["垫状态",frame[7]?"永久锁止":"可回弹"],["垫压缩量",fmt(frame[4]*1e3)+" mm"],["机构行程",fmt(frame[3]*1e3)+" mm"],
  ["行程余量",fmt((c.maxStroke-frame[3])*1e3)+" mm"],["界面间隙",fmt(frame[5]*1e3)+" mm"],
- ["法向压力",fmt(frame[6])+" N"],["机构止挡反力",fmt(frame[8])+" N"]];
+ ["压缩载荷 N₊",fmt(frame[6])+" N"],["机构止挡反力",fmt(frame[8])+" N"]];
  $("values").innerHTML=line.map(([k,v])=>"<div><dt>"+k+"</dt><dd>"+v+"</dd></div>").join("");
  if(curves.length)plot()
 }

@@ -59,13 +59,13 @@ class CaptureMotion:
 
     def evaluate(self, state, b):
         v = sample(self.case, state, b)
-        B, w = self.link.weights(state.time, self.tc)
+        B, link_weight = self.link.weights(state.time, self.tc)
         bond = self.tc is not None
         f = solve(self.mat, b, v[-1], v[4]-v[3], bonded=bond, valve=B, secant=True)
         offset = (v[1]+self.case.robot.anchor[0])-(v[2]+self.case.target.anchor[0])
         error = offset-self.rest if bond else 0.
         rate = v[3]-v[4]
-        a = Link(bond,B,w,offset,error,rate,self.link.component(w,error,rate),
+        a = Link(bond,B,link_weight,offset,error,rate,self.link.component(link_weight,error,rate),
                  .5*self.link.translation_stiffness*error**2)
         return Sample(*v,b,f), a
 
@@ -113,7 +113,7 @@ class CaptureMotion:
                 sm = (travel(old.b.s,m.max_stroke,s,hs,half) if chart
                       else old.b.s+half*s.speed)
                 qm = travel(old.b.q,m.max_pad,q,hq,half)
-                B,w = self.link.weights(old.time+half,self.tc)
+                B,link_weight = self.link.weights(old.time+half,self.tc)
                 acc = (prev.force-f.force)*(1/self.case.robot.mass+1/self.case.target.mass)
                 v = prev.rate+half*acc
                 dx = half*(prev.rate+half*acc/2)
@@ -121,7 +121,7 @@ class CaptureMotion:
                 gap = old.gap-dx+(sm-old.b.s)+(qm-old.b.q)
                 mid = solve(m,Buffer(sm,qm,old.b.locked),gap,-v,
                             bonded=prev.bonded,valve=B,secant=True)
-                link = Link(prev.bonded,B,w,prev.offset+dx,err,v,self.link.component(w,err,v),
+                link = Link(prev.bonded,B,link_weight,prev.offset+dx,err,v,self.link.component(link_weight,err,v),
                             .5*self.link.translation_stiffness*err**2)
                 # Endpoint coordinates integrate drive/viscosity. Evaluate mobility
                 # at the original coordinate only for the exact cube-root map.

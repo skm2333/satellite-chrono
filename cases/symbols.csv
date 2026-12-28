@@ -1,0 +1,80 @@
+﻿类别,程序字段,论文符号或名称,说明
+参数,mass,m_i,质量
+参数,inertia,J_i,本体系惯量张量
+参数,position,r_i,质心位置
+参数,quaternion,q_i,标量在前
+参数,velocity,v_i,质心惯性速度
+参数,omega,ω_i,输入和 State 均为本体系
+参数,guide_axis,a_R,机器人本体系导轨压缩方向
+参数,target_normal,n_T,目标星本体系外法线
+参数,contact,ρ_i,本体系表面参考点
+参数,anchor,ρ_Ra / ρ_Ta,两星本体系锚点
+参数,normal_stiffness,k_n,法向弹性系数
+参数,normal_damping,c_n,法向阻尼系数
+参数,pad_stiffness,k_q,垫弹性系数
+参数,pad_base,η_0,垫基础阻尼
+参数,pad_damping,η_1,垫变阻尼项系数
+参数,max_pad,q_max,垫压缩上限
+参数,buffer_stiffness,k_s,机构刚度
+参数,buffer_damping,c_s,机构基础阻尼
+参数,max_stroke,s_max,机构压缩上限
+参数,tangent_stiffness,k_t,切向刚度
+参数,tangent_damping,c_t,切向阻尼
+参数,friction,μ,摩擦系数
+参数,tangent_decay,τ_r,切向衰减时间
+参数,capture_tangent_speed,v_c,严格小于门限
+参数,valve_time,T_v,回程过渡时间
+参数,attachment_time,T_a,接入时长
+参数,translation_stiffness,k_a,固定装置平动刚度
+参数,translation_damping,c_a,固定装置平动阻尼
+参数,stable_normal_tol,e_nL,法向误差限值
+参数,stable_tangent_tol,e_tL,切向误差限值
+参数,stable_speed_tol,v_L,变形速率限值
+参数,stable_spin_tol,ω_L,相对角速率限值
+参数,stable_duration,T_st,连续达标时长
+输出,vn_mps,v_n,阶段一法向速度
+输出,vt_mps,‖v_t‖,阶段一切向速率
+输出,kinetic_J,K,两星刚体总动能
+输出,target_moment_Nm,‖M_T‖,目标星合力矩模
+输出,robot_moment_Nm,‖M_R‖,机器人合力矩模
+输出,slip_m,L_sl,累计滑移距离
+输出,path_m,L_t,受压阶段累计切向运动距离
+输出,*_w_body?,ω_i,阶段一本体系分量
+输出,*_spin?,Ω_i,空间时程惯性系分量
+输出,robot_v_mps,v_Rx,轴向工况
+输出,target_v_mps,v_Tx,轴向工况
+输出,gap_m,g,有符号间隙
+输出,normal_speed_mps,v_n,接近为负
+输出,rigid_vn_mps,−U,未计入支路内部速率
+输出,tangent_speed_mps,‖v_t‖,界面切向速率
+输出,pressure_N,N_+,A2 时程为瞬时压缩载荷，指标为峰值
+输出,normal_N,F_n,有符号法向载荷
+输出,axial_N,Q,两级共同载荷
+输出,stroke_m,s,时程为有符号行程，峰值指标为 s_p
+输出,pad_m,q,垫压缩量
+输出,extension_m,ε,捕获后的等效拉伸
+输出,ds_mps,ds/dt,行程速度
+输出,dq_mps,dq/dt,垫压缩速率
+输出,locked,ℓ,不可逆锁止
+输出,bonded,β,捕获标志
+输出,B,B,回程权重
+输出,connection_weight,λ,固定装置接入权重
+输出,friction_N,‖F_f‖,实际加权摩擦力模
+输出,cap_N,w L,加权摩擦限幅
+输出,contact_N_?,F_Rc,机器人所受串联支路合力分量
+输出,link_N_?,F_Ra,机器人所受固定装置力分量
+输出,connection_N,‖F_Ra‖,固定装置力模
+输出,connection_x_N,F_Ra 的 X 分量,轴向工况
+输出,robot_Nm_?,M_R,机器人质心合力矩分量
+输出,target_Nm_?,M_T,目标星质心合力矩分量
+输出,extra_Nm_?,F_Ra × p_a,已包含在 M_Ta 中
+输出,normal_error_m,e_n,有符号法向偏差
+输出,tangent_error_m,‖e_t‖,切向误差模
+输出,error_rate_mps,‖de/dt‖,变形速率
+输出,relative_spin_radps,‖Ω_R − Ω_T‖,相对角速率
+输出,root_error_mps,r(u),串联残差
+输出,dissipation_J,E_d,累计耗散能量
+输出,switch_work_J,W_λ,累计权重切换功
+输出,energy_error_J,r_E,时程为能量残差，汇总取绝对值峰值
+输出,capture_s,t_c,捕获时刻
+输出,beta_deg,接近方向偏差,旧回放字段，单位为度，不是捕获标志

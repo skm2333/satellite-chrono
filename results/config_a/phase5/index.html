@@ -29,7 +29,7 @@ td,th{text-align:right;padding:7px;border-bottom:1px solid #e2e9ed}th{background
 <header><div><small>PyChrono　/　配置 A　/　第五阶段　·　B4 / B5 / B6</small><h1>行程触限与捕获判定</h1></div><b id="badge"></b></header>
 <nav id="cases" aria-label="试验工况"></nav><div id="timing"></div>
 <div class="grid"><article>
-<div id="space"><div id="legend">红箭头 · 法向力　绿箭头 · 切向力　金线 · 固定装置</div><div id="hint">拖动旋转　滚轮缩放</div></div>
+<div id="space"><div id="legend">红箭头 · 法向载荷 Fₙ　绿箭头 · 切向力　金线 · 固定装置</div><div id="hint">拖动旋转　滚轮缩放</div></div>
 <div class="ctrl"><button id="play">播放</button><button id="home">归零</button><input id="range" aria-label="回放时间" type="range" min="0" max="100000" value="0"><span id="clock"></span>
 <select id="speed" aria-label="播放速度"><option value=".025">0.025×</option><option value=".1">0.1×</option><option value=".25">0.25×</option><option value="1">1×</option><option value="3">3×</option></select></div>
 <div class="tools" id="events"></div>
@@ -38,14 +38,14 @@ td,th{text-align:right;padding:7px;border-bottom:1px solid #e2e9ed}th{background
 <div class="tools" id="views"><button value="0">双星全景</button><button value="1">机器人</button><button value="2">缓冲剖视</button></div>
 <dl id="values"></dl><p id="note"></p></aside></div>
 <section><div class="bar"><div class="tools"><b>同一仿真时刻</b>
-<select id="metric" aria-label="曲线"><option>切向力 / N</option><option>目标星力矩 / N·m</option><option>机器人力矩 / N·m</option><option>相对姿态变化 / °</option><option>相对角速率 / °·s⁻¹</option><option>滑移速率 / mm·s⁻¹</option><option>切向速度 / mm·s⁻¹</option><option>接入权重 λ</option><option>法向速度 / mm·s⁻¹</option><option>固定装置力 / N</option><option>法向误差 / mm</option><option>法向力 / N</option><option>机构行程 / mm</option><option>法向间隙 / mm</option><option>限位反力 / N</option></select>
+<select id="metric" aria-label="曲线"><option>实际摩擦力 ‖F_f‖ / N</option><option>目标星力矩 / N·m</option><option>机器人力矩 / N·m</option><option>相对姿态变化 / °</option><option>相对角速率 / °·s⁻¹</option><option>滑移速率 / mm·s⁻¹</option><option>切向速率 / mm·s⁻¹</option><option>接入权重 λ</option><option>法向速度 vₙ / mm·s⁻¹</option><option>固定装置力 / N</option><option>法向误差 / mm</option><option>法向载荷 Fₙ / N</option><option>机构行程 / mm</option><option>法向间隙 / mm</option><option>限位反力 / N</option></select>
 <select id="window" aria-label="时间范围"><option>接触与缓冲</option><option>初触特写</option><option>全时程</option><option>摩擦退场</option><option>法速过零</option></select></div>
 <label id="diffbox"><input id="diff" type="checkbox"> 仅看差值</label></div>
 <div id="read" class="note"></div><canvas id="chart" aria-label="按时间比较两套实算结果"></canvas>
 <small>点选曲线跳至对应时刻。箭头指示机器人所受力的方向，长度分别缩放。金色线亮度表示固定装置接入程度。读数按相邻采样点插值，峰值按求解步统计。</small></section>
 <section id="comparison"><div class="bar"><h2>主要指标</h2><a href="comparison.csv">导出对照数据</a></div>
 <div class="scroll"><table><thead><tr><th>物理量</th><th>Chrono A</th><th>Python v3.5</th><th>差值 A − Python</th><th>相对差</th><th>差值 A − 全程加密解</th></tr></thead><tbody id="rows"></tbody></table></div>
-<small>表中为 Python 默认 BDF 输出。滑移按接触有效区间积分。力和力矩取模，力矩相对各星质心。</small></section>
+<small>表中为 Python 默认 BDF 输出。滑移按接触有效区间积分。法向载荷 Fₙ 以压为正。摩擦力取加权后的模，力矩取各星质心处合力矩的模。</small></section>
 <section><div class="tools"><a href="event_timing.csv">事件时差</a><a href="boundary.csv">临界扰动与再接触</a><a href="checks.csv">数值检查</a><a href="convergence.csv">步长收敛</a><a id="eventlink">事件表</a><a id="errors" href="history_errors.csv">时程误差</a></div></section>
 </main>
 <script>console.warn('Scripts "build/three.js" and "build/three.min.js" are deprecated with r150+, and will be removed with r160. Please use ES Modules or alternatives: https://threejs.org/docs/index.html#manual/en/introduction/Installation'),
@@ -277,7 +277,7 @@ function render(){
  const line=[["状态",status],["切向摩擦",["未激活","黏着","滑移"][frame[29]]],
  ["法向速度",fmt(frame[26]*1000,4)+" mm/s"],["切向速率",fmt(frame[24]*1000,5)+" mm/s"],
  ["法向间隙",fmt(frame[35]*1000,4)+" mm"],["机构行程",fmt(frame[15]*1000,4)+" mm"],
- ["法向力",fmt(frame[17])+" N"],["限位反力",fmt(frame[36])+" N"],
+ ["法向载荷 Fₙ",fmt(frame[17])+" N"],["限位反力",fmt(frame[36])+" N"],
  ["切向力",fmt(frame[18])+" N"],["固定装置力",fmt(frame[27])+" N"]];
  $("values").innerHTML=line.map(([k,v])=>"<div><dt>"+k+"</dt><dd>"+v+"</dd></div>").join("");
  if(curves.length)plot()

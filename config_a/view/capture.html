@@ -38,14 +38,14 @@ td,th{text-align:right;padding:7px;border-bottom:1px solid #e2e9ed}th{background
 <div class="tools" id="views"><button value="0">双星全景</button><button value="1">机器人</button><button value="2">缓冲剖视</button></div>
 <dl id="values"></dl><p id="note"></p></aside></div>
 <section><div class="bar"><div class="tools"><b>同一仿真时刻</b>
-<select id="metric" aria-label="曲线"><option>法向速度 / mm·s⁻¹</option><option>法向力 / N</option><option>机构行程 / mm</option><option>界面间隙 / mm</option><option>固定力 X / N</option><option>回程权重 B</option><option>接入权重 λ</option><option>法向锚点误差 / mm</option></select>
+<select id="metric" aria-label="曲线"><option>法向速度 vₙ / mm·s⁻¹</option><option>法向载荷 Fₙ / N</option><option>机构行程 / mm</option><option>界面间隙 / mm</option><option>固定力 X / N</option><option>回程权重 B</option><option>接入权重 λ</option><option>法向锚点误差 / mm</option></select>
 <select id="window" aria-label="时间范围"><option>捕获前后</option><option>缓冲与拉伸</option><option>全时程</option><option>固定装置接入</option><option>卸载特写</option></select></div>
 <label id="diffbox"><input id="diff" type="checkbox"> 仅看差值</label></div>
 <div id="read" class="note"></div><canvas id="chart" aria-label="按时间比较两套实算结果"></canvas>
 <small>点选曲线跳至对应时刻。金色线亮度表示并联装置接入程度。读数按相邻采样点插值，峰值按求解步统计。</small></section>
 <section id="comparison"><div class="bar"><h2>主要指标</h2><a href="comparison.csv">导出对照数据</a></div>
 <div class="scroll"><table><thead><tr><th>物理量</th><th>Chrono A</th><th>Python v3.5</th><th>差值 A − Python</th><th>相对差</th><th>差值 A − 全程加密解</th></tr></thead><tbody id="rows"></tbody></table></div>
-<small>表中为 Python 默认 BDF 输出。捕获和末态行程另与加密解核对。法向力以压为正，固定力按世界系 X 轴计。</small></section>
+<small>表中为 Python 默认 BDF 输出。捕获和末态行程另与加密解核对。法向载荷 Fₙ以压为正，固定力按世界系 X 轴计。</small></section>
 <section><div class="tools"><a href="capture_timing.csv">捕获时差</a><a href="checks.csv">数值检查</a><a href="convergence.csv">步长收敛</a><a id="eventlink">事件表</a><a id="errors" href="history_errors.csv">时程误差</a></div></section>
 </main>
 <script>/*THREE*/</script>
@@ -164,7 +164,7 @@ function render(){
  const fmt=(v,k=4)=>(Math.abs(v)<.5*10**-k?0:v).toFixed(k);
  const line=[["当前状态",t<c.events.contact_start?"自由接近":t<c.events.capture?"接触压缩":frame[12]>=1?"完全接入":frame[5]>0?"捕获 · 界面拉伸":"捕获 · 界面受压"],
  ["界面法向速度",fmt(frame[9]*1e3,6)+" mm/s"],["垫压缩量",fmt(frame[4]*1e3)+" mm"+(frame[7]?" · 锁止":"")],["机构行程",fmt(frame[3]*1e3)+" mm"],
- ["界面间隙",fmt(frame[5]*1e3)+" mm"],["法向力",fmt(frame[6])+" N"],["回程权重 B",fmt(frame[11])],["固定装置权重 λ",fmt(frame[12])],
+ ["界面间隙",fmt(frame[5]*1e3)+" mm"],["法向载荷 Fₙ",fmt(frame[6])+" N"],["回程权重 B",fmt(frame[11])],["固定装置权重 λ",fmt(frame[12])],
  ["固定力 X",fmt(frame[10])+" N"],["法向锚点误差",fmt(frame[13]*1e3)+" mm"]];
  $("values").innerHTML=line.map(([k,v])=>"<div><dt>"+k+"</dt><dd>"+v+"</dd></div>").join("");
  if(curves.length)plot()

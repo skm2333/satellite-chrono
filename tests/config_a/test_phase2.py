@@ -34,11 +34,11 @@ class Normal(unittest.TestCase):
         self.assertAlmostEqual(ans.vn,-.30+f*.25)
 
     def test_projection_and_residual(self):
-        for cg in [0.,.8,1.]:
+        for a_n in [0.,.8,1.]:
             for velocity in [-.3,.1]:
-                a=solve(M, Buffer(.017,.002),-.0002,velocity,cg)
-                self.assertAlmostEqual(a.axial,cg*a.force)
-                self.assertAlmostEqual(a.vn,velocity+cg*(a.pad.speed+a.stroke.speed),places=11)
+                a=solve(M, Buffer(.017,.002),-.0002,velocity,a_n)
+                self.assertAlmostEqual(a.axial,a_n*a.force)
+                self.assertAlmostEqual(a.vn,velocity+a_n*(a.pad.speed+a.stroke.speed),places=11)
                 self.assertGreaterEqual(min(a.pad.loss,a.stroke.loss),0.)
                 self.assertLess(abs(a.residual),1e-10)
 

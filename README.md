@@ -16,6 +16,20 @@
 
 本地 `main` 分支以[动力学建模报告 v3.5](../毕设论文/动力学建模报告_v3.5-20261223.md)为依据，实施计划见[技术路线](../docs/Chrono物理仿真_可行性讨论总结.md)。[第一阶段](第一阶段验证.md)完成两星自由刚体和已知载荷验证，保留[基础运动回放](results/config_a/index.html)。第二阶段完成关闭捕获的中心正碰，包含法向接触、无惯性串联缓冲、垫锁止和机构限位。第三阶段完成中心捕获、界面拉伸、回程过渡和并联固定装置。第四阶段已完成偏心正碰与斜碰的三维受力、黏滑摩擦、摩擦退场及附加力矩验证。第五阶段复核偏心斜碰、高速触限、捕获失败和再次接触。B4～B6 为原工况号，均使用配置 A。
 
+## 论文符号与数据接口
+
+[参数和结果字段表](cases/symbols.csv)对应第 2.11 节和第 3.2 节。第六阶段同步导出 [symbols.csv](results/config_a/phase6/symbols.csv)。星号代表卫星名前缀，问号代表单一坐标分量。输入 JSON、对照脚本和既有 CSV 列名继续兼容 Python v3.5。修订标识中的 `eq47a` 是历史数据标识，最新稳定判据见式（2-48）。
+
+| 物理量 | 程序约定 |
+| --- | --- |
+| 坐标和速度 | `guide_axis`、`target_normal` 为本体系 $\boldsymbol a_R,\boldsymbol n_T$。变换后为 $\boldsymbol a,\boldsymbol n$。`State.omega` 为本体系 $\boldsymbol\omega_i$，`Pose.omega` 为惯性系 $\boldsymbol\Omega_i$。`V_P` 是两星在 P 点的刚体速度差，`v_r` 还包含 $u\boldsymbol a$。 |
+| 法向载荷 | `normal_N` 对应 $F_n$，包含弹性项 $F_{ne}$ 和阻尼项。`pressure_N` 对应压缩载荷 $N_+$ 或其峰值。摩擦限幅只用 $\mu N_+$。Python 对照列分别为 `normal_force_n` 和 `compression_n`。 |
+| 串联求解 | `projection` 为 $a_n$，`F_qe`、`F_se` 为弹性载荷，`eta_q` 为 $\eta_0+\eta_1 q^{1.35}$。`Rate.drive` 为扣除弹性项后的净驱动力，运动时对应 $F_{qd}$ 或 $F_{sd}$，止挡或锁止时可由约束承载。`residual` 为 $r(u)$。$C_n=c_n\delta^{1.5}$ 用在式（3-2）的单调性检查。 |
+| 切向与连接 | `F_tr` 为试算力，`F_t` 为限幅后的未加权量，`F_f` 为实际摩擦力。`rest` 为 $\boldsymbol p_{a0}$，`deformation` 为 $\boldsymbol e$，`anchor_rate` 为其变化率。`Branch.contact`、`Frame.fa` 分别对应 $\boldsymbol F_{Rc},\boldsymbol F_{Ra}$，目标端取反。目标端附加力矩已计入 $\boldsymbol M_{Ta}$。 |
+| 能量平衡 | $V_t,V_a,D_t,D_a$ 均为未加权量。总储能中使用 $wV_t+\lambda V_a$。$E_d$ 积分的是 $D_n+D_q+D_s+wD_t+\lambda D_a$，$w=1-\lambda$。`Branch` 的三项切向耗散已经乘过 $w$，累计时不可重复加权。`energy_error_J` 时程为式（3-7）的 $r_E=E-E(0)+E_d-W_\lambda$。 |
+
+历史视频和工况简表中的初始 α、β、γ 分别指碰撞倾角、接近方向偏差和导轨倾角。该组角度中的 β 以度计，论文捕获标志 $\beta$ 由 `bonded` 表示。新版回放直接标注角度名称。已导出的答辩视频和静帧保留原画面。
+
 ## 本机运行
 
 双击 `results/config_a/phase6/index.html` 可在支持 WebGL 的浏览器中离线回放，支持自动分镜、事件跳转、旋转缩放、全屏及高清截图。姿态以四元数球面插值恢复，平动和标量按相邻实算帧插值。变速与定格仅用于展示，定量分析以保存的求解步和事件表为准。第一阶段自由运动保留在原基准回放。

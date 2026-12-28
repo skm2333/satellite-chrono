@@ -8,6 +8,10 @@ from .geometry import aim
 
 
 def angles(case):
+    """Initial incidence, approach deviation and guide tilt (degrees).
+
+    The legacy beta_deg angle is distinct from the capture flag beta in (2-19).
+    """
     def rotation(b):
         return State(b.position,b.velocity,b.quaternion,b.omega).rotation()
     R,T=rotation(case.robot),rotation(case.target)

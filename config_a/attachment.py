@@ -17,6 +17,7 @@ class Connection:
     stable_spin_tol: float
     stable_duration: float
 
+    # (2-36)–(2-41), (2-47)–(2-48). weights() returns B, lambda.
     def __post_init__(self):
         if not all(isfinite(x) and x > 0 for x in asdict(self).values()):
             raise ValueError("Invalid attachment settings")

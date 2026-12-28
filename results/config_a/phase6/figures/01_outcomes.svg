@@ -2,8 +2,8 @@
 <rect width="1800" height="940" fill="white"/>
 <g font-family="Arial, Microsoft YaHei, sans-serif" fill="#182d43">
 <text x="66" y="75" font-size="34" font-weight="600" fill="#182d43" text-anchor="start">工况</text>
-<text x="296" y="75" font-size="34" font-weight="600" fill="#182d43" text-anchor="start">最大缓冲行程 / mm</text>
-<text x="880" y="75" font-size="34" font-weight="600" fill="#182d43" text-anchor="start">法向压力峰值 / N</text>
+<text x="296" y="75" font-size="34" font-weight="600" fill="#182d43" text-anchor="start">最大缓冲行程 s<tspan baseline-shift="sub" font-size="72%">p</tspan> / mm</text>
+<text x="880" y="75" font-size="34" font-weight="600" fill="#182d43" text-anchor="start">压缩载荷 N<tspan baseline-shift="sub" font-size="72%">+</tspan> 峰值 / N</text>
 <text x="1450" y="75" font-size="34" font-weight="600" fill="#182d43" text-anchor="start">10 s 末态</text>
 <path d="M300,151 L300,797" fill="none" stroke="#d9e1e8" stroke-width="2" stroke-dasharray="none"/>
 <text x="300" y="134" font-size="27" font-weight="400" fill="#475c70" text-anchor="middle">0</text>

@@ -215,7 +215,7 @@ def evidence():
     for k,n in CASES.items():
         files.append(phase(n)/"reference"/(k+".csv"))
         files.extend(phase(n)/k/name for name in ("metrics.json","events.csv","history.csv","case.json"))
-    files.extend([VIEW/"defense.html",VIEW/"exposed.js",VIEW/"report.html",VIEW/"satellites.js",ROOT/"config_a/phase6.py",ROOT/"config_a/incidence.py",
+    files.extend([ROOT/"cases/symbols.csv",VIEW/"defense.html",VIEW/"exposed.js",VIEW/"report.html",VIEW/"satellites.js",ROOT/"config_a/phase6.py",ROOT/"config_a/incidence.py",
                   ROOT/"config_a/visuals.py",ROOT/"config_a/paper_figures.py",ROOT/"vendor/three.min.js",
                   ROOT/"tools/render_defense.cjs"])
     return {p.relative_to(ROOT).as_posix():digest(p) for p in sorted(files)}
@@ -248,6 +248,8 @@ def run():
         "压力峰值 (N)":round(r["pressure_N"],1),"触限次数":r["stroke_hits"],
         "关键事件":r["event"],"事件时刻 (ms)":round(r["chrono_ms"]),
         "10 s 末态":r["outcome"],"与 Python 的事件及末态判定":"一致"} for r in metrics])
+    # Keep the legacy angle columns and comparison keys stable. Ship notation separately.
+    (OUT/"symbols.csv").write_bytes((ROOT/"cases/symbols.csv").read_bytes())
     csv_file(OUT/"validation.csv",metrics)
     csv_file(OUT/"stages.csv",stages)
     csv_file(OUT/"step_study.csv",study(metrics))

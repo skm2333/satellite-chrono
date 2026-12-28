@@ -43,6 +43,7 @@ class Monitor:
             p+=linear
             h+=cross(body.p,linear)+spin
             energy+=.5*(linear@body.v+spin@body.omega)
+        # (2-51): w V_t + lambda V_a. Keep the common factor outside.
         energy+=.5*((1-x.weight)*self.sim.friction.tangent_stiffness*(x.xi@x.xi)
                     +x.weight*self.sim.link.translation_stiffness*(x.deformation@x.deformation))
         return p,h,energy
@@ -86,6 +87,7 @@ class Monitor:
         L=self.sim.link
         C=self.sim.friction
         a=mid.f
+        # D_n, D_q, D_s, three parts of w D_t, lambda D_a (2-53, 2-56).
         self.loss+=h*np.array([dissipation(mid.g.gap,a.vn,m,mid.bonded),
             a.pad.loss,a.stroke.loss,a.tangent_loss,a.slip_loss,a.decay_loss,
             mid.weight*L.translation_damping*(mid.g.anchor_rate@mid.g.anchor_rate)])
@@ -99,6 +101,7 @@ class Monitor:
         self.impulse+=h*(a.contact+mid.fa)
         p,H,E=self.balance(x)
         self.dp,self.dh=norm(p-self.P),norm(H-self.H)
+        # (3-7): r_E = E - E(0) + E_d - W_lambda.
         self.energy=E+sum(self.loss)-self.work-self.E
         f,g=x.f,x.g
         en,et,speed,spin=self.errors(x)
@@ -112,7 +115,7 @@ class Monitor:
             raise ArithmeticError("Lost irreversible pad compression")
         if not (old.weight<=x.weight<=1 and old.valve<=x.valve<=1):
             raise ArithmeticError("Invalid engagement")
-        # Independent form of (2-43), plus the complete internal power identity.
+        # Moments (2-42)–(2-44) and branch powers (2-52).
         explicit=cross(g.point-x.target.p,-f.contact)+cross(g.anchor_target-x.target.p,-x.fa)+x.extra
         rigid=(f.contact+x.fa)@(x.robot.v-x.target.v)+x.mr@x.robot.omega+x.mt@x.target.omega
         power=f.normal*f.vn+f.friction@f.vt-f.axial*f.u+x.fa@(x.target.R@g.anchor_rate)

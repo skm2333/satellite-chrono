@@ -19,7 +19,7 @@ class State:
     position: tuple
     velocity: tuple
     quaternion: tuple
-    omega: tuple
+    omega: tuple  # omega_i in body axes (2-1), not inertial Omega_i
 
     @classmethod
     def read(cls, b):

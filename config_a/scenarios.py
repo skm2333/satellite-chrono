@@ -32,7 +32,7 @@ class BodySpec:
     position: tuple
     velocity: tuple
     quaternion: tuple
-    omega: tuple  # local angular velocity
+    omega: tuple  # omega_i (body axes); see cases/symbols.csv
     contact: tuple
     anchor: tuple
 
@@ -59,8 +59,8 @@ class Case:
     name: str
     robot: BodySpec
     target: BodySpec
-    guide_axis: tuple
-    target_normal: tuple
+    guide_axis: tuple  # a_R
+    target_normal: tuple  # n_T
     duration: float
     step: float
     load: dict
