@@ -98,7 +98,7 @@ def export():
         rec=rows[ix]
         if (rec["label"]!=summary[ix]["工况"] or rec["key"]!=summary[ix]["索引"] or
                 summary[ix]["批次"]!=batch.stem or
-                rec["label"]!=("D1 速度与倾角 024" if key=="B6" else item["name"])):
+                rec["label"]!=("D1 速度与倾角 022" if key=="B6" else item["name"])):
             raise ValueError("Archived row mismatch")
         c=ReferenceConfig(**{k:tuple(v) if isinstance(v,list) else v for k,v in rec["config"].items()})
         if c.robot_position is not None or not c.enable_capture:

@@ -1,6 +1,6 @@
 {
   "revision": "20261223-eq47a-v1",
-  "input_sha256": "dd9104db7ad9c1a4e105f77f902f6268c33ba94af353f4a2f9a147df1e5aa831",
+  "input_sha256": "e823654625d670cfea4d99047fe3fd29c68320fc5916e828a915328d28306cf8",
   "scipy": "1.16.3",
   "archive": {
     "20261220-142125-4ae1c174.json": "b2be6f5ef0691dbda67775e61eccd3ea746db4f470b6575637e1562a407ec482",
@@ -8,16 +8,17 @@
   },
   "sources": {
     "satellite_collision/__init__.py": "17ae07758852a58a7aea059dde15b82b40c0d53ea765cb971387cef110b6d112",
+    "satellite_collision/aim.py": "702b1fb7c58640eff36cc982b45ca73f90f9cfc8236f2cd0d3949f3c7615fc3b",
     "satellite_collision/dynamics.py": "53441be7d9ad842772dacc4c42edfd0a442afa4126bf0c33f130bdca711a8b2b",
     "satellite_collision/integration.py": "d4ca2bb7d0ac25f4444f1a97b21dcec69c29cbf008d216b586748fd9eec7f486",
-    "satellite_collision/reference.py": "ff34116aafe0a400ebfef38d9ffdd9e30f4ccd47af6f2c732ca8ee3babf40017",
-    "satellite_collision/reference_config.py": "339256c955d262002a501f234b512dc91fe7c32a352396347c334843e4ccd4cc",
+    "satellite_collision/reference.py": "b1b8bcd8e7e7db32f843ed174845e0866301a9e4832f7b413b4312be397c0867",
+    "satellite_collision/reference_config.py": "4d5205277ef7945c3b08ff02b6471e5522e6dd5545fb566b196b1b9abd432106",
     "satellite_collision/rotation.py": "76de286cada6bbf820b67d1ac9d0208a439900f1cef351995338090da3ddbe76",
     "satellite_collision/series.py": "dc10f2bc6a2c80138b1d32241de3c44053478c93671638087928c52db82baff6"
   },
   "results": {
-    "B4": "e364b47dc13a1df4ea7fc56bd3b603f5c1bc35e3913f84873b03da2b0d7d1dfd",
-    "B5": "ff1876cd0c89532cdd81c02a6d7e8a03749009f3a4738bdad97e75f9b301ba88",
-    "B6": "55d7ca3f4691c726e635f102c962f816ac091bad0730f0146c1f4b137d50c9fe"
+    "B4": "81fbfdff8af0e3f3fe84db9aff394a34add782a8c55f5cde0643bef55475ab29",
+    "B5": "254a316cde5dad773e742f172ed3a8891860830ea44cf7677ace8587bd10479c",
+    "B6": "4b74749e6a55529d96d69eb6c469e0e249e30e7d63f5d5bf25c742207597152d"
   }
 }

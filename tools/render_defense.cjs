@@ -51,7 +51,7 @@ async function encode(page,k,ffmpeg){
     }
     await p.goto(pathToFileURL(path.join(dir,"index.html")).href);
     await p.evaluate(()=>document.fonts.ready);
-    for(const k of keys){
+    for(const k of process.argv.includes("--b6")?["B6"]:keys){
       await p.evaluate(k=>select(k),k);
       const shots=await p.evaluate(()=>[
         ["overview",.8],["robot",2.65],["buffer",warp((E.contact_start+E.pad_locked)/2,true)],

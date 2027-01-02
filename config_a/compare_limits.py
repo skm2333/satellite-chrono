@@ -35,7 +35,7 @@ def run():
         events=records(folder/"events.csv")
         history=records(folder/"history.csv")
         # Regression expectations, independent of the simulated gate decision.
-        captured,hits={"B4":(True,0),"B5":(True,2),"B6":(True,2)}[key]
+        captured,hits={"B4":(True,0),"B5":(True,2),"B6":(False,1)}[key]
         info=None
         if index:
             info=read(ref/(key+".json"))
@@ -91,7 +91,7 @@ def run():
             expected=[(n,t) for n,t in source["events"] if n in EVENTS]
             observed=seq
             if label=="radau":
-                # Radau covers only the first .32 s, before the second stop.
+                # Radau covers only the first .32 s, including B6 separation.
                 observed=[e for e in seq if e[1]<=.32]
             check(label+"_event_order",[n for n,t in observed]!=[n for n,t in expected])
             for i,((n,t),(_,u)) in enumerate(zip(observed,expected)):

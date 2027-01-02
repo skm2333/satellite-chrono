@@ -206,7 +206,7 @@ def study(metrics):
 
 
 def evidence():
-    files=[ROOT/"cases"/"oblique_d9c0431.csv"]+[ROOT/"cases"/f"phase{n}.json" for n in range(1,6)]
+    files=[ROOT/"cases"/"oblique_d9c0431.csv",ROOT/"cases/B6_python_20270102.csv"]+[ROOT/"cases"/f"phase{n}.json" for n in range(1,6)]
     for n in range(1,6):
         root=phase(n)
         files.extend([root/"checks.csv",root/"summary.json"])
@@ -233,6 +233,37 @@ def write_replay(cases):
     (OUT/"index.html").write_text(html,encoding="utf8")
 
 
+def b6_review(point,error,c):
+    """Compare the full 10 s runs from the handoff, separately from refined diagnostics."""
+    runs=read(phase(5)/"B6"/"metrics.json")
+    source=list(rows(ROOT/"cases/B6_python_20270102.csv"))
+    require(len(source)==3 and len(runs)==3 and abs(c["robot"]["velocity"][1]-.08682408883346517)<1e-12,
+            "B6 must match D1-22")
+    fields={"contact_start_s":"开始接触 s","pad_locked_s":"垫锁止 s",
+            "stroke_upper_s":"首次触限 s","normal_zero_s":"过零时刻 s","contact_end_s":"首次分离 s",
+            "zero_gap_mm":"过零间隙 mm","zero_vt_mmps":"过零切速 mm/s","pressure_N":"碰撞压力峰值 N",
+            "target_moment_Nm":"碰撞力矩峰值 N·m","slip_mm":"累计实际滑移 mm","stroke_hits":"上限触发次数"}
+    reference=[]
+    for row in source:
+        require(float(row["机器人偏航 °"])==10 and row["接触结果"]=="已分离","Wrong B6 reference")
+        reference.append(dict(method=row["积分器"]+" "+row["最大步长 ms"]+" ms",
+                              **{k:float(row[col]) for k,col in fields.items()}))
+    values=[]
+    for run in runs:
+        require(run["outcome"]=="separated" and run["stroke_hits"]==1 and not run["recontacts"]
+                and run["crossings"][0]["reason"]=="tangent_speed" and "capture_s" not in run,
+                "B6 rejection or separation mismatch")
+        r=dict(run,zero_gap_mm=1000*run["zero_gap_m"],zero_vt_mmps=1000*run["zero_vt_mps"],
+               slip_mm=1000*run["slip_m"])
+        values.append(dict(method=f'Chrono {run["step_s"]*1e6:g} us',**{k:r[k] for k in fields}))
+    csv_file(OUT/"B6_validation.csv",values+reference)
+    csv_file(OUT/"B6_deltas.csv",[dict(chrono=v["method"],python=p["method"],**{
+        (k[:-2]+"_us" if k.endswith("_s") else k):(v[k]-p[k])*(1e6 if k.endswith("_s") else 1)
+        for k in fields}) for v in values for p in reference])
+    json_file(OUT/"B6_contact.json",dict(case="B6",step_s=c["step"],xyz_target_m=point.tolist(),
+              requested_m=c["target"]["contact"],error_3d_m=error,robot_initial=c["robot"]))
+
+
 def oblique_review(metrics):
     """Reconstruct the contacting point from the accepted first-contact poses."""
     from .bodies import State
@@ -255,10 +286,14 @@ def oblique_review(metrics):
         point=T.T@(x-y+R@(c["robot"]["contact"]+travel*np.array(c["guide_axis"])))
         error=dist(point,c["target"]["contact"])
         require(error<1e-8 and m["beta_deg"]==0 and c["target_normal"]==[-1,0,0],"Aim mismatch "+k)
+        if k=="B6":
+            # +5 degrees belongs to D1-24. Do not pair it with the new D1-22.
+            b6_review(point,error,c)
+            continue
         old=baseline[k]
         current=dict(m,target_moment_Nm=read(folder/"metrics.json")[-1]["target_moment_Nm"])
         record=dict(case=k,old_normal_deg=old["yaw_deg"],robot_yaw_deg=m["robot_yaw_deg"],
-                    requested_y_m=m["offset_m"],contact_y_m=point[1],contact_z_m=point[2],
+                    requested_y_m=m["offset_m"],contact_x_m=point[0],contact_y_m=point[1],contact_z_m=point[2],
                     error_3d_m=error,contact_s=event["time_s"])
         for key in ("chrono_ms","zero_vt_mmps","stroke_mm","pressure_N","target_moment_Nm","stroke_hits","outcome"):
             record["old_"+key]=old[key]

@@ -241,7 +241,7 @@
     "mobility": 0.6666666666666666,
     "component_atol": []
   },
-  "runtime_s": 7.220518300000549,
+  "runtime_s": 7.168888000000152,
   "label": "B5 \u9ad8\u901f\u504f\u5fc3",
   "archive_key": "70976b276b609206b4c442a0fd91f2527b3efe8ae1ed0f07fd8a483011f2de1a",
   "row": 11,
@@ -489,6 +489,6 @@
       "mobility": 0.6666666666666666,
       "component_atol": []
     },
-    "runtime_s": 26.06896290000077
+    "runtime_s": 26.20414299999993
   }
 }

@@ -82,9 +82,9 @@
 <text x="134" y="761" font-size="26" font-weight="400" fill="#475c70" text-anchor="start">高速斜碰</text>
 <path d="M300,751 L740,751" fill="none" stroke="#b7481b" stroke-width="22" stroke-dasharray="none"/>
 <text x="756.0" y="761" font-size="28" font-weight="400" fill="#182d43" text-anchor="start">50.0</text>
-<path d="M884,751 L1232.61,751" fill="none" stroke="#b7481b" stroke-width="22" stroke-dasharray="none"/>
-<text x="1248.612298266864" y="761" font-size="28" font-weight="400" fill="#182d43" text-anchor="start">237.7</text>
-<text x="1450" y="762" font-size="31" font-weight="400" fill="#182d43" text-anchor="start">已捕获，未达稳</text>
+<path d="M884,751 L1222.82,751" fill="none" stroke="#b7481b" stroke-width="22" stroke-dasharray="none"/>
+<text x="1238.8227562556222" y="761" font-size="28" font-weight="400" fill="#182d43" text-anchor="start">231.0</text>
+<text x="1450" y="762" font-size="31" font-weight="400" fill="#182d43" text-anchor="start">拒绝捕获，分离</text>
 <path d="M60,824 L1738,824" fill="none" stroke="#d9e1e8" stroke-width="2" stroke-dasharray="none"/>
 <path d="M66,880 L119,880" fill="none" stroke="#165f9c" stroke-width="18" stroke-dasharray="none"/>
 <text x="140" y="890" font-size="28" font-weight="400" fill="#182d43" text-anchor="start">未触限</text>

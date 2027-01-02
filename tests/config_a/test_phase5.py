@@ -11,7 +11,7 @@ from config_a.geometry import aim, aim_axial
 
 class LimitsTests(unittest.TestCase):
     def test_aimed_high_speed_pair(self):
-        for case,yaw in ((B5,0),(B6,5)):
+        for case,yaw in ((B5,0),(B6,10)):
             self.assertEqual(case.target.contact,case.target.anchor)
             self.assertAlmostEqual(case.target.contact[1],.5)
             g=Spatial(case,M,F,L).x.g
@@ -21,8 +21,19 @@ class LimitsTests(unittest.TestCase):
             self.assertAlmostEqual(case.robot.velocity[1],.5*sin(radians(yaw)))
         self.assertAlmostEqual(B4.robot.velocity[0],.3*cos(radians(10)))
 
-    def test_b6_capture(self):
-        _,_,r=simulate(replace(B6,duration=.32),M,F,L)
+    def test_b6_rejection(self):
+        self.assertAlmostEqual(B6.robot.position[1], .48250124208123024)
+        self.assertEqual(B6.target_normal,(-1.,0.,0.))
+        _,events,r=simulate(replace(B6,duration=.32),M,F,L)
+        self.assertEqual(r["outcome"],"separated")
+        self.assertEqual(r["stroke_hits"],1)
+        self.assertEqual(r["crossings"][0]["reason"],"tangent_speed")
+        self.assertNotIn("capture_s",r)
+        self.assertAlmostEqual(r["zero_vt_mps"],.023255,places=6)
+        self.assertLess(r["normal_zero_s"],r["contact_end_s"])
+
+    def test_historical_plus5_capture(self):
+        _,_,r=simulate(aim_axial(replace(B6,duration=.32),.05,5),M,F,L)
         self.assertEqual(r["outcome"],"captured")
         self.assertAlmostEqual(r["zero_vt_mps"],.009535,places=6)
 

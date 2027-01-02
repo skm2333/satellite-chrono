@@ -21,13 +21,13 @@ button{background:#f1f6fa;color:#23435d;border-color:#d5e1e9}button[aria-pressed
 <header><div><small>PyChrono　/　配置 A　·　v3.5 同规律验证</small>
 <h1>两星碰撞附着仿真</h1>
 <p>八组接触工况中，两套程序对捕获、分离和稳定状态的判定一致。主要响应曲线基本重合，关键事件时差在微秒量级。在这些工况与数值精度范围内，可以认为两套仿真结果一致。</p>
-<nav><a href="oblique_revision.csv">斜碰改前改后对比</a><a href="index.html">三维交互回放</a><a href="#movies">答辩视频</a><a href="#plots">论文插图</a><a href="symbols.csv">符号与字段</a><a href="outcomes.csv">工况简表</a><a href="../../../第六阶段验证汇总.md">完整报告</a></nav>
+<nav><a href="oblique_revision.csv">A5、B4 几何修订对比</a><a href="B6_validation.csv">B6 三档复核</a><a href="B6_deltas.csv">B6 跨程序差异</a><a href="index.html">三维交互回放</a><a href="#movies">答辩视频</a><a href="#plots">论文插图</a><a href="symbols.csv">符号与字段</a><a href="outcomes.csv">工况简表</a><a href="../../../第六阶段验证汇总.md">完整报告</a></nav>
 </div></header>
 <main>
 <section>
 <div class="row"><h2>触限、捕获与稳定</h2><div class="links"><a href="figures/01_outcomes.svg">SVG 矢量图</a><a href="figures/01_outcomes.png">PNG 高清图</a></div></div>
 <img src="figures/01_outcomes.svg" alt="八个接触工况的行程、峰值与10秒末态">
-<p class="caption">A1 自由运动基准单独验证。八组接触工况中，A2 关闭捕获后回弹。其余七组成功捕获，其中 A3、A4 在 10 s 内达到稳定标准。</p>
+<p class="caption">A1 自由运动基准单独验证。八组接触工况中，A2 关闭捕获后回弹。B6 切速超限，拒绝捕获后分离。其余六组成功捕获，其中 A3、A4 在 10 s 内达到稳定标准。</p>
 </section>
 <section id="movies">
 <div class="row"><h2>答辩视频</h2><a id="file" href="media/defense.mp4" download>下载合辑</a></div>
@@ -45,7 +45,7 @@ button{background:#f1f6fa;color:#23435d;border-color:#d5e1e9}button[aria-pressed
 </main>
 <script>
 const clips=[
- ["defense","答辩精选","42 秒 · 稳定捕获与高速触限","先看中心捕获，再对照两组高速碰撞。接近速度和偏心距相同，两组均捕获，B6 更接近切速门限。","A3_overview"],
+ ["defense","答辩精选","42 秒 · 稳定捕获、触限与分离","先看中心捕获，再对照两组高速碰撞。接近速度和偏心距相同，B5 捕获，B6 切速超限后分离。","A3_overview"],
  ["all_cases","八工况合集","1 分 52 秒 · 八组接触工况","按 A2 至 A6、B4 至 B6 顺序播放，每组 14 秒。下方可逐组打开静帧。","A2_overview"],
  ["A2","A2 中心回弹","14 秒 · 关闭捕获","在中心正碰中关闭捕获。缓冲机构压缩至最大行程后回弹，两星分离。","A2_gate"],
  ["A3","A3 中心捕获","14 秒 · 捕获并达稳","两级缓冲先后工作，过零切速满足要求。捕获后固定装置逐渐接入，末态达到稳定标准。","A3_gate"],
@@ -54,7 +54,7 @@ const clips=[
  ["A6","A6 短行程","14 秒 · 行程上限 10 mm","机构提前触限，回程中出现黏附拉力，随后再次触限。","A6_pull"],
  ["B4","B4 偏心斜碰","14 秒 · 偏心与斜碰叠加","初触偏心距 0.5 m，机器人沿自身轴线偏航 −10°。两星捕获后至 10 秒仍未达稳。","B4_side"],
  ["B5","B5 高速偏心","14 秒 · 触限后仍能捕获","过零时切速低于门限，机构在同一段连接内两次触限。固定装置已完全接入，末态仍未达稳。","B5_gate"],
- ["B6","B6 高速偏心斜碰","14 秒 · 临界附近捕获","机器人偏航 +5°，过零切速约 9.535 mm/s，低于 10 mm/s。两次触限，10 s 内未达稳。","B6_gate"]
+ ["B6","B6 高速偏心斜碰","14 秒 · 拒绝捕获后分离","机器人偏航 +10°，过零切速约 23.255 mm/s，高于 10 mm/s。触限一次，约 0.291 s 分离，10 s 内未再接触。","B6_gate"]
 ];
 const q=s=>document.querySelector(s),v=q("video");
 for(const [k,label,title,desc,pic] of clips){
@@ -64,7 +64,7 @@ for(const [k,label,title,desc,pic] of clips){
   q("#title").textContent=title;q("#desc").textContent=desc;
   const single=k!=="defense"&&k!=="all_cases";
   q("#stillTitle").textContent=label+" · "+(single?"多角度与关键事件":"各工况初触侧视图");
-  const shots=single?[["overview","双星全景"],["robot","机器人跟随"],["side","初触侧视"],["oblique","初触斜上方"],["buffer","缓冲垫受压"],["stroke",["A6","B5","B6"].includes(k)?"首次触限":"最大压缩"],["gate",k==="A2"?"回弹起点":"捕获判定"],...(["A6","B5","B6"].includes(k)?[["pull","拉力峰值"]]:[]),k==="A2"?["separation","两星分离"]:["fixed","固定装置完全接入"],["end","10 秒末态"]]:[];
+  const shots=single?[["overview","双星全景"],["robot","机器人跟随"],["side","初触侧视"],["oblique","初触斜上方"],["buffer","缓冲垫受压"],["stroke",["A6","B5","B6"].includes(k)?"首次触限":"最大压缩"],["gate",k==="A2"?"回弹起点":"捕获判定"],...(["A6","B5"].includes(k)?[["pull","拉力峰值"]]:[]),["A2","B6"].includes(k)?["separation","两星分离"]:["fixed","固定装置完全接入"],["end","10 秒末态"]]:[];
   const items=single?shots.map(([s,t])=>[k+"_"+s,t]):clips.slice(2).filter(([id])=>k==="all_cases"||["A3","B5","B6"].includes(id)).map(([id,t])=>[id+"_side",t]);
   q("#stills").replaceChildren(...items.map(([name,t])=>{
    const a=document.createElement("a"),img=new Image();
@@ -75,7 +75,7 @@ for(const [k,label,title,desc,pic] of clips){
 }
 q("#tabs button").click();
 for(const [file,title,desc] of [
- ["02_threshold","同样触限，捕获余量有多大？","B5、B6 的接近速度和偏心距相同。各自法向速度过零时，两组切速均低于门限，B6 仅余约 0.465 mm/s。"],
+ ["02_threshold","同样触限，为何只有 B5 捕获？","B5、B6 的接近速度和偏心距相同。各自法向速度过零时，B5 切速低于 10 mm/s 门限，B6 切速超过门限。"],
  ["03_spatial","偏心碰撞与斜碰的切向力和力矩","A4 偏心正碰的目标星力矩更大，A5 斜碰的切向力更显著。图中比较的是两种工况的综合响应。"],
  ["04_stroke","缩短缓冲行程如何影响峰值载荷？","A6 将行程上限从 50 mm 缩至 10 mm。机构提前触限，压力峰值显著升高，回程中出现黏附拉力。"]
 ]){

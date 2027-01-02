@@ -144,8 +144,8 @@ def create(out,metrics):
     outcomes(folder,metrics)
     meta={r["case"]:r for r in metrics}
     pair(folder,out.parent/"phase5",meta,["B5","B6"],[
-        ("法向速度 v_n / (mm/s)","normal_speed_mps","normal_speed_mps",1000,[-150,-100,-50,0,50,100,150]),
-        ("切向速率 ‖v_t‖ / (mm/s)","tangent_speed_mps","tangent_speed_mps",1000,[0,5,10,15,20])],
+        ("法向速度 v_n / (mm/s)","normal_speed_mps","normal_speed_mps",1000,[-200,-150,-100,-50,0,50,100,150]),
+        ("切向速率 ‖v_t‖ / (mm/s)","tangent_speed_mps","tangent_speed_mps",1000,[0,5,10,15,20,25,30,35,40])],
         [245,247,249,251,253,255],"02_threshold.svg")
     pair(folder,out.parent/"phase4",meta,["A4","A5"],[
         ("摩擦力 ‖F_f‖ / N","friction_N","tangent_force_n",1,[0,.5,1,1.5,2,2.5]),

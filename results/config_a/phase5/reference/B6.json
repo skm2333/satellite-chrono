@@ -2,93 +2,85 @@
   "events": [
     [
       "contact_start",
-      0.1003819837543446
+      0.10154266118858286
     ],
     [
       "pad_upper",
-      0.11828721808544271
+      0.11945093827511291
     ],
     [
       "pad_locked",
-      0.11828721808544271
+      0.11945093827511291
     ],
     [
       "stroke_upper",
-      0.24301286512240544
+      0.244616736516878
     ],
     [
       "normal_zero",
-      0.25024424645395626
+      0.2517990169143349
     ],
     [
-      "capture",
-      0.25024424645395626
+      "capture_rejected",
+      0.2517990169143349
     ],
     [
-      "valve_complete",
-      0.2602442464539563
-    ],
-    [
-      "stroke_upper",
-      2.856324726096573
-    ],
-    [
-      "attachment_complete",
-      3.2502442464539563
+      "contact_end",
+      0.2909100797921202
     ]
   ],
   "crossings": [
     {
-      "time_s": 0.25024424645395626,
-      "gap_m": -0.002416933932327855,
-      "vt_mps": 0.009534767597903929,
-      "margin_mps": 0.00046523240209607117
+      "time_s": 0.2517990169143349,
+      "gap_m": -0.0023714867074167566,
+      "vt_mps": 0.023254656392101468,
+      "margin_mps": -0.013254656392101468
     }
   ],
   "metrics": {
-    "contact_start_s": 0.1003819837543446,
-    "pad_locked_s": 0.11828721808544271,
-    "capture_s": 0.25024424645395626,
-    "valve_complete_s": 0.2602442464539563,
-    "attachment_complete_s": 3.2502442464539563,
-    "normal_zero_s": 0.25024424645395626,
-    "contact_end_s": null,
-    "stroke_upper_s": 0.24301286512240544,
-    "zero_vt_mps": 0.009534767597903929,
-    "zero_gap_m": -0.002416933932327855,
-    "margin_mps": 0.00046523240209607117,
-    "stroke_hits": 2,
+    "contact_start_s": 0.10154266118858286,
+    "pad_locked_s": 0.11945093827511291,
+    "capture_s": null,
+    "valve_complete_s": null,
+    "attachment_complete_s": null,
+    "normal_zero_s": 0.2517990169143349,
+    "contact_end_s": 0.2909100797921202,
+    "stroke_upper_s": 0.244616736516878,
+    "zero_vt_mps": 0.023254656392101468,
+    "zero_gap_m": -0.0023714867074167566,
+    "margin_mps": -0.013254656392101468,
+    "stroke_hits": 1,
     "zero_count": 1,
     "recontacts": 0,
-    "final_gap_m": -0.0002485602319917315,
-    "final_vn_mps": -4.4356055411962406e-07,
-    "stop_N": 232.15305310314838,
-    "extension_m": 2.2002718806462666e-05,
-    "outcome": "captured",
-    "pressure_N": 237.68974985559657,
-    "tension_N": 0.20641646337641695,
+    "final_gap_m": 2.0218284382100324,
+    "final_vn_mps": 0.2122766407953969,
+    "stop_N": 224.3124290100292,
+    "extension_m": 0.0,
+    "outcome": "separated",
+    "pressure_N": 231.00820071105846,
+    "tension_N": 0.0,
     "stroke_m": 0.05,
-    "friction_N": 8.074007786198589,
-    "pre_friction_N": 8.074007786198589,
-    "pre_moment_Nm": 127.10310055629247,
-    "robot_moment_Nm": 0.0848747244439243,
-    "target_moment_Nm": 127.10310055629247,
-    "extra_moment_Nm": 0.07112111457324774,
-    "connection_N": 12.5827456032332,
-    "target_spin_radps": 0.009375048398538033,
-    "angle_rad": 0.10187097733464952,
-    "slip_m": 0.001565136826736565,
-    "pre_slip_m": 7.905576191091184e-06,
-    "raw_slip_m": 0.001565136826736565,
-    "raw_pre_slip_m": 7.905576191091184e-06,
-    "pre_path_m": 0.0004840662506678164,
-    "slip_J": 0.0001967206256925701,
-    "tangent_J": 0.002452204653266783,
-    "impulse_Ns": 4.897935999174393,
-    "final_normal_m": 0.001957427142168143,
-    "final_tangent_m": 2.4630431039876846e-06,
-    "final_rate_mps": 1.010292474148466e-05,
-    "final_spin_radps": 0.012701369078212638,
+    "friction_N": 16.978330978758603,
+    "pre_friction_N": 16.978330978758603,
+    "pre_moment_Nm": 135.6678345315481,
+    "robot_moment_Nm": 0.1522842788729883,
+    "target_moment_Nm": 135.6678345315481,
+    "extra_moment_Nm": 0.0,
+    "connection_N": 0.0,
+    "target_spin_radps": 0.010732053204306428,
+    "angle_rad": 0.09018991903438832,
+    "slip_m": 0.0010538302705052549,
+    "pre_slip_m": 1.641610741823029e-05,
+    "raw_slip_m": 0.0010538302705052547,
+    "raw_pre_slip_m": 1.641610741823029e-05,
+    "pre_path_m": 0.0010887263863515453,
+    "slip_J": 0.00015408967952464252,
+    "tangent_J": 0.009197466161258277,
+    "impulse_Ns": 6.9467586363398075,
+    "final_normal_m": null,
+    "final_tangent_m": null,
+    "final_rate_mps": null,
+    "final_spin_radps": 0.009047936559646115,
     "stable": false,
     "stable_time_s": null,
     "final_duration_s": 0.0,
@@ -116,8 +108,8 @@
       0.0
     ],
     "robot_position": [
-      -1.8998097349045873,
-      0.4912677796863209,
+      -1.8992403876506105,
+      0.48250124208123024,
       0.0
     ],
     "target_position": [
@@ -132,8 +124,8 @@
       0.0
     ],
     "robot_velocity": [
-      0.4980973490458728,
-      0.04357787137382908,
+      0.492403876506104,
+      0.08682408883346517,
       0.0
     ],
     "target_velocity": [
@@ -142,10 +134,10 @@
       0.0
     ],
     "robot_quaternion": [
-      0.9990482215818578,
+      0.9961946980917455,
       0.0,
       0.0,
-      0.043619387365336
+      0.08715574274765817
     ],
     "target_quaternion": [
       1.0,
@@ -241,106 +233,94 @@
     "mobility": 0.6666666666666666,
     "component_atol": []
   },
-  "runtime_s": 7.920883799997682,
-  "label": "D1 \u901f\u5ea6\u4e0e\u503e\u89d2 024",
-  "archive_key": "e42aa83fe21d8a9a62b1057879d70af5c09fb4fb183e335f4a2002f207809894",
-  "row": 172,
-  "sha256": "4fd36e7dcc19130f1d69f3af716e5d728979df7fbe126b255d220b9efc938cef",
+  "runtime_s": 7.07602820000011,
+  "label": "D1 \u901f\u5ea6\u4e0e\u503e\u89d2 022",
+  "archive_key": "d785292092a9345022d4965302bad465d24f4aa3c3eda18ca8bcf25f2a0d4e13",
+  "row": 170,
+  "sha256": "66a31dc5de80a23f2b0e7c436e3d43fb90a96e67176108d001dbeb9a365c3c3a",
   "refined": {
     "events": [
       [
         "contact_start",
-        0.10038198375430105
+        0.101542661188606
       ],
       [
         "pad_upper",
-        0.11828721850196883
+        0.11945093847524423
       ],
       [
         "pad_locked",
-        0.11828721850196883
+        0.11945093847524423
       ],
       [
         "stroke_upper",
-        0.24301284792310324
+        0.24461672197437437
       ],
       [
         "normal_zero",
-        0.25024422737104934
+        0.251799002038249
       ],
       [
-        "capture",
-        0.25024422737104934
+        "capture_rejected",
+        0.251799002038249
       ],
       [
-        "valve_complete",
-        0.26024422737104935
-      ],
-      [
-        "stroke_reverse",
-        0.2658711992936358
-      ],
-      [
-        "stroke_upper",
-        2.856324296466635
-      ],
-      [
-        "attachment_complete",
-        3.2502442273710495
+        "contact_end",
+        0.2909164758758777
       ]
     ],
     "crossings": [
       {
-        "time_s": 0.25024422737104934,
-        "gap_m": -0.0024169343248084786,
-        "vt_mps": 0.009534836752312056,
-        "margin_mps": 0.00046516324768794415
+        "time_s": 0.251799002038249,
+        "gap_m": -0.0023714867430176317,
+        "vt_mps": 0.023254803179328553,
+        "margin_mps": -0.013254803179328553
       }
     ],
     "metrics": {
-      "contact_start_s": 0.10038198375430105,
-      "pad_locked_s": 0.11828721850196883,
-      "capture_s": 0.25024422737104934,
-      "valve_complete_s": 0.26024422737104935,
-      "attachment_complete_s": 3.2502442273710495,
-      "normal_zero_s": 0.25024422737104934,
-      "contact_end_s": null,
-      "stroke_upper_s": 0.24301284792310324,
-      "zero_vt_mps": 0.009534836752312056,
-      "zero_gap_m": -0.0024169343248084786,
-      "margin_mps": 0.00046516324768794415,
-      "stroke_hits": 2,
+      "contact_start_s": 0.101542661188606,
+      "pad_locked_s": 0.11945093847524423,
+      "capture_s": null,
+      "valve_complete_s": null,
+      "attachment_complete_s": null,
+      "normal_zero_s": 0.251799002038249,
+      "contact_end_s": 0.2909164758758777,
+      "stroke_upper_s": 0.24461672197437437,
+      "zero_vt_mps": 0.023254803179328553,
+      "zero_gap_m": -0.0023714867430176317,
+      "margin_mps": -0.013254803179328553,
+      "stroke_hits": 1,
       "zero_count": 1,
       "recontacts": 0,
-      "final_gap_m": -0.00024856026489737405,
-      "final_vn_mps": -4.435631426639728e-07,
-      "stop_N": 232.14393314468026,
-      "extension_m": 2.2002440643155153e-05,
-      "outcome": "captured",
-      "pressure_N": 237.67631956574553,
-      "tension_N": 0.2064126863472415,
+      "final_gap_m": 2.0218324847714184,
+      "final_vn_mps": 0.2122770636825094,
+      "stop_N": 224.31930242353482,
+      "extension_m": 0.0,
+      "outcome": "separated",
+      "pressure_N": 231.0150365875769,
+      "tension_N": 0.0,
       "stroke_m": 0.05,
-      "friction_N": 8.078187455415259,
-      "pre_friction_N": 8.078187455415259,
-      "pre_moment_Nm": 127.14317747091549,
-      "robot_moment_Nm": 0.08487350631640038,
-      "target_moment_Nm": 127.14317747091549,
-      "extra_moment_Nm": 0.07112394136319129,
-      "connection_N": 12.582750591377284,
-      "target_spin_radps": 0.009375040790648043,
-      "angle_rad": 0.10187103567894323,
-      "slip_m": 0.0015653001242730954,
-      "pre_slip_m": 7.901326190986535e-06,
-      "raw_slip_m": 0.0015653001242730954,
-      "raw_pre_slip_m": 7.901326190986537e-06,
-      "pre_path_m": 0.00048400482040951784,
-      "slip_J": 0.00019672033532546542,
-      "tangent_J": 0.0024522100922782903,
-      "impulse_Ns": 4.897936001099339,
-      "final_normal_m": 0.0019574275149247256,
-      "final_tangent_m": 2.4630554052926246e-06,
-      "final_rate_mps": 1.0102989681220601e-05,
-      "final_spin_radps": 0.012701410561987564,
+      "friction_N": 16.97924001957598,
+      "pre_friction_N": 16.97924001957598,
+      "pre_moment_Nm": 135.6898558343097,
+      "robot_moment_Nm": 0.1522809286846935,
+      "target_moment_Nm": 135.6898558343097,
+      "extra_moment_Nm": 0.0,
+      "connection_N": 0.0,
+      "target_spin_radps": 0.010732053438008534,
+      "angle_rad": 0.09019074263345053,
+      "slip_m": 0.0010541550860615483,
+      "pre_slip_m": 1.6406067494186125e-05,
+      "raw_slip_m": 0.0010541550860615483,
+      "raw_pre_slip_m": 1.6406067494186128e-05,
+      "pre_path_m": 0.0010886002942265408,
+      "slip_J": 0.00015406977493806248,
+      "tangent_J": 0.009197500715530193,
+      "impulse_Ns": 6.946762544142136,
+      "final_normal_m": null,
+      "final_tangent_m": null,
+      "final_rate_mps": null,
+      "final_spin_radps": 0.00904802058478515,
       "stable": false,
       "stable_time_s": null,
       "final_duration_s": 0.0,
@@ -368,8 +348,8 @@
         0.0
       ],
       "robot_position": [
-        -1.8998097349045873,
-        0.4912677796863209,
+        -1.8992403876506105,
+        0.48250124208123024,
         0.0
       ],
       "target_position": [
@@ -384,8 +364,8 @@
         0.0
       ],
       "robot_velocity": [
-        0.4980973490458728,
-        0.04357787137382908,
+        0.492403876506104,
+        0.08682408883346517,
         0.0
       ],
       "target_velocity": [
@@ -394,10 +374,10 @@
         0.0
       ],
       "robot_quaternion": [
-        0.9990482215818578,
+        0.9961946980917455,
         0.0,
         0.0,
-        0.043619387365336
+        0.08715574274765817
       ],
       "target_quaternion": [
         1.0,
@@ -493,91 +473,91 @@
       "mobility": 0.6666666666666666,
       "component_atol": []
     },
-    "runtime_s": 32.66628980000314
+    "runtime_s": 23.58281690000058
   },
   "radau": {
     "events": [
       [
         "contact_start",
-        0.1003819837543897
+        0.1015426611886057
       ],
       [
         "pad_upper",
-        0.11828721850813169
+        0.11945093848221504
       ],
       [
         "pad_locked",
-        0.11828721850813169
+        0.11945093848221504
       ],
       [
         "stroke_upper",
-        0.2430128475893018
+        0.24461672181762925
       ],
       [
         "normal_zero",
-        0.25024422699600396
+        0.25179900182772486
       ],
       [
-        "capture",
-        0.25024422699600396
+        "capture_rejected",
+        0.25179900182772486
       ],
       [
-        "valve_complete",
-        0.26024422699600397
+        "contact_end",
+        0.29091660454852847
       ]
     ],
     "crossings": [
       {
-        "time_s": 0.25024422699600396,
-        "gap_m": -0.002416934334134912,
-        "vt_mps": 0.009534837935044244,
-        "margin_mps": 0.0004651620649557559
+        "time_s": 0.25179900182772486,
+        "gap_m": -0.002371486749940387,
+        "vt_mps": 0.023254804451651696,
+        "margin_mps": -0.013254804451651695
       }
     ],
     "metrics": {
-      "contact_start_s": 0.1003819837543897,
-      "pad_locked_s": 0.11828721850813169,
-      "capture_s": 0.25024422699600396,
-      "valve_complete_s": 0.26024422699600397,
+      "contact_start_s": 0.1015426611886057,
+      "pad_locked_s": 0.11945093848221504,
+      "capture_s": null,
+      "valve_complete_s": null,
       "attachment_complete_s": null,
-      "normal_zero_s": 0.25024422699600396,
-      "contact_end_s": null,
-      "stroke_upper_s": 0.2430128475893018,
-      "zero_vt_mps": 0.009534837935044244,
-      "zero_gap_m": -0.002416934334134912,
-      "margin_mps": 0.0004651620649557559,
+      "normal_zero_s": 0.25179900182772486,
+      "contact_end_s": 0.29091660454852847,
+      "stroke_upper_s": 0.24461672181762925,
+      "zero_vt_mps": 0.023254804451651696,
+      "zero_gap_m": -0.002371486749940387,
+      "margin_mps": -0.013254804451651695,
       "stroke_hits": 1,
       "zero_count": 1,
       "recontacts": 0,
-      "final_gap_m": 1.0518041760762688e-05,
-      "final_vn_mps": 0.0010982776381477655,
-      "stop_N": 232.14701277883825,
-      "extension_m": 1.0518041760762688e-05,
-      "outcome": "captured",
-      "pressure_N": 237.68509004320566,
-      "tension_N": 0.06823073141712456,
+      "final_gap_m": 0.0007495882103244498,
+      "final_vn_mps": 0.04498475157669879,
+      "stop_N": 224.32017890692407,
+      "extension_m": 0.0,
+      "outcome": "separated",
+      "pressure_N": 231.00064163102053,
+      "tension_N": 0.0,
       "stroke_m": 0.05,
-      "friction_N": 8.078734480241884,
-      "pre_friction_N": 8.078734480241884,
-      "pre_moment_Nm": 127.14731818650412,
-      "robot_moment_Nm": 0.08487343890136297,
-      "target_moment_Nm": 127.14731818650412,
-      "extra_moment_Nm": 0.03385041252924973,
-      "connection_N": 5.861675008685753,
-      "target_spin_radps": 0.00937504062646433,
-      "angle_rad": 0.0016698375828872558,
-      "slip_m": 0.0009357717857289397,
-      "pre_slip_m": 7.872206972635616e-06,
-      "raw_slip_m": 0.0009357717857289397,
-      "raw_pre_slip_m": 7.872206972635616e-06,
-      "pre_path_m": 0.00048400080058186946,
-      "slip_J": 0.0001045954569569851,
-      "tangent_J": 0.0017715236034734146,
-      "impulse_Ns": 6.84955114112259,
-      "final_normal_m": 0.013559294289434212,
-      "final_tangent_m": 0.00014832187371094808,
-      "final_rate_mps": 0.19785445531834636,
-      "final_spin_radps": 0.0012800286788823556,
+      "friction_N": 16.979604192256367,
+      "pre_friction_N": 16.979604192256367,
+      "pre_moment_Nm": 135.69504654850968,
+      "robot_moment_Nm": 0.1522844474816753,
+      "target_moment_Nm": 135.69504654850968,
+      "extra_moment_Nm": 0.0,
+      "connection_N": 0.0,
+      "target_spin_radps": 0.010732053395806528,
+      "angle_rad": 0.0026059034349136616,
+      "slip_m": 0.00105407870561711,
+      "pre_slip_m": 1.634343299635673e-05,
+      "raw_slip_m": 0.00105407870561711,
+      "raw_pre_slip_m": 1.634343299635673e-05,
+      "pre_path_m": 0.0010885907414372416,
+      "slip_J": 0.00015406932515695296,
+      "tangent_J": 0.00919750105636601,
+      "impulse_Ns": 6.946762535736829,
+      "final_normal_m": null,
+      "final_tangent_m": null,
+      "final_rate_mps": null,
+      "final_spin_radps": 0.009048021133528903,
       "stable": false,
       "stable_time_s": null,
       "final_duration_s": 0.0,
@@ -605,8 +585,8 @@
         0.0
       ],
       "robot_position": [
-        -1.8998097349045873,
-        0.4912677796863209,
+        -1.8992403876506105,
+        0.48250124208123024,
         0.0
       ],
       "target_position": [
@@ -621,8 +601,8 @@
         0.0
       ],
       "robot_velocity": [
-        0.4980973490458728,
-        0.04357787137382908,
+        0.492403876506104,
+        0.08682408883346517,
         0.0
       ],
       "target_velocity": [
@@ -631,10 +611,10 @@
         0.0
       ],
       "robot_quaternion": [
-        0.9990482215818578,
+        0.9961946980917455,
         0.0,
         0.0,
-        0.043619387365336
+        0.08715574274765817
       ],
       "target_quaternion": [
         1.0,
@@ -730,6 +710,6 @@
       "mobility": 0.6666666666666666,
       "component_atol": []
     },
-    "runtime_s": 6.477109299998119
+    "runtime_s": 4.94557690000056
   }
 }

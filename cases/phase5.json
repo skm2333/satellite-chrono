@@ -79,14 +79,14 @@
     "friction": 0.35,
     "tangent_decay": 0.03
   },
-  "robot_yaw_deg": {"B4": -10, "B6": 5},
+  "robot_yaw_deg": {"B4": -10, "B6": 10},
   "aim": true,
   "archive": {
     "batch": "20261220-142125-4ae1c174",
     "row": {
       "B4": 10,
       "B5": 11,
-      "B6": 172
+      "B6": 170
     }
   }
 }

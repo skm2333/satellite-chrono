@@ -193,7 +193,7 @@ function select(k){
  const fields=[["Chrono 过零",ms(tc)],["过零切速",(c.vt*1000).toFixed(5)+" mm/s"],["余量",(c.margin>0?"+":"")+(c.margin*1000).toFixed(5)+" mm/s"],["10 s 末态",!c.events.capture?"未捕获，已分离":c.stable?"稳定":"已捕获，未稳定"]];
  if(c.ref.length)fields.splice(1,0,["Python 默认",ms(c.python)],["过零时差",us(tc-c.python)]);
  $("timing").innerHTML=fields.map(([name,v])=>"<span>"+name+"　<b>"+v+"</b></span>").join("");
- $("note").textContent={B4:"偏心 0.5 m，机器人偏航 −10°，接近速度 0.3 m/s。机构未触限，法速过零时切速低于门限。",B5:"偏心 0.5 m，偏航 0°，接近速度 0.5 m/s。捕获前后各触限一次，期间未发生分离。",B6:"偏心 0.5 m，机器人偏航 +5°，接近速度 0.5 m/s。过零切速约 9.535 mm/s，满足捕获条件，随后固定装置接入。"}[k];
+ $("note").textContent={B4:"偏心 0.5 m，机器人偏航 −10°，接近速度 0.3 m/s。机构未触限，法速过零时切速低于门限。",B5:"偏心 0.5 m，偏航 0°，接近速度 0.5 m/s。捕获前后各触限一次，期间未发生分离。",B6:"偏心 0.5 m，机器人偏航 +10°，接近速度 0.5 m/s。过零切速约 23.255 mm/s，超出门限，拒绝捕获后分离。"}[k];
  $("csv").href=k+"/history.csv";$("eventlink").href=k+"/events.csv";$("events").replaceChildren();
  for(const [ev,time] of Object.entries(c.events).sort((x,y)=>x[1]-y[1])){
    if(!labels[ev])continue;
