@@ -1,6 +1,6 @@
 {
   "revision": "20261223-eq47a-v1",
-  "input_sha256": "2e59cf5a80ec4ae2429ed490ab4ed47e62922790360942961ec8c34427167153",
+  "input_sha256": "dd9104db7ad9c1a4e105f77f902f6268c33ba94af353f4a2f9a147df1e5aa831",
   "scipy": "1.16.3",
   "archive": {
     "20261220-142125-4ae1c174.json": "b2be6f5ef0691dbda67775e61eccd3ea746db4f470b6575637e1562a407ec482",
@@ -8,16 +8,16 @@
   },
   "sources": {
     "satellite_collision/__init__.py": "17ae07758852a58a7aea059dde15b82b40c0d53ea765cb971387cef110b6d112",
-    "satellite_collision/dynamics.py": "0486a246ad7eacb8812cd074521b21e3003968b33b2f92ed61ae4f90677eb9a7",
-    "satellite_collision/integration.py": "4e8fde96f131578c8edfd0cf853a245f4e2022108c266a5a3e61731f563f2d76",
-    "satellite_collision/reference.py": "fabf3bedf3e1649d7488a1acdf7b04eb8e491d7d40f2a3554b4511a4777d4161",
-    "satellite_collision/reference_config.py": "6ea32ae90a7df79833d4f6dce849a00e58ee60076a831dfcb9ceb41c8ede39c3",
+    "satellite_collision/dynamics.py": "53441be7d9ad842772dacc4c42edfd0a442afa4126bf0c33f130bdca711a8b2b",
+    "satellite_collision/integration.py": "d4ca2bb7d0ac25f4444f1a97b21dcec69c29cbf008d216b586748fd9eec7f486",
+    "satellite_collision/reference.py": "ff34116aafe0a400ebfef38d9ffdd9e30f4ccd47af6f2c732ca8ee3babf40017",
+    "satellite_collision/reference_config.py": "339256c955d262002a501f234b512dc91fe7c32a352396347c334843e4ccd4cc",
     "satellite_collision/rotation.py": "76de286cada6bbf820b67d1ac9d0208a439900f1cef351995338090da3ddbe76",
-    "satellite_collision/series.py": "979b209abd10f2f6ff21a6eb56caf91b9a4d7272bd37c1902977e04e4c32a740"
+    "satellite_collision/series.py": "dc10f2bc6a2c80138b1d32241de3c44053478c93671638087928c52db82baff6"
   },
   "results": {
-    "B4": "36e9a6af959053d55bcd26fb8e0e9cc92cae687f11908f15a9be425cd738dd19",
-    "B5": "529ee59cb86f5ed5798358be03cee66c7cba14a1b0cd3f48ccf535d8339eb740",
-    "B6": "a64452826eb4de1dd77fc632a80ab7a0e24144a337c5e6f67221c2f66a2ff363"
+    "B4": "e364b47dc13a1df4ea7fc56bd3b603f5c1bc35e3913f84873b03da2b0d7d1dfd",
+    "B5": "ff1876cd0c89532cdd81c02a6d7e8a03749009f3a4738bdad97e75f9b301ba88",
+    "B6": "55d7ca3f4691c726e635f102c962f816ac091bad0730f0146c1f4b137d50c9fe"
   }
 }

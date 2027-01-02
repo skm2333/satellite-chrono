@@ -2,11 +2,13 @@
 
 **[工程交接](工程交接.md)**　·　[八工况完整合集（1 分 52 秒）](results/config_a/phase6/media/all_cases.mp4)　·　[独立视频与高清静帧](results/config_a/phase6/media)
 
-截至 2026-12-26，配置 A 六阶段已完成。新版第六阶段包含 8 段独立视频、2 个合集、74 张静帧和 4 组论文图表。最新模型与素材见 [main 主分支](https://github.com/skm2333/satellite-chrono/tree/main)，提交 `5be860c` 为更新前的第六阶段初版。八个接触工况中，A3、A4 捕获并达稳，A5、A6、B4、B5 捕获但 10 s 内未达稳，A2、B6 分离。与 Python v3.5 的事件及末态判定一致。
+配置 A 已完成六阶段验证。第六阶段包含 8 段独立视频、2 个合集、75 张静帧和 4 组论文图表。A2 关闭捕获后分离，A3、A4 捕获并达稳，A5、A6、B4、B5、B6 已捕获但 10 s 内未达稳。
+
+**斜碰工况已修订。** [改前改后对比](斜碰工况修订.md) · [初触实测与指标 CSV](results/config_a/phase6/oblique_revision.csv)。在第四、第五阶段 JSON 的 `robot_yaw_deg` 中指定机器人绕 +Z 的有符号偏航角，速度向量取模后沿旋转后的本体 +X 方向。程序按初触点反推初始质心。目标星前壁固定。Python 对照使用本工程独立导出的同初值算例，Python 仿真器已另行同步典型工况，论文旧批次仍采用原定义。
 
 **[打开论文与答辩素材总览](results/config_a/phase6/report.html)**　·　**[第六阶段 · 前五阶段验证汇总](第六阶段验证汇总.md)**　·　[八工况交互回放](results/config_a/phase6/index.html)　·　[42 秒答辩视频](results/config_a/phase6/media/defense.mp4)　·　[论文图表和讲解](答辩素材说明.md)　·　[工况简表](results/config_a/phase6/outcomes.csv)
 
-**[打开 B4、B5、B6 捕获判定回放](results/config_a/phase5/index.html)**　·　[第五阶段验证报告](第五阶段验证.md)　·　[过零及分离时差](results/config_a/phase5/event_timing.csv)　·　[临界扰动与再接触](results/config_a/phase5/boundary.csv)　·　[检查表](results/config_a/phase5/checks.csv)
+**[打开 B4、B5、B6 捕获判定回放](results/config_a/phase5/index.html)**　·　[第五阶段验证报告](第五阶段验证.md)　·　[过零及捕获时差](results/config_a/phase5/event_timing.csv)　·　[临界扰动与再接触](results/config_a/phase5/boundary.csv)　·　[检查表](results/config_a/phase5/checks.csv)
 
 **[打开 A4 与 A5 三维回放](results/config_a/phase4/index.html)**　·　[第四阶段验证报告](第四阶段验证.md)　·　[捕获时差](results/config_a/phase4/capture_timing.csv)　·　[指标对照](results/config_a/phase4/comparison.csv)　·　[检查表](results/config_a/phase4/checks.csv)
 
@@ -14,7 +16,7 @@
 
 **[打开 A2 三维回放与曲线对照](results/config_a/phase2/index.html)**　·　[第二阶段验证报告](第二阶段验证.md)　·　[指标对照](results/config_a/phase2/comparison.csv)　·　[逐项检查](results/config_a/phase2/checks.csv)
 
-本地 `main` 分支以[动力学建模报告 v3.5](../毕设论文/动力学建模报告_v3.5-20261223.md)为依据，实施计划见[技术路线](../docs/Chrono物理仿真_可行性讨论总结.md)。[第一阶段](第一阶段验证.md)完成两星自由刚体和已知载荷验证，保留[基础运动回放](results/config_a/index.html)。第二阶段完成关闭捕获的中心正碰，包含法向接触、无惯性串联缓冲、垫锁止和机构限位。第三阶段完成中心捕获、界面拉伸、回程过渡和并联固定装置。第四阶段已完成偏心正碰与斜碰的三维受力、黏滑摩擦、摩擦退场及附加力矩验证。第五阶段复核偏心斜碰、高速触限、捕获失败和再次接触。B4～B6 为原工况号，均使用配置 A。
+本地 `main` 分支以[动力学建模报告 v3.5](../毕设论文/动力学建模报告_v3.5-20261227.md)为依据，实施计划见[技术路线](../docs/Chrono物理仿真_可行性讨论总结.md)。[第一阶段](第一阶段验证.md)完成两星自由刚体和已知载荷验证，保留[基础运动回放](results/config_a/index.html)。第二阶段完成关闭捕获的中心正碰，包含法向接触、无惯性串联缓冲、垫锁止和机构限位。第三阶段完成中心捕获、界面拉伸、回程过渡和并联固定装置。第四阶段已完成偏心正碰与斜碰的三维受力、黏滑摩擦、摩擦退场及附加力矩验证。第五阶段复核偏心斜碰、高速触限、捕获失败和再次接触。B4～B6 为原工况号，均使用配置 A。
 
 ## 论文符号与数据接口
 
@@ -28,7 +30,7 @@
 | 切向与连接 | `F_tr` 为试算力，`F_t` 为限幅后的未加权量，`F_f` 为实际摩擦力。`rest` 为 $\boldsymbol p_{a0}$，`deformation` 为 $\boldsymbol e$，`anchor_rate` 为其变化率。`Branch.contact`、`Frame.fa` 分别对应 $\boldsymbol F_{Rc},\boldsymbol F_{Ra}$，目标端取反。目标端附加力矩已计入 $\boldsymbol M_{Ta}$。 |
 | 能量平衡 | $V_t,V_a,D_t,D_a$ 均为未加权量。总储能中使用 $wV_t+\lambda V_a$。$E_d$ 积分的是 $D_n+D_q+D_s+wD_t+\lambda D_a$，$w=1-\lambda$。`Branch` 的三项切向耗散已经乘过 $w$，累计时不可重复加权。`energy_error_J` 时程为式（3-7）的 $r_E=E-E(0)+E_d-W_\lambda$。 |
 
-历史视频和工况简表中的初始 α、β、γ 分别指碰撞倾角、接近方向偏差和导轨倾角。该组角度中的 β 以度计，论文捕获标志 $\beta$ 由 `bonded` 表示。新版回放直接标注角度名称。已导出的答辩视频和静帧保留原画面。
+历史视频和工况简表中的初始 α、β、γ 分别指碰撞倾角、接近方向偏差和导轨倾角。该组角度中的 β 以度计，论文捕获标志 $\beta$ 由 `bonded` 表示。新版回放直接标注角度名称。本地答辩视频和静帧已按新定义重新导出。
 
 ## 本机运行
 
@@ -36,7 +38,7 @@
 
 回放默认轴向放大 3 倍，可切换到真实比例。标准机构与垫圆柱初长分别为 50 和 5 mm，A6 采用 10 mm 短行程。完整外壳外保留 8 圈细弹簧、刚性支撑板和两根金色固定支杆。橙色半椭球只示意贴合。导出的静帧与视频采用 3 倍显示，机器人显示位置及支杆长度同步调整，读数保持实算值。论文和答辩请优先使用第六阶段素材。
 
-双击 `results/config_a/phase5/index.html` 查看三组工况。默认停在 B6 拒绝捕获的瞬间，虚线标出切速门限。选择“分离”和“末态”检查固定装置力，切换 B5 后选择“再次触限”查看第二次到达行程上限。
+双击 `results/config_a/phase5/index.html` 查看三组工况。默认停在 B6 成功捕获的瞬间，虚线标出切速门限。选择“完全接入”和“末态”检查固定装置力，切换 B5 后选择“再次触限”查看第二次到达行程上限。
 
 双击 `results/config_a/phase4/index.html` 查看 A4 偏心正碰和 A5 斜碰。选择 A5 的“转黏着”“再滑移”“完全接入”或“姿态峰值”观察摩擦退出与姿态变化。箭头分别缩放示意法向与切向力，图表按 SI 数据换算。输入文件中的机器人位置由程序按指定法向间隙重新瞄准，实际初值见结果目录内的 `case.json`。
 

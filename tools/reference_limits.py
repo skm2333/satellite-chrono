@@ -103,11 +103,16 @@ def export():
         c=ReferenceConfig(**{k:tuple(v) if isinstance(v,list) else v for k,v in rec["config"].items()})
         if c.robot_position is not None or not c.enable_capture:
             raise ValueError("Invalid archived initial conditions")
+        from reference_aim import axial
+        c=axial(c,doc["robot_yaw_deg"].get(key,0))
         a=asdict(c)
         common=doc["common"]
         for role in ("target","robot"):
             for k,v in {**common[role],**item.get(role,{})}.items():
-                if role=="robot" and k=="position":
+                if role=="robot" and k=="velocity":
+                    np.testing.assert_allclose(np.linalg.norm(c.robot_velocity),np.linalg.norm(v))
+                    continue
+                if role=="robot" and k in ("position","quaternion"):
                     continue
                 np.testing.assert_allclose(a[role+"_"+k],v,atol=1e-15,rtol=0)
         parameters={**doc["material"],**doc["connection"],**doc["tangent"],"initial_gap":doc["initial_gap"],

@@ -55,3 +55,22 @@ def aim(case, gap, offset=(0., 0., 0.), s=0., q=0.):
         raise ValueError("Offset must be tangential to target")
     pos = case.robot.position + (gap - g.gap)*g.normal + shift - g.offset
     return replace(case, robot=replace(case.robot, position=tuple(pos)))
+
+
+def aim_axial(case, gap, yaw_deg, elevation_deg=0.):
+    """Axial free flight to target.contact with a fixed rectangular target at rest."""
+    from dataclasses import replace
+    if (case.target_normal != (-1.,0.,0.) or case.target.quaternion != (1.,0.,0.,0.)
+            or any(case.target.velocity) or any(case.target.omega) or any(case.robot.omega)):
+        raise ValueError("Axial preset requires a stationary aligned target and no initial spin")
+    a = np.deg2rad(yaw_deg)
+    b = np.deg2rad(elevation_deg)
+    speed = np.linalg.norm(case.robot.velocity)
+    if not speed > 0 or not max(abs(yaw_deg),abs(elevation_deg)) < 90 or gap < 0:
+        raise ValueError("Invalid approach")
+    v = speed*np.array([np.cos(a)*np.cos(b),np.sin(a)*np.cos(b),np.sin(b)])
+    # Rz(yaw) Ry(-elevation), scalar first.
+    ca,sa,cb,sb = np.cos(a/2),np.sin(a/2),np.cos(b/2),np.sin(b/2)
+    robot = replace(case.robot, velocity=v, quaternion=(ca*cb,sa*sb,-ca*sb,sa*cb))
+    # Offset the tip at launch to cancel its lateral travel before first contact.
+    return aim(replace(case,robot=robot),gap,(0.,-gap*v[1]/v[0],-gap*v[2]/v[0]))

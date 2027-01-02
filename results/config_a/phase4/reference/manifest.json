@@ -1,20 +1,20 @@
 {
   "revision": "20261223-eq47a-v1",
-  "input_sha256": "f16295fb895250b9bf2047ead26fbbb6c769e821d68f09c9c23d7e43258dd81b",
+  "input_sha256": "9f60541eb42339dcdf4f875cddea58546085f85375513bc99590f9e7144d6a17",
   "scipy": "1.16.3",
   "sources": {
     "satellite_collision/__init__.py": "17ae07758852a58a7aea059dde15b82b40c0d53ea765cb971387cef110b6d112",
-    "satellite_collision/dynamics.py": "0486a246ad7eacb8812cd074521b21e3003968b33b2f92ed61ae4f90677eb9a7",
-    "satellite_collision/integration.py": "4e8fde96f131578c8edfd0cf853a245f4e2022108c266a5a3e61731f563f2d76",
-    "satellite_collision/reference.py": "fabf3bedf3e1649d7488a1acdf7b04eb8e491d7d40f2a3554b4511a4777d4161",
-    "satellite_collision/reference_config.py": "6ea32ae90a7df79833d4f6dce849a00e58ee60076a831dfcb9ceb41c8ede39c3",
+    "satellite_collision/dynamics.py": "53441be7d9ad842772dacc4c42edfd0a442afa4126bf0c33f130bdca711a8b2b",
+    "satellite_collision/integration.py": "d4ca2bb7d0ac25f4444f1a97b21dcec69c29cbf008d216b586748fd9eec7f486",
+    "satellite_collision/reference.py": "ff34116aafe0a400ebfef38d9ffdd9e30f4ccd47af6f2c732ca8ee3babf40017",
+    "satellite_collision/reference_config.py": "339256c955d262002a501f234b512dc91fe7c32a352396347c334843e4ccd4cc",
     "satellite_collision/rotation.py": "76de286cada6bbf820b67d1ac9d0208a439900f1cef351995338090da3ddbe76",
-    "satellite_collision/series.py": "979b209abd10f2f6ff21a6eb56caf91b9a4d7272bd37c1902977e04e4c32a740",
-    "case_inputs.py": "0303efaf70b27e4e8a9e8193bfeaad55549d340a0c2d1605c3ec39a4550d1e94",
+    "satellite_collision/series.py": "dc10f2bc6a2c80138b1d32241de3c44053478c93671638087928c52db82baff6",
+    "case_inputs.py": "6e3a1e37b8a37d97593fbe54e99f95fee96efb57c26936fa43afda436abe46b7",
     "experiments/catalog.py": "1b93765a33371377f57f77bb0a1d9271be231240c25734b42fbd90cfa10aed6f"
   },
   "results": {
-    "A4": "2a6e89a42df2631cfe31f9cd9132f38352f7987a0ff6332943b2c13a66011410",
-    "A5": "718cf2808df2b7a49c1dbb7d68f5976ecceb4cfcbb7b3387921c88162d968d9f"
+    "A4": "56f84dd6194b8b871a3c4e85c57d54cbbbeeacd5e4746e235e1680f8c9645a4b",
+    "A5": "184e36d269ff97a08d3c9219b3b10bcf540b8be1992c3ecaac82d3fa11ce495a"
   }
 }

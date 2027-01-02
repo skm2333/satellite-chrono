@@ -3977,8 +3977,11 @@
     "final_rate_mps": 6.291813619795381e-08,
     "final_spin_radps": 0.0005546225809041419,
     "stable": true,
-    "stable_time_s": 3.382213965257033,
-    "final_duration_s": 6.6177860347429665
+    "stable_time_s": 4.3822139652570335,
+    "final_duration_s": 6.6177860347429665,
+    "stable_at_end": true,
+    "exceeded_after_stable": false,
+    "criterion": "first-duration-v1"
   },
   "inputs": {
     "robot_mass": 10.0,
@@ -3999,7 +4002,11 @@
       0.0,
       0.0
     ],
-    "robot_position": null,
+    "robot_position": [
+      -1.9000000000000001,
+      0.5,
+      0.0
+    ],
     "target_position": [
       0.0,
       0.0,
@@ -4333,8 +4340,11 @@
       "final_rate_mps": 6.496072079882532e-08,
       "final_spin_radps": 0.0005552915968813714,
       "stable": true,
-      "stable_time_s": 3.3822131501885098,
-      "final_duration_s": 6.61778684981149
+      "stable_time_s": 4.38221315018851,
+      "final_duration_s": 6.61778684981149,
+      "stable_at_end": true,
+      "exceeded_after_stable": false,
+      "criterion": "first-duration-v1"
     },
     "inputs": {
       "robot_mass": 10.0,
@@ -4355,7 +4365,11 @@
         0.0,
         0.0
       ],
-      "robot_position": null,
+      "robot_position": [
+        -1.9000000000000001,
+        0.5,
+        0.0
+      ],
       "target_position": [
         0.0,
         0.0,

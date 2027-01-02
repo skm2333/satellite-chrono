@@ -27,7 +27,7 @@ class SpatialTests(unittest.TestCase):
         for c in (A4,A5):
             a=Spatial(c,M,F,L)
             self.assertAlmostEqual(a.x.g.gap,.05)
-            self.assertLess(norm(a.x.g.offset),1e-12)
+            self.assertLess(norm(a.x.g.offset-a.x.g.vt*.05/a.x.g.vn),1e-12)
             self.assertEqual(c.target.contact,c.target.anchor)
         self.assertAlmostEqual(A4.robot.position[1],.5)
         self.assertAlmostEqual(Spatial(A5,M,F,L).x.g.vn,-.3*np.cos(np.pi/18))

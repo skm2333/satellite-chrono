@@ -8,7 +8,7 @@ import numpy as np
 
 from .scenarios import ROOT, REVISION, load_cases
 from .phase1 import digest,csv_file,json_file
-from .geometry import aim
+from .geometry import aim, aim_axial
 from .attachment import Connection
 from .series import Material
 from .friction import Friction,norm
@@ -26,7 +26,7 @@ def scenarios():
     for key,c in load_cases(INPUT).items():
         if c.load["type"]!="spatial":
             raise ValueError(c.load)
-        yield (key,aim(c,doc["initial_gap"]),Material(**doc["material"]),
+        yield (key,aim_axial(c,doc["initial_gap"],doc["robot_yaw_deg"].get(key,0)),Material(**doc["material"]),
                Friction(**doc["tangent"]),Connection(**doc["connection"]))
 
 def simulate(c,m,f,L):
@@ -74,15 +74,15 @@ def run():
     for mu in (f.friction,0.):
         target=replace(case.target,contact=(-1.8,0.,0.),anchor=(-1.8,0.,0.))
         robot=replace(case.robot,velocity=(.3,.015,0.))
-        c=aim(replace(case,case_id="lateral",name="切速门限对照",robot=robot,target=target,duration=.55,step=5e-5),.05)
+        c=aim(replace(case,case_id="lateral",name="切速门限对照",robot=robot,target=target,duration=.55,step=5e-5),.05,(0.,-.0025,0.))
         _,events,r=simulate(c,m,replace(f,friction=mu),L)
         controls.append(dict(mu=mu,case=asdict(c),metrics=r,events=events))
         print("15 mm/s",mu,[(e["event"],e["time_s"]) for e in events][:12],flush=True)
     json_file(OUT/"controls.json",controls)
     # Formal A4 and A5 both have planar symmetry. Excite all three axes too.
     t=replace(case.target,contact=(-1.8,.35,.19),anchor=(-1.8,.35,.19))
-    c=aim(replace(case,case_id="three_axis",name="三轴补充验证",target=t,
-                  target_normal=(-1.,-.15,.07),duration=3.6),.05)
+    c=aim_axial(replace(case,case_id="three_axis",name="三轴补充验证",target=t,
+                  duration=3.6),.05,-8.5,4.)
     rows,events,r=simulate(c,m,f,L)
     axes={p:[max(abs(row[p+j]) for row in rows) for j in "xyz"]
           for p in ("extra_Nm_","target_spin","robot_spin")}

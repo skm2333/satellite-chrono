@@ -1,10 +1,10 @@
 """Independent nearby yaw cases and free-rotation recontact control."""
 from dataclasses import replace,asdict
-from math import cos,sin,radians
+from math import cos,sin
 from concurrent.futures import ProcessPoolExecutor
 from .phase5 import scenarios,simulate,OUT,aim,json_file,csv_file
 
-ANGLES=(-4.731,-4.732)
+ANGLES=(5.167,5.168)
 
 
 def probe(job):
@@ -17,9 +17,8 @@ def probe(job):
                       omega=(0.,0.,5.))
         c=aim(replace(case,case_id="repeat",name="旋转再接触",robot=robot,step=h,duration=1.65),.006)
     else:
-        a=radians(yaw)
-        c=aim(replace(case,case_id="edge",name=f"偏航 {yaw}°",target_normal=(-cos(a),-sin(a),0.),
-                      step=h,duration=.32),.05)
+        from .geometry import aim_axial
+        c=aim_axial(replace(case,case_id="edge",name=f"yaw {yaw}",step=h,duration=.32),.05,yaw)
     rows,events,r=simulate(c,m,f,L)
     if yaw is None and h==.00005:
         csv_file(OUT/"repeat_events.csv",events)

@@ -36,7 +36,7 @@ async function encode(page,k,ffmpeg){
   const ffmpeg=figures||preview?null:process.env.FFMPEG_PATH||execFileSync("python",
     ["-c","import imageio_ffmpeg as i; print(i.get_ffmpeg_exe())"],{encoding:"utf8",windowsHide:true}).trim();
   fs.mkdirSync(media,{recursive:true});
-  const b=await chromium.launch({channel:"chrome",headless:true,args:["--enable-unsafe-swiftshader","--use-angle=swiftshader"]});
+  const b=await chromium.launch({channel:"chrome",headless:true,args:process.argv.includes("--software")?["--enable-unsafe-swiftshader","--use-angle=swiftshader"]:[]});
   try{
     const p=await b.newPage({viewport:{width:1920,height:1080}});
     const errors=[];

@@ -52,8 +52,7 @@
       }
     },
     "A5": {
-      "name": "A5 斜碰",
-      "target_normal": [-0.984807753012208, -0.17364817766693033, 0]
+      "name": "A5 斜碰"
     }
   },
   "connection": {
@@ -75,5 +74,6 @@
     "friction": 0.35,
     "tangent_decay": 0.03
   },
+  "robot_yaw_deg": {"A5": -10},
   "aim": true
 }

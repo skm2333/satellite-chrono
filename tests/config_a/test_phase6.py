@@ -14,16 +14,18 @@ class ReportTests(unittest.TestCase):
     def test_spatial_pose(self):
         r=next(rows(phase(5)/"B6"/"history.csv"))
         self.assertEqual(pose(r,"robot")[1],float(r["robot_ry"]))
-        self.assertEqual(pose(r,"robot")[3:], [1.,0.,0.,0.])
+        from math import cos, sin, radians
+        a=radians(2.5)
+        self.assertEqual(pose(r,"robot")[3:], [cos(a),0.,0.,sin(a)])
 
     def test_event_selection(self):
         for key,n in CASES.items():
-            captured=key not in ("A2","B6")
+            captured=key!="A2"
             m=read(phase(n)/key/"metrics.json")[2]
             series=study([dict(case=key,phase=n,captured=captured,stable=m.get("stable"),
                                event="test",python_ms=0,refined_ms=0)])
             self.assertEqual([v["step_us"] for v in series],[100,50,25])
-            field={"A2":"contact_end_s","B6":"normal_zero_s"}.get(key,"capture_s")
+            field={"A2":"contact_end_s"}.get(key,"capture_s")
             self.assertEqual(series[-1]["time_ms"],m[field]*1000)
 
     def test_eight_cases(self):

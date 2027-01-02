@@ -4,20 +4,27 @@ from math import cos,sin,radians
 import unittest
 
 from config_a.phase5 import scenarios,simulate,Spatial,LimitMonitor
-from config_a.geometry import aim
+from config_a.geometry import aim, aim_axial
 
 (_,B4,M,F,L),(_,B5,*_),(_,B6,*_)=list(scenarios())
 
 
 class LimitsTests(unittest.TestCase):
     def test_aimed_high_speed_pair(self):
-        for case,yaw in ((B5,0),(B6,-5)):
+        for case,yaw in ((B5,0),(B6,5)):
             self.assertEqual(case.target.contact,case.target.anchor)
             self.assertAlmostEqual(case.target.contact[1],.5)
             g=Spatial(case,M,F,L).x.g
             self.assertAlmostEqual(g.gap,.05)
             self.assertAlmostEqual(g.vn,-.5*cos(radians(yaw)))
-        self.assertEqual(B4.robot.velocity[0],.3)
+            self.assertAlmostEqual(g.offset[1]-g.vt[1]*g.gap/g.vn,0)
+            self.assertAlmostEqual(case.robot.velocity[1],.5*sin(radians(yaw)))
+        self.assertAlmostEqual(B4.robot.velocity[0],.3*cos(radians(10)))
+
+    def test_b6_capture(self):
+        _,_,r=simulate(replace(B6,duration=.32),M,F,L)
+        self.assertEqual(r["outcome"],"captured")
+        self.assertAlmostEqual(r["zero_vt_mps"],.009535,places=6)
 
     def test_equal_gate_not_accepted(self):
         self.assertFalse(L.eligible(-.002,L.capture_tangent_speed))
@@ -26,7 +33,7 @@ class LimitsTests(unittest.TestCase):
 
     def test_shortened_free_approach_rejection(self):
         # Shift only the free-flight portion, never an accepted contact state.
-        case=aim(replace(B6,step=.0001,duration=.20),.001)
+        case=aim_axial(replace(B6,step=.0001,duration=.20),.001,5.2)
         rows,ev,r=simulate(case,M,F,L)
         self.assertEqual(r["outcome"],"separated")
         self.assertLess(r["margin_mps"],0.)

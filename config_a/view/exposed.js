@@ -71,41 +71,13 @@ const links=[-1,1].map(sign=>{
 function place(mesh,start,end){
  mesh.position.x=(start+end)/2;mesh.scale.x=end-start
 }
-// The plane is part of the bus, not a second body. Fit its front vertices
-// through the local reference point without moving the COM or either wing.
-const front=[];
-for(const obj of target.children){
- if(obj.position.x> -1.75 && Math.abs(obj.position.x+1.225)>1e-8)continue;
- for(const mesh of [obj,...obj.children]){
-  const geo=mesh.geometry=mesh.geometry.clone();
-  front.push({obj,geo,original:geo.attributes.position.array.slice()});
- }
-}
-let lastPlane="";
-function fitWall(p,n){
- const signature=[...p.toArray(),...n.toArray()].join(",");
- if(signature===lastPlane)return;
- if(n.x>=-.5)throw Error("Front wall requires a normal near local -X");
- for(const {obj,geo,original} of front){
-  const v=geo.attributes.position;
-  for(let i=0;i<v.count;i++){
-   const x=original[i*3],y=original[i*3+1]+obj.position.y,z=original[i*3+2]+obj.position.z;
-   const shift=p.x+1.8-((y-p.y)*n.y+(z-p.z)*n.z)/n.x;
-   v.setX(i,x+(x+obj.position.x< -1.75?shift:0));
-  }
-  v.needsUpdate=true;
-  if(geo.attributes.normal)geo.computeVertexNormals();
-  geo.computeBoundingSphere();
- }
- lastPlane=signature;
-}
 const approach=new T.ArrowHelper(X,origin,.22,0x7bffcd,.034,.023);
 world.add(approach);
 function updateModel(r,t){
  const s=r[15],q=r[16],n=new T.Vector3(...c.normal),p=new T.Vector3(...c.point);
  robot.position.fromArray(r,1);robot.quaternion.set(r[5],r[6],r[7],r[4]).normalize();
  const attitude=new T.Quaternion(r[12],r[13],r[14],r[11]).normalize();
- fitWall(p,n);
+ if(n.distanceTo(negX)>1e-9 || Math.abs(p.x+1.8)>1e-9)throw Error("Expected rigid front wall");
  target.quaternion.copy(attitude);
  target.position.fromArray(r,8);
  const faceRotation=new T.Quaternion().setFromUnitVectors(negX,n);

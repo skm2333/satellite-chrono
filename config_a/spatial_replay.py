@@ -1,12 +1,9 @@
 """Build the standalone A4/A5 view from accepted samples and reference exports."""
-from dataclasses import asdict
 from pathlib import Path
 import json
 
 from .compare import read, records
 from .phase4 import ROOT,OUT
-from dataclasses import replace
-from .visuals import robot_hull,contact_foot,target_hull,cyl
 
 
 def publish(summary,comparison):
@@ -36,8 +33,9 @@ def publish(summary,comparison):
                 continue
             regime={"off":0,"stick":1,"slip":2}[row["regime"]]
             frames.append([float(row[k]) for k in fields]+[regime,float(row["slip_m"]),
-                           float(row["extra_moment_Nm"])]+[float(row["friction_N_"+j]) for j in "xyz"])
-        data=dict(name=config["name"],frames=frames,events=events,stable=m["stable"],ref=[],
+                           float(row["extra_moment_Nm"])]+[float(row["friction_N_"+j]) for j in "xyz"]+[float(row["gap_m"])])
+        data=dict(velocity=config["robot"]["velocity"],meta=dict(limit_mm=1000*config["material"]["max_stroke"]),
+                  name=config["name"],frames=frames,events=events,stable=m["stable"],ref=[],
                   point=config["target"]["contact"],normal=config["target_normal"])
         if comparison:
             source=read(OUT/"reference"/(key+".json"))
@@ -50,16 +48,11 @@ def publish(summary,comparison):
                         "normal_speed_mps connection_force_n normal_error_m normal_force_n stroke_m").split()
             data["ref"]=[[float(row[k]) for k in ref_fields] for row in records(OUT/"reference"/(key+".csv"))]
         cases[key]=data
-    target=target_hull()
-    face=[p for p in target if p.center[0]<-1.66]
-    shapes=dict(base=robot_hull()+[cyl(-.146,.065,.012,"778fa3")],
-                support=[cyl(-.041,.062,.008,"5c94be")],foot=contact_foot(),
-                target=[p for p in target if p not in face],
-                plate=[replace(p,center=(p.center[0]+1.8,*p.center[1:])) for p in face])
-    payload=dict(cases=cases,comparison=comparison,summary=summary,
-                 shapes={k:[asdict(s) for s in ss] for k,ss in shapes.items()})
+    from .phase6 import geometry
+    payload=dict(cases=cases,comparison=comparison,summary=summary,shapes=geometry())
     text=(view/"spatial.html").read_text(encoding="utf8")
     text=text.replace("/*SHAPES*/",(view/"satellites.js").read_text(encoding="utf8"))
+    text=text.replace("/*EXPOSED*/",(view/"exposed.js").read_text(encoding="utf8"))
     text=text.replace("/*DATA*/",json.dumps(payload,ensure_ascii=False,allow_nan=False,separators=(",",":")))
     text=text.replace("/*THREE*/",(ROOT/"vendor/three.min.js").read_text(encoding="utf8"))
     (OUT/"index.html").write_text(text,encoding="utf8")

@@ -8,7 +8,7 @@ from time import perf_counter
 
 from .scenarios import ROOT, REVISION, load_cases
 from .phase1 import digest,csv_file,json_file
-from .geometry import aim
+from .geometry import aim, aim_axial
 from .attachment import Connection
 from .series import Material
 from .friction import Friction,norm
@@ -26,7 +26,7 @@ def scenarios():
     for key,c in load_cases(INPUT).items():
         if c.load["type"]!="spatial":
             raise ValueError(c.load)
-        yield (key,aim(c,doc["initial_gap"]),Material(**doc["material"]),
+        yield (key,aim_axial(c,doc["initial_gap"],doc["robot_yaw_deg"].get(key,0)),Material(**doc["material"]),
                Friction(**doc["tangent"]),Connection(**doc["connection"]))
 
 

@@ -139,6 +139,7 @@ def case_data(key,n):
     alpha,beta,gamma=angles(cfg)
     velocity=[a-b for a,b in zip(cfg.robot.velocity,cfg.target.velocity)]
     meta=dict(case=key,phase=n,name=c["name"],speed_mps=dist(cfg.robot.velocity,cfg.target.velocity),
+              robot_yaw_deg=round(degrees(2*atan2(cfg.robot.quaternion[3],cfg.robot.quaternion[0])),6),
               alpha_deg=alpha,beta_deg=beta,gamma_deg=gamma,
               offset_m=c["target"]["contact"][1],yaw_deg=round(degrees(atan2(-normal[1],-normal[0])),6),
               limit_mm=c["material"]["max_stroke"]*1000,event=title,chrono_ms=t*1000,python_ms=ref_t*1000,
@@ -180,7 +181,7 @@ def geometry():
 
 
 def study(metrics):
-    """Report the same event on three full-length runs, keeping A2/B6 out of capture statistics."""
+    """Report the same event on three full-length runs, keeping A2 out of capture statistics."""
     result=[]
     for meta in metrics:
         k=meta["case"]
@@ -205,7 +206,7 @@ def study(metrics):
 
 
 def evidence():
-    files=[ROOT/"cases"/f"phase{n}.json" for n in range(1,6)]
+    files=[ROOT/"cases"/"oblique_d9c0431.csv"]+[ROOT/"cases"/f"phase{n}.json" for n in range(1,6)]
     for n in range(1,6):
         root=phase(n)
         files.extend([root/"checks.csv",root/"summary.json"])
@@ -232,6 +233,40 @@ def write_replay(cases):
     (OUT/"index.html").write_text(html,encoding="utf8")
 
 
+def oblique_review(metrics):
+    """Reconstruct the contacting point from the accepted first-contact poses."""
+    from .bodies import State
+    import numpy as np
+    baseline = {r["case"]:r for r in rows(ROOT/"cases/oblique_d9c0431.csv")}
+    comparison=[]
+    for m in metrics:
+        k=m["case"]
+        if k not in baseline:
+            continue
+        folder=phase(m["phase"])/k
+        c=read(folder/"case.json")
+        event=next(r for r in rows(folder/"events.csv") if r["event"]=="contact_start")
+        def transform(name):
+            p=pose(event,name)
+            return np.array(p[:3]), State(p[:3],(0,0,0),p[3:],(0,0,0)).rotation()
+        x,R=transform("robot")
+        y,T=transform("target")
+        travel=float(event["stroke_m"])+float(event["pad_m"])
+        point=T.T@(x-y+R@(c["robot"]["contact"]+travel*np.array(c["guide_axis"])))
+        error=dist(point,c["target"]["contact"])
+        require(error<1e-8 and m["beta_deg"]==0 and c["target_normal"]==[-1,0,0],"Aim mismatch "+k)
+        old=baseline[k]
+        current=dict(m,target_moment_Nm=read(folder/"metrics.json")[-1]["target_moment_Nm"])
+        record=dict(case=k,old_normal_deg=old["yaw_deg"],robot_yaw_deg=m["robot_yaw_deg"],
+                    requested_y_m=m["offset_m"],contact_y_m=point[1],contact_z_m=point[2],
+                    error_3d_m=error,contact_s=event["time_s"])
+        for key in ("chrono_ms","zero_vt_mmps","stroke_mm","pressure_N","target_moment_Nm","stroke_hits","outcome"):
+            record["old_"+key]=old[key]
+            record["new_"+key]=current[key]
+        comparison.append(record)
+    csv_file(OUT/"oblique_revision.csv",comparison)
+
+
 def run():
     OUT.mkdir(exist_ok=True)
     stages,issues=[],[]
@@ -243,7 +278,7 @@ def run():
     metrics=[c["meta"] for c in cases.values()]
     print(stages,flush=True)
     csv_file(OUT/"outcomes.csv",[{
-        "工况":r["name"],"接近速度 (m/s)":r["speed_mps"],"初始α (°)":r["alpha_deg"],"初始β (°)":r["beta_deg"],"初始γ (°)":r["gamma_deg"],"局部法线偏航 (°)":int(r["yaw_deg"]),
+        "工况":r["name"],"接近速度 (m/s)":round(r["speed_mps"],9),"初始α (°)":r["alpha_deg"],"初始β (°)":r["beta_deg"],"初始γ (°)":r["gamma_deg"],"机器人偏航 (°)":r["robot_yaw_deg"],"局部法线偏航 (°)":int(r["yaw_deg"]),
         "偏心距 (m)":r["offset_m"],"行程上限 (mm)":r["limit_mm"],"最大行程 (mm)":round(r["stroke_mm"],1),
         "压力峰值 (N)":round(r["pressure_N"],1),"触限次数":r["stroke_hits"],
         "关键事件":r["event"],"事件时刻 (ms)":round(r["chrono_ms"]),
@@ -253,6 +288,7 @@ def run():
     csv_file(OUT/"validation.csv",metrics)
     csv_file(OUT/"stages.csv",stages)
     csv_file(OUT/"step_study.csv",study(metrics))
+    oblique_review(metrics)
     create(OUT,metrics)
     json_file(OUT/"summary.json",dict(stages=stages,exceptions=issues,metrics=metrics))
     write_replay(cases)

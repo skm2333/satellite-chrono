@@ -32,16 +32,20 @@ def probes():
     _,base,m,f,L=next(row for row in scenarios() if row[0]=="A5")
     a=radians(10)
     q=(cos(a/2),0.,0.,sin(a/2))
-    straight=replace(base,target_normal=(-1.,0.,0.))
     speed=np.linalg.norm(base.robot.velocity)
-    oblique=replace(base.robot,velocity=(speed*cos(a),speed*sin(a),0.))
+    straight=replace(base,robot=replace(base.robot,velocity=(speed,0.,0.),quaternion=(1.,0.,0.,0.)))
+    oblique=replace(straight.robot,velocity=(speed*cos(a),speed*sin(a),0.))
+    yield "axial",replace(base,case_id="axial",duration=.45,step=.00005),m,f,L
     for name,c in [
-        ("face",base),
         ("speed",replace(straight,robot=oblique)),
-        ("robot",replace(straight,robot=replace(base.robot,quaternion=q))),
+        ("robot",replace(straight,robot=replace(straight.robot,quaternion=q))),
         ("target",replace(straight,target=replace(base.target,quaternion=q))),
-        ("elevation",replace(base,target_normal=(-cos(a),0.,sin(a))))]:
-        yield name,aim(replace(c,case_id=name,duration=.45,step=.00005),.05),m,f,L
+        ("elevation",replace(straight,target=replace(base.target,quaternion=(cos(a/2),0.,sin(a/2),0.))))]:
+        T=State(c.target.position,c.target.velocity,c.target.quaternion,c.target.omega).rotation()
+        n=T@c.target_normal
+        v=np.array(c.robot.velocity)
+        offset=.05*(v/(v@n)-n)
+        yield name,aim(replace(c,case_id=name,duration=.45,step=.00005),.05,offset),m,f,L
 
 
 if __name__=="__main__":
